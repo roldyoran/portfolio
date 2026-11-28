@@ -275,8 +275,9 @@
     padding: 0 8px;
     border: 1px solid color-mix(in oklch, var(--color-cream) 16%, transparent);
     border-radius: 8px;
-    /* La pill toma el tono de la sección que tiene detrás (ink/carbon): el
-       script escribe --v2-nav-bg. El borde y la sombra la separan del fondo. */
+    /* La pill toma el tono de la sección que tiene detrás: el script valida
+       el `data-v2-surface` de la sección y escribe --v2-nav-bg con su token.
+       El borde y la sombra la separan del fondo. */
     --v2-nav-hover: var(--color-ember);
     --v2-ring: var(--color-cream);
     background: var(--v2-nav-bg, var(--color-ink));

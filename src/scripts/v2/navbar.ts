@@ -3,164 +3,191 @@
  *
  * Responsibilities:
  * - Scroll progress indicator (`#v2-scroll-pct`).
- * - Active section highlight on the desktop Starwind NavigationMenu links.
- * - Navbar surface tone: follows the section behind it (ink/carbon).
+ * - Active section highlight on the Starwind NavigationMenu links
+ *   (`aria-current="page"` + `data-active`).
+ * - Pill surface: follows the tone of the section under the navbar.
  *
- * The mobile drawer is owned by Starwind `Sheet`; there is no drawer state here.
+ * Surfaces are declared in markup (`data-v2-surface`) as literals and
+ * validated here; the script only writes the matching design token into
+ * `--v2-nav-bg`. Styling stays in CSS and no color is parsed at runtime.
+ *
+ * The mobile drawer is owned by Starwind `Sheet`; this module keeps no state
+ * for it.
  */
 
-const ACTIVE_OFFSET = 180;
-/** Línea de detección bajo el navbar (su alto + margen superior). */
-const BG_PROBE = 72;
+/** Design-token reference for every surface a section may declare. */
+const SURFACE_TOKENS = {
+  ink: "var(--color-ink)",
+  carbon: "var(--color-carbon)",
+} as const satisfies Record<string, `var(--color-${string})`>;
 
-interface SectionOffset {
-  id: string;
-  top: number;
-  element: HTMLElement;
+type Surface = keyof typeof SURFACE_TOKENS;
+
+/** Surface used when a section does not declare one. */
+const DEFAULT_SURFACE: Surface = "ink";
+
+/** Verifies the literal at the DOM boundary; never trusts the attribute. */
+function isSurface(value: string): value is Surface {
+  return Object.hasOwn(SURFACE_TOKENS, value);
+}
+
+/** Line under the navbar (its height plus breathing room), in px. */
+const SURFACE_PROBE_Y = 72;
+/** Offset used to decide which link is current, in px. */
+const ACTIVE_OFFSET = 180;
+
+interface NavSection {
+  readonly element: HTMLElement;
+  readonly id: string;
+  readonly surface: Surface;
+}
+
+interface SectionBox {
+  readonly section: NavSection;
+  /** Distance from the viewport top, measured for the current frame. */
+  readonly top: number;
 }
 
 function formatPercent(value: number): string {
   return `${String(value).padStart(2, "0")}%`;
 }
 
-function scrollTopOf(element: HTMLElement): number {
-  return element.getBoundingClientRect().top + window.scrollY;
+function readSurface(element: HTMLElement): Surface {
+  const declared = element.dataset.v2Surface;
+  if (declared === undefined) return DEFAULT_SURFACE;
+  if (isSurface(declared)) return declared;
+  if (import.meta.env.DEV) {
+    console.warn(
+      `[v2-navbar] Unknown surface "${declared}" on #${element.id}; using "${DEFAULT_SURFACE}".`,
+    );
+  }
+  return DEFAULT_SURFACE;
+}
+
+/** Builds the domain type once; `null` drops sections without an id. */
+function toSection(element: HTMLElement): NavSection | null {
+  const { id } = element;
+  if (id === "") return null;
+  return { element, id, surface: readSurface(element) };
+}
+
+function collectSections(root: ParentNode, selector: string): readonly NavSection[] {
+  const elements = Array.from(root.querySelectorAll<HTMLElement>(selector));
+  const sections: NavSection[] = [];
+  for (const element of elements) {
+    const section = toSection(element);
+    if (section !== null) sections.push(section);
+  }
+  return sections;
+}
+
+/**
+ * Measures section tops in viewport coordinates. Sticky/fixed ancestors make
+ * absolute offsets unreliable, so every frame reads the live rects instead of
+ * caching them.
+ */
+function measure(sections: readonly NavSection[]): readonly SectionBox[] {
+  return sections.map((section) => ({
+    section,
+    top: section.element.getBoundingClientRect().top,
+  }));
+}
+
+/** Last section whose top edge sits above `y`, in document order. */
+function sectionAt(boxes: readonly SectionBox[], y: number): NavSection | null {
+  let current: NavSection | null = null;
+  for (const box of boxes) {
+    if (box.top > y) break;
+    current = box.section;
+  }
+  return current;
+}
+
+function linkedSectionIds(links: readonly HTMLAnchorElement[]): ReadonlySet<string> {
+  const ids = new Set<string>();
+  for (const link of links) {
+    const id = link.getAttribute("href")?.replace("#", "");
+    if (id !== undefined && id !== "") ids.add(id);
+  }
+  return ids;
+}
+
+function syncActiveLinks(links: readonly HTMLAnchorElement[], activeId: string | null): void {
+  for (const link of links) {
+    const isActive = link.getAttribute("href") === `#${activeId ?? ""}`;
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+      link.setAttribute("data-active", "");
+    } else {
+      link.removeAttribute("aria-current");
+      link.removeAttribute("data-active");
+    }
+  }
 }
 
 export function initV2Navbar(): void {
   const nav = document.querySelector<HTMLElement>("[data-v2-nav]");
-  if (!nav) return;
+  if (nav === null) return;
 
   const percentLabel = document.querySelector<HTMLElement>("#v2-scroll-pct");
   const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-v2-nav-link]"));
 
-  const linkedIds = new Set(
-    links
-      .map((link) => link.getAttribute("href")?.replace("#", ""))
-      .filter((id): id is string => Boolean(id)),
+  /* Top-level sections own the surface; nested ones inherit it and would
+     confuse the probe. Active links, however, can point to nested ids. */
+  const surfaceSections = collectSections(document, "main > section[id]");
+  const linkedIds = linkedSectionIds(links);
+  const activeSections = collectSections(document, "main section[id]").filter((section) =>
+    linkedIds.has(section.id),
   );
 
-  const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]")).filter(
-    (section) => linkedIds.has(section.id),
-  );
+  let surface: Surface | null = null;
+  let activeId: string | null = null;
+  let percent = -1;
+  let frame = 0;
 
-  /* Para el fondo solo importan las secciones de nivel superior: las internas
-     heredan el fondo de su contenedor y confundirían la detección. */
-  const bgSections = Array.from(
-    document.querySelectorAll<HTMLElement>("main > section[id]"),
-  );
-
-  let sectionOffsets: SectionOffset[] = [];
-  let bgBoxes: SectionOffset[] = [];
-
-  const cacheSections = (): void => {
-    sectionOffsets = sections.map((section) => ({
-      id: section.id,
-      top: scrollTopOf(section),
-      element: section,
-    }));
-    bgBoxes = bgSections.map((section) => ({
-      id: section.id,
-      top: scrollTopOf(section),
-      element: section,
-    }));
+  const syncSurface = (boxes: readonly SectionBox[]): void => {
+    const next = sectionAt(boxes, SURFACE_PROBE_Y)?.surface ?? DEFAULT_SURFACE;
+    if (next === surface) return;
+    surface = next;
+    nav.style.setProperty("--v2-nav-bg", SURFACE_TOKENS[next]);
   };
 
-  const sectionAt = (probeY: number): HTMLElement | null => {
-    let current: HTMLElement | null = null;
-    for (const section of bgBoxes) {
-      if (probeY < section.top) break;
-      current = section.element;
-    }
-    return current;
+  const syncActivity = (boxes: readonly SectionBox[]): void => {
+    const next = sectionAt(boxes, ACTIVE_OFFSET)?.id ?? null;
+    if (next === activeId) return;
+    activeId = next;
+    syncActiveLinks(links, next);
   };
 
-  const isTransparentBackground = (color: string): boolean => {
-    const match = color.match(
-      /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/,
-    );
-    if (!match) return false;
-    const alpha = match[4] === undefined ? "1" : match[4];
-    return Number.parseFloat(alpha) === 0;
+  const syncPercent = (): void => {
+    if (percentLabel === null) return;
+    const { scrollHeight, clientHeight } = document.documentElement;
+    const maxScroll = scrollHeight - clientHeight;
+    const next = maxScroll > 0 ? Math.round((window.scrollY / maxScroll) * 100) : 0;
+    if (next === percent) return;
+    percent = next;
+    percentLabel.textContent = formatPercent(next);
   };
-
-  /** Sube por los ancestros hasta el primer fondo opaco (las secciones internas son transparentes). */
-  const resolveSectionBackground = (element: HTMLElement): string | null => {
-    let node: HTMLElement | null = element;
-    let depth = 0;
-    while (node && depth < 8) {
-      const background = getComputedStyle(node).backgroundColor;
-      if (background && !isTransparentBackground(background)) return background;
-      node = node.parentElement;
-      depth += 1;
-    }
-    return null;
-  };
-
-  let lastBackground = "";
-
-  /* v2 es full dark: la pill solo sigue el tono de la sección (ink/carbon). */
-  const syncNavbarSurface = (scrollY: number): void => {
-    const section = sectionAt(scrollY + BG_PROBE);
-    if (!section) return;
-    const background = resolveSectionBackground(section);
-    if (background === null || background === lastBackground) return;
-    lastBackground = background;
-    nav.style.setProperty("--v2-nav-bg", background);
-  };
-
-  const setActiveLink = (scrollY: number): void => {
-    let currentId = "";
-
-    for (const section of sectionOffsets) {
-      if (scrollY < section.top - ACTIVE_OFFSET) break;
-      currentId = section.id;
-    }
-
-    for (const link of links) {
-      const isActive = link.getAttribute("href") === `#${currentId}`;
-
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-        link.setAttribute("data-active", "");
-      } else {
-        link.removeAttribute("aria-current");
-        link.removeAttribute("data-active");
-      }
-    }
-  };
-
-  let ticking = false;
 
   const update = (): void => {
-    ticking = false;
-
-    const scrollY = window.scrollY;
-    const root = document.documentElement;
-    const maxScroll = root.scrollHeight - root.clientHeight;
-    const percent = maxScroll > 0 ? Math.round((scrollY / maxScroll) * 100) : 0;
-
-    if (percentLabel) percentLabel.textContent = formatPercent(percent);
-    setActiveLink(scrollY);
-    syncNavbarSurface(scrollY);
+    frame = 0;
+    syncPercent();
+    syncSurface(measure(surfaceSections));
+    syncActivity(measure(activeSections));
   };
 
   const requestUpdate = (): void => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
+    if (frame !== 0) return;
+    frame = requestAnimationFrame(update);
   };
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener(
-    "resize",
-    () => {
-      cacheSections();
-      requestUpdate();
-    },
-    { passive: true },
-  );
+  window.addEventListener("resize", requestUpdate, { passive: true });
 
-  cacheSections();
+  /* Late content (fonts, images, stats) moves the section boundaries without
+     a scroll event; re-measure when the layout changes. */
+  const layoutObserver = new ResizeObserver(requestUpdate);
+  layoutObserver.observe(document.documentElement);
+
   update();
 }
