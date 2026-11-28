@@ -63,6 +63,10 @@ El ritmo de scroll se lee por contraste de superficie, no por bordes:
 | Experiencia | `carbon` | Un escalón por encima del hero; el cambio se nota al hacer scroll. `pt-24 md:pt-32` separa el título del borde superior; el header cierra con `pb-6` y la lista arranca con `mt-2 md:mt-4`, así el primer rol queda pegado al titular. |
 | Resto de secciones | `ink` | Vuelve a la base; las cards usan `carbon` y los tiles `ash`. |
 
+Solo las secciones de primer nivel declaran `data-v2-surface`; el navbar lee
+esa superficie para igualar su pill y las secciones anidadas heredan el
+escalón de su contenedor. Sin atributo se asume `ink`.
+
 ## 2. Tipografía — trío v2
 
 Servidas en local con `astro:experimentalFonts` (ya configuradas en
@@ -172,10 +176,15 @@ No se oculta ni se traslada al hacer scroll; solo actualiza el porcentaje y
 la sección activa.
 
 La pill es sólida (sin blur ni transparencia) y su fondo sigue el tono de la
-sección que tiene detrás: el script detecta el primer fondo opaco de la
-sección y escribe `--v2-nav-bg` (`ink` o `carbon`). No hay tema claro: al
-ser full dark no existe el modo `data-section-theme` ni inversión a cream.
-El CTA principal del navbar es `ember` con texto `ink` (7.27:1) y pasa a
+sección que tiene detrás. El mecanismo es declarativo: cada sección de primer
+nivel anota su superficie en markup (`data-v2-surface="carbon"`; sin atributo
+se asume `ink`), el script valida ese literal con un type guard y escribe el
+token correspondiente en `--v2-nav-bg` (`var(--color-ink)` /
+`var(--color-carbon)`). No se leen colores computados ni se camina el DOM; las
+posiciones se miden con `getBoundingClientRect()` en cada frame porque el hero
+es `sticky` y los offsets absolutos quedan obsoletos. No hay tema claro: al ser
+full dark no existe el modo `data-section-theme` ni inversión a cream.
+El CTA principal del navbar es `ember` con texto `ink` (7.68:1) y pasa a
 `ember-hover` en hover, con un anillo crema animado en el perímetro.
 
 El hero es `position: sticky; top: 0`: se queda fijo mientras la banda
