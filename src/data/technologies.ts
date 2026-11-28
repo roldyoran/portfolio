@@ -61,6 +61,7 @@ export const TECH_ASTRO_ICONS = [
   "redis",
   "rust",
   "sqlite",
+  "svelte",
   "tailwind",
   "turso",
   "typescript",
@@ -115,7 +116,7 @@ export const technologies: readonly TechEntry[] = [
   { label: "Astro", category: "Frontend", icon: { kind: "tabler", name: "brand-astro" }, original: "astro", tabler: "brand-astro", heroStrip: true },
   { label: "Vue.js", category: "Frontend", icon: { kind: "tabler", name: "brand-vue" }, original: "vue", tabler: "brand-vue", heroStrip: true },
   { label: "Tailwind CSS", category: "Frontend", icon: { kind: "tabler", name: "brand-tailwind" }, original: "tailwind", tabler: "brand-tailwind", heroStrip: true },
-  { label: "Svelte", category: "Frontend", icon: { kind: "tabler", name: "brand-svelte" }, tabler: "brand-svelte", heroStrip: true },
+  { label: "Svelte", category: "Frontend", icon: { kind: "tabler", name: "brand-svelte" }, original: "svelte", tabler: "brand-svelte", heroStrip: true },
 
   /* Backend */
   { label: "Node.js", category: "Backend", icon: { kind: "tabler", name: "brand-nodejs" }, original: "nodejs", tabler: "brand-nodejs", heroStrip: true },
