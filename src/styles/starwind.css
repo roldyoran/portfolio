@@ -463,31 +463,49 @@
   }
 }
 
-/* Reveal primitives for the temporary scroll-study section. */
+/* Reveal primitives (experience + scroll studies). The entrance is an
+   animation, not a transition: per-element `transition-*` utilities (hover
+   colors on the timeline rows) reset `transition-property`, which used to make
+   the cards pop in with no fade at all. Expo-out adds a soft landing, the blur
+   hides the hard edge and `backwards` keeps the promotion only while running. */
 @layer components {
   .v2-reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.7s var(--ease-site) var(--reveal-delay, 0ms),
-      transform 0.7s var(--ease-site) var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
+    translate: 0 var(--v2-reveal-distance, 28px);
+    filter: blur(var(--v2-reveal-blur, 6px));
   }
 
   .v2-reveal.is-visible {
     opacity: 1;
-    transform: none;
-    will-change: auto;
+    translate: 0 0;
+    filter: none;
+    animation: v2-reveal-in var(--v2-reveal-duration, 900ms)
+      var(--v2-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1))
+      var(--reveal-delay, 0ms) backwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .v2-reveal,
     .v2-reveal.is-visible {
       opacity: 1;
-      transform: none;
+      translate: none;
+      filter: none;
+      animation: none;
       transition: none;
-      will-change: auto;
     }
+  }
+}
+
+@keyframes v2-reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--v2-reveal-distance, 28px);
+    filter: blur(var(--v2-reveal-blur, 6px));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
   }
 }
 
@@ -496,7 +514,9 @@
 .v2-lab {
   border-top-left-radius: var(--v2-lab-radius, 48px);
   border-top-right-radius: var(--v2-lab-radius, 48px);
-  overflow: hidden;
+  /* Sin `overflow: hidden`: crearía un contenedor de scroll y rompería los
+     `position: sticky` internos (selector de proyectos). El radio no lo
+     necesita porque los hijos no se salen del padding. */
 }
 
 @media (prefers-reduced-motion: reduce) {

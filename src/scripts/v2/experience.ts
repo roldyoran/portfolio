@@ -8,7 +8,7 @@ const MAX_EDGE_RADIUS = 48;
 
 function initReveals(): void {
   const revealItems = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-v2-reveal]"),
+    document.querySelectorAll<HTMLElement>("#experience [data-v2-reveal]"),
   );
   if (revealItems.length === 0) return;
 
@@ -33,7 +33,10 @@ function initReveals(): void {
         observer.unobserve(entry.target);
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+    /* Arranca cuando el borde superior del bloque entra en el 88% del
+       viewport, en vez de esperar un porcentaje de su propia altura: el
+       timing es igual para tarjetas cortas y largas. */
+    { threshold: 0, rootMargin: "0px 0px -12% 0px" },
   );
 
   for (const element of revealItems) {

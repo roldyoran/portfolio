@@ -102,7 +102,7 @@ const fakeJobs: FakeJob[] = [
           <li
             class="v2-reveal group relative transition-colors duration-300 after:absolute after:right-0 after:bottom-0 after:-left-6 after:h-px after:bg-cream/10 after:content-[''] hover:bg-white/[0.04] md:after:-left-8"
             data-v2-reveal
-            style={`--reveal-delay:${index * 80}ms`}
+            style={`--reveal-delay:${index * 90}ms`}
           >
             <span
               class="absolute -left-6 top-6 grid size-4 place-items-center transition-transform duration-300 group-hover:scale-110 md:-left-8 md:top-8"
@@ -199,7 +199,9 @@ const fakeJobs: FakeJob[] = [
   <style>
     .v2-reveal {
       opacity: 1 !important;
-      transform: none !important;
+      translate: none !important;
+      filter: none !important;
+      animation: none !important;
     }
   </style>
 </noscript>

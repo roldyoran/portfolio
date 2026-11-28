@@ -7,7 +7,9 @@
 const MAX_EDGE_RADIUS = 48;
 
 function initReveals(): void {
-  const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-v2-reveal]"));
+  const revealItems = Array.from(
+    document.querySelectorAll<HTMLElement>("#scroll-study [data-v2-reveal]"),
+  );
   if (revealItems.length === 0) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,7 +31,7 @@ function initReveals(): void {
         observer.unobserve(entry.target);
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+    { threshold: 0, rootMargin: "0px 0px -12% 0px" },
   );
 
   revealItems.forEach((element) => observer.observe(element));
