@@ -377,12 +377,17 @@
     display: inline-flex;
     border-radius: 0.375rem;
     isolation: isolate;
-    transition: transform 0.3s var(--ease-site);
+    transform: scale(1);
+    transform-origin: center;
+    /* Un solo recorrido lento y simétrico para el hover de entrada y el de
+       salida: crecer y volver se leen igual de suaves. */
+    transition: transform 0.45s var(--ease-site);
+    will-change: transform;
   }
 
   .v2-ring-cta:hover,
   .v2-ring-cta:focus-within {
-    transform: scale(1.03);
+    transform: scale(1.02);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -422,7 +427,7 @@
     opacity: 0;
     animation: v2-ring-spin 4.5s linear infinite;
     animation-play-state: paused;
-    transition: opacity 0.3s var(--ease-site);
+    transition: opacity 0.45s var(--ease-site);
     pointer-events: none;
   }
 
