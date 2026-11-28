@@ -184,8 +184,9 @@ token correspondiente en `--v2-nav-bg` (`var(--color-ink)` /
 posiciones se miden con `getBoundingClientRect()` en cada frame porque el hero
 es `sticky` y los offsets absolutos quedan obsoletos. No hay tema claro: al ser
 full dark no existe el modo `data-section-theme` ni inversión a cream.
-El CTA principal del navbar es `ember` con texto `ink` (7.68:1) y pasa a
-`ember-hover` en hover, con un anillo crema animado en el perímetro.
+El CTA principal del navbar es `ember` con texto `ink` (7.68:1) y mantiene ese
+mismo naranja en hover: la única señal es el anillo crema animado en el
+perímetro (`--v2-ring`).
 
 El hero es `position: sticky; top: 0`: se queda fijo mientras la banda
 `carbon` siguiente (fondo sólido, `relative`) se desliza encima. La banda

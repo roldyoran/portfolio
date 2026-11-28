@@ -439,16 +439,12 @@
 }
 
 /* CTA del navbar: el naranja saturado sobre la pill oscura. Nivel utilities
-   para imponerse a Starwind. */
+   para imponerse a Starwind. El hover conserva el mismo ember: solo se mueve
+   el anillo crema. */
 @layer utilities {
-  .v2-nav .v2-ring-cta__button {
-    background-color: var(--color-ember);
-    color: var(--color-ink);
-  }
-
-  /* Hover: naranja más claro y el anillo crema. */
+  .v2-nav .v2-ring-cta__button,
   .v2-nav .v2-ring-cta__button:hover {
-    background-color: var(--color-ember-hover);
+    background-color: var(--color-ember);
     color: var(--color-ink);
   }
 
