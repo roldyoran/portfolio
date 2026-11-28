@@ -1,8 +1,10 @@
 ---
 import TechIcon from "@/components/icons/tech-icon.astro";
 import IconByName from "@/components/icons/icon-by-name.astro";
+import TablerTechIcon from "@/components/icons/tabler-tech-icon.astro";
 import { Button } from "@/components/starwind/button";
 import type { ProjectView } from "@/lib/projects-view";
+import { getTech } from "@/data/technologies";
 
 interface Props {
   readonly projects: readonly ProjectView[];
@@ -12,16 +14,46 @@ interface Props {
 const { projects, sectionId = "projects" } = Astro.props;
 const titleId = `${sectionId}-title`;
 const total = String(projects.length).padStart(2, "0");
+
+/**
+ * Prefiere el logo `.astro` original de `components/icons/tech`; si el catálogo
+ * no trae uno (Prometheus, Svelte), deja el glifo Tabler (`auto`).
+ */
+function resolveIconVariant(label: string): "original" | "auto" {
+  const tech = getTech(label);
+  const original =
+    tech?.original ?? (tech?.icon.kind === "astro" ? tech.icon.file : undefined);
+  return original === undefined ? "auto" : "original";
+}
+
+/** Orden de lectura del stack: lenguaje, frontend, backend, datos e infra. */
+const TECH_RANK: Record<string, number> = {
+  Language: 0,
+  Frontend: 1,
+  Backend: 2,
+  Database: 3,
+  DevOps: 4,
+  Cloud: 5,
+  AI: 6,
+};
+
+function sortTech(labels: readonly string[]): string[] {
+  return [...labels].sort((a, b) => {
+    const rankA = TECH_RANK[getTech(a)?.category ?? ""] ?? 99;
+    const rankB = TECH_RANK[getTech(b)?.category ?? ""] ?? 99;
+    return rankA - rankB || a.localeCompare(b, "es");
+  });
+}
 ---
 
 <section
   id={sectionId}
   data-v2-surface="ink"
   aria-labelledby={titleId}
-  class="v2-lab v2-projects relative z-10 bg-ink text-cream"
+  class="v2-lab relative z-10 bg-ink text-cream"
 >
   <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-20 md:pt-32 lg:px-16">
-    <header class="max-w-[46rem]">
+    <header class="max-w-[68ch]">
       <p
         class="inline-flex items-center gap-1 rounded border border-cream/20 px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-cream/70"
       >
@@ -29,311 +61,127 @@ const total = String(projects.length).padStart(2, "0");
         <span aria-hidden="true" class="text-cream/35">·</span>
         Proyectos
       </p>
-
       <h2
         id={titleId}
-        class="mt-3.5 font-display text-[clamp(28px,3.6vw,46px)] leading-[1.04] tracking-[-0.02em] text-cream"
+        class="mt-3 font-display text-[clamp(26px,3vw,38px)] leading-[1.06] tracking-[-0.02em] text-cream"
       >
         Tres sistemas que <span class="text-cream/55">sí están en pie</span>.
       </h2>
-
-      <p class="mt-4 max-w-[52ch] font-body text-[15px] font-light leading-[1.6] text-cream/65">
-        Un acortador sirviendo desde el edge, una plataforma de monitoreo autoescalada en GKE y un
-        registro de skills para diseño de interfaces.
+      <p class="mt-3 font-body text-[14px] font-light leading-[1.6] text-cream/65">
+        Cada proyecto con su imagen, sus métricas y su stack, de arriba abajo
+        con el scroll normal de la página.
       </p>
     </header>
 
-    <div
-      class="mt-12"
-      data-v2-projects
-      style={`--project-count:${projects.length}`}
-    >
-      <div class="v2-projects__track" data-project-track>
-        <div class="v2-projects__stage" data-project-stage>
-          <div
-            class="v2-projects__layout grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16"
-          >
-            <div class="lg:self-center">
-              <ul class="m-0 list-none border-t border-cream/15 p-0" aria-label="Proyectos">
-                {
-                  projects.map((project, position) => (
-                    <li class="border-b border-cream/10">
-                      <button
-                        type="button"
-                        class="group grid w-full cursor-pointer grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-4 border-0 bg-transparent px-2 py-4 text-left transition-colors duration-300 hover:bg-white/[0.03] aria-[current=true]:bg-white/[0.045]"
-                        data-project-trigger={project.index}
-                        aria-controls={`${sectionId}-panel-${project.index}`}
-                        aria-current={position === 0 ? "true" : undefined}
-                      >
-                        <span class="font-mono text-[10px] tracking-[0.18em] text-cream/30 transition-colors duration-300 group-aria-[current=true]:text-ember">
-                          {project.index}
-                        </span>
-                        <span class="font-display text-[clamp(20px,2.2vw,28px)] leading-[1.1] tracking-[-0.01em] text-cream/60 transition-colors duration-300 group-hover:text-cream group-aria-[current=true]:text-cream">
-                          {project.name}
-                        </span>
-                        <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-cream/30 transition-colors duration-300 group-aria-[current=true]:text-cream/60">
-                          {project.tech.length} tech
-                        </span>
-                      </button>
-                    </li>
-                  ))
-                }
-              </ul>
-
-              <div class="mt-6 flex items-center gap-3" aria-hidden="true">
-                <span class="relative h-px flex-1 overflow-hidden bg-cream/15">
-                  <span
-                    class="absolute inset-y-0 left-0 w-full bg-ember"
-                    data-project-progress
-                  ></span>
-                </span>
-                <span class="font-mono text-[10px] tracking-[0.14em] text-cream/40">
-                  <span class="text-cream" data-project-counter>01</span>
-                  <span class="text-cream/30"> / </span>{total}
-                </span>
-              </div>
-
-              <p class="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-cream/30">
-                Scroll para recorrer · clic para saltar
-              </p>
-            </div>
-
-            <div class="v2-projects__panels flex flex-col gap-20 lg:gap-0">
-              {
-                projects.map((project, position) => (
-                  <article
-                    id={`${sectionId}-panel-${project.index}`}
-                    aria-labelledby={`${sectionId}-panel-${project.index}-title`}
-                    data-project-panel={project.index}
-                    data-active={position === 0 ? "true" : undefined}
-                    class="v2-projects__panel scroll-mt-28"
-                  >
-                    <div class="relative overflow-hidden rounded-lg border border-cream/10 bg-carbon">
-                      {project.image && (
-                        <img
-                          src={project.image}
-                          alt={`Interfaz del proyecto ${project.name}`}
-                          loading={position === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          class="aspect-[16/10] w-full object-cover object-top lg:aspect-[16/9] lg:max-h-[36svh]"
-                        />
-                      )}
-                      <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-ink/95 to-transparent px-4 pt-10 pb-3 font-mono text-[10px] uppercase tracking-[0.12em] text-cream/60">
-                        <span>
-                          {project.index} / {total}
-                        </span>
-                        <span>{project.demo ? "En vivo" : "Repositorio"}</span>
+    <ol class="m-0 mt-10 list-none p-0">
+      {
+        projects.map((project, position) => {
+          const flip = position % 2 === 1;
+          return (
+            <li class="border-t border-cream/10 py-10 first:mt-0 last:border-b md:py-12">
+              <article
+                aria-labelledby={`${sectionId}-row-${project.index}-title`}
+                class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+              >
+                <div class={flip ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
+                  <div class="relative overflow-hidden rounded-lg border border-cream/10 bg-carbon transition-colors duration-300 hover:border-ember/40">
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={`Interfaz del proyecto ${project.name}`}
+                        loading="lazy"
+                        decoding="async"
+                        class="aspect-[16/10] w-full object-cover object-top"
+                      />
+                    )}
+                    <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-ink/95 to-transparent px-4 pt-10 pb-3 font-mono text-[10px] uppercase tracking-[0.12em] text-cream/60">
+                      <span>
+                        {project.index} / {total}
                       </span>
-                    </div>
+                      <span>{project.demo ? "En vivo" : "Repositorio"}</span>
+                    </span>
+                  </div>
+                </div>
 
-                    <h3
-                      id={`${sectionId}-panel-${project.index}-title`}
-                      class="mt-5 font-display text-[clamp(26px,3.2vw,40px)] leading-[1.04] tracking-[-0.02em] text-cream"
-                    >
-                      {project.name}
-                    </h3>
+                <div class={flip ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
+                  <p class="font-mono text-[11px] tracking-[0.2em] text-ember">
+                    /{project.index}
+                  </p>
+                  <h3
+                    id={`${sectionId}-row-${project.index}-title`}
+                    class="mt-2 font-display text-[clamp(26px,3vw,38px)] leading-[1.04] tracking-[-0.02em] text-cream"
+                  >
+                    {project.name}
+                  </h3>
+                  <p class="mt-3 max-w-[52ch] font-body text-[14px] font-light leading-[1.6] text-cream/65">
+                    {project.tagline}
+                  </p>
 
-                    <p class="mt-3 max-w-[54ch] font-body text-[14px] font-light leading-[1.6] text-cream/65">
-                      {project.tagline}
-                    </p>
+                  <ul class="m-0 mt-4 flex list-none flex-wrap gap-x-4 gap-y-1 border-y border-cream/10 p-0 py-3 font-mono text-[10px] uppercase tracking-[0.1em]">
+                    {project.metrics.map((metric, metricIndex) => (
+                      <li class={metricIndex === 0 ? "text-ember" : "text-cream/55"}>{metric}</li>
+                    ))}
+                  </ul>
 
-                    <ul class="m-0 mt-5 flex list-none flex-wrap gap-x-5 gap-y-1.5 border-t border-cream/10 p-0 pt-4 font-mono text-[10px] uppercase tracking-[0.1em]">
-                      {project.metrics.map((metric, metricIndex) => (
-                        <li class={metricIndex === 0 ? "text-ember" : "text-cream/55"}>{metric}</li>
-                      ))}
-                    </ul>
+                  <ul
+                    class="m-0 mt-4 flex list-none flex-wrap items-center gap-x-4 gap-y-1.5 p-0"
+                    aria-label={`Stack de ${project.name}`}
+                  >
+                    {sortTech(project.tech).map((label) => (
+                      <li class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-cream/50">
+                        <TechIcon name={label} variant={resolveIconVariant(label)} size={14} />
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
 
-                    <ul class="m-0 mt-5 flex list-none flex-wrap gap-1.5 p-0">
-                      {project.tech.map((label) => (
-                        <li class="inline-flex items-center gap-1.5 rounded border border-cream/10 bg-carbon px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-cream/60">
-                          <TechIcon name={label} size={12} />
-                          {label}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div class="mt-6 flex flex-wrap items-center gap-2">
-                      {project.demo ? (
-                        <>
-                          <Button
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variant="primary"
-                            size="sm"
-                            class="font-mono"
-                          >
-                            Ver demo
-                            <IconByName name="arrow-up-right" size={14} />
-                          </Button>
-                          <Button
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variant="outline"
-                            size="sm"
-                            class="font-mono"
-                          >
-                            Código
-                          </Button>
-                        </>
-                      ) : (
+                  <div class="mt-6 flex flex-wrap items-center gap-2">
+                    {project.demo ? (
+                      <>
                         <Button
-                          href={project.github}
+                          href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
                           variant="primary"
                           size="sm"
                           class="font-mono"
                         >
-                          Ver repositorio
+                          Ver demo
                           <IconByName name="arrow-up-right" size={14} />
                         </Button>
-                      )}
-                    </div>
-                  </article>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+                        <Button
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="outline"
+                          size="sm"
+                          class="font-mono"
+                        >
+                          <TablerTechIcon name="brand-github" size={14} />
+                          Código
+                        </Button>
+                      </>
+                    ) : (
+                      <Button
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="primary"
+                        size="sm"
+                        class="font-mono"
+                      >
+                        <TablerTechIcon name="brand-github" size={14} />
+                        Ver repositorio
+                        <IconByName name="arrow-up-right" size={14} />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ol>
   </div>
 </section>
-
-<noscript>
-  <style>
-    @media (max-width: 1023.98px) {
-      .v2-projects__panel {
-        opacity: 1 !important;
-        translate: none !important;
-        filter: none !important;
-      }
-    }
-
-    /* Without JS there is no scroll showcase: show the panels in normal flow. */
-    @media (min-width: 1024px) {
-      .v2-projects__track {
-        height: auto !important;
-      }
-
-      .v2-projects__stage {
-        position: static !important;
-        min-height: 0 !important;
-        padding-block: 0 !important;
-      }
-
-      .v2-projects__panels {
-        display: flex !important;
-        flex-direction: column;
-        gap: 5rem;
-      }
-
-      .v2-projects__panel {
-        opacity: 1 !important;
-        translate: none !important;
-        filter: none !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-      }
-    }
-  </style>
-</noscript>
-
-<style>
-  /* ---- Scroll progress -------------------------------------------------- */
-  /* Use `transform` (not Tailwind's `scale-*`, which writes the `scale`
-     property) so the inline scroll value and the CSS origin agree. */
-  [data-project-progress] {
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
-  /* ---- Panels ----------------------------------------------------------- */
-  /* Mobile/tablet: stacked flow with a soft reveal as each panel enters. */
-  .v2-projects__panel {
-    transition:
-      opacity 0.6s var(--ease-site),
-      translate 0.6s var(--ease-site),
-      filter 0.6s var(--ease-site),
-      visibility 0s linear 0.6s;
-  }
-
-  @media (max-width: 1023.98px) {
-    .v2-projects__panel {
-      opacity: 0;
-      translate: 0 24px;
-      filter: blur(5px);
-    }
-
-    .v2-projects__panel[data-visible="true"] {
-      opacity: 1;
-      translate: 0 0;
-      filter: none;
-    }
-  }
-
-  /* Desktop: a full-height sticky stage. The left index stays vertically
-     centred in the viewport while the scroll position crossfades the right
-     panel. All panels share one grid cell so the stage height never jumps. */
-  @media (min-width: 1024px) {
-    /* One viewport of stage + roughly half a viewport of scroll per project.
-       The stage is pinned for the whole track. */
-    .v2-projects__track {
-      height: calc(var(--project-count, 3) * 80svh);
-    }
-
-    .v2-projects__stage {
-      position: sticky;
-      top: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100svh;
-      padding-block: 5rem 1.5rem;
-    }
-
-    /* Safe vertical centring: auto margins collapse to 0 if the panel is
-       taller than the viewport, so it never overflows above the navbar. */
-    .v2-projects__layout {
-      width: 100%;
-      margin-block: auto;
-    }
-
-    .v2-projects__panels {
-      display: grid;
-    }
-
-    .v2-projects__panel {
-      z-index: 0;
-      grid-area: 1 / 1;
-      opacity: 0;
-      translate: 0 20px;
-      filter: blur(6px);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .v2-projects__panel[data-active="true"] {
-      z-index: 1;
-      opacity: 1;
-      translate: 0 0;
-      filter: none;
-      visibility: visible;
-      pointer-events: auto;
-      transition-delay: 0s;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .v2-projects__panel {
-      transition: none;
-    }
-  }
-</style>
-
-<script>
-  import { initV2Projects } from "@/scripts/v2/projects";
-
-  initV2Projects();
-</script>
