@@ -13,8 +13,9 @@ importa. `docker.css` es el estudio aparte de `/docker` y no forma parte de v2.
 | Shell | `src/layouts/v2-layout.astro` (`<html class="dark">`, `noindex`, fonts, `scroll-margin-top`) |
 | Ruta | `src/pages/v2.astro` → navbar + hero + experiencia + study |
 | Estilos | `src/styles/starwind.css` (única hoja v2: tokens Starwind + v2 + primitivas) |
-| Componentes | `src/components/v2/` — `navbar`, `nav-menu`, `ring-cta`, `hero`, `hero-logos`, `experience`, `scroll-study`, `icon-library`, `language-switcher` |
-| Scripts | `src/scripts/v2/` — `navbar.ts`, `hero.ts`, `hero-logos.ts`, `experience.ts`, `scroll-study.ts` |
+| Componentes | `src/components/v2/` — `navbar`, `nav-menu`, `ring-cta`, `hero`, `hero-logos`, `experience`, `projects`, `scroll-study`, `icon-library`, `language-switcher` |
+| Scripts | `src/scripts/v2/` — `navbar.ts`, `hero.ts`, `hero-logos.ts`, `experience.ts`, `projects.ts`, `scroll-study.ts` |
+| Vista de datos | `src/lib/projects-view.ts` (proyectos resueltos por idioma) |
 | Partículas | `src/scripts/docker-particles.ts` (compartido con `/docker`) |
 | Contenido | `src/data/content.ts` (`heroLogoLabels`), `src/data/technologies.ts` |
 
@@ -24,8 +25,9 @@ Composición actual de `/portfolio/v2`:
 <main id="v2-main">
   #home            hero sticky (ink)      + canvas de partículas + tira de logos
   #experience      banda carbon           timeline editorial de 3 roles ficticios
+  #projects        ink                    escaparate: selector sticky + 3 fichas
   #scroll-study    ink                    study temporal: experiencia-muestra,
-                                          projects, about, contact e icon-library
+                                          projects-muestra, about, contact e icon-library
 ```
 
 ## 1. Paleta — full dark
@@ -357,19 +359,45 @@ contenedor `pt-24 md:pt-32 pb-14 md:pb-16`, cabecera con `pb-6`, lista con
 - Separadores: `after` de 1px `cream/10` por fila; hover de fila
   `bg-white/[0.04]`, índice a `ember` y chips de tech de `cream/50` a
   `cream/75`.
-- Reveals: `.v2-reveal` + `data-v2-reveal`, retardos `0/80/160ms`.
+- Reveals: `.v2-reveal` + `data-v2-reveal`, retardos `0/90/180ms`.
 - Datos ficticios (3 roles): Nebula Cloud Labs, Orbit Systems, Pixel Foundry.
   El pie aclara que la sección es de prueba.
 
 El script (`experience.ts`) hace dos cosas: reveal-on-scroll
-(`IntersectionObserver`, `threshold 0.08`, `rootMargin -5%`, `unobserve` tras
+(`IntersectionObserver`, `threshold 0`, `rootMargin -12%`, `unobserve` tras
 entrar) y el desredondeo de las esquinas (`--v2-lab-radius`). Ambos respetan
-`prefers-reduced-motion` en caliente y hay fallback `<noscript>`.
+`prefers-reduced-motion` en caliente y hay fallback `<noscript>`. El observer
+está acotado a `#experience` para no competir con el de `#scroll-study`.
 
-## 8. Study temporal (`#scroll-study`)
+## 8. Proyectos (`#projects`)
+
+Sección elegida para el portafolio: escaparate con scroll. En desktop el stage
+es sticky y ocupa el viewport, con el contenido centrado: la lista de proyectos
+(izquierda) se queda quieta y el panel derecho cambia con el scroll. Las fichas
+comparten una celda de grid, así la altura no salta y el cambio es un crossfade
+suave. Un clic en la lista salta al segmento del proyecto elegido.
+
+| Pieza | Regla |
+| ----- | ----- |
+| Layout | `grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]`, `gap-16`; una columna en móvil |
+| Track / stage | Track de `--project-count × 80svh`; stage `position: sticky; top: 0; min-height: 100svh` con centrado seguro (`margin-block: auto`). `.v2-lab` no usa `overflow: hidden` para no romper el sticky |
+| Selector | `<ul>` con hairlines; cada fila es un `<button>` con `aria-controls`, `aria-current="true"` en el activo, contador y barra de progreso |
+| Fichas | `<article data-project-panel>` apiladas en la misma celda (`grid-area: 1/1`): captura 16/10, nombre display, tagline, métricas, stack y CTAs |
+| Scroll → activo | Desktop: progreso del scroll sobre el track (`floor(progress × n)`). Móvil: panel más cercano al centro del viewport |
+| Clic | Desktop: `scrollTo` al centro del segmento. Móvil: `scrollIntoView`. Ambos suaves (o `instant` con reduced motion); un lock de 900ms evita el parpadeo del resaltado |
+| Reveal | Móvil: `data-visible` con transición de opacidad + `translate` + `blur`. Desktop: crossfade entre paneles (`data-active`) |
+| Estados | Hover y activo del selector con variantes Tailwind: `hover:bg-white/[0.03]`, `aria-[current=true]:bg-white/[0.045]`, `group-aria-[current=true]:text-…` |
+| Datos | `toProjectViews()` resuelve ES/EN desde `content.ts`: nombre, tagline, métricas e imagen reales |
+
+`src/scripts/v2/projects.ts` valida las claves `data-project-trigger` /
+`data-project-panel` en la frontera, usa selectores tipados, se protege de
+dobles inicializaciones bajo HMR y con `prefers-reduced-motion` muestra todas
+las fichas y salta sin animación.
+
+## 9. Study temporal (`#scroll-study`)
 
 Sección `ink` con datos inventados para probar el scroll, sin
-`data-v2-surface` (hereda `ink`). Contiene `#experience-muestra`, `#projects`,
+`data-v2-surface` (hereda `ink`). Contiene `#experience-muestra`, `#projects-muestra`,
 `#about`, `#contact` e `#icon-library`. Reutiliza los mismos patrones: badge
 mono, H2 display, cards `carbon`, chips mono, `Button variant="primary"`
 (ahí sí con `hover:bg-ember-hover`), reveals escalonados.
@@ -377,7 +405,7 @@ mono, H2 display, cards `carbon`, chips mono, `Button variant="primary"`
 | Bloque | Contenido |
 | ------ | --------- |
 | `experience-muestra` | Puesto ficticio, grid 3/9, chips de tech |
-| `projects` | 3 cards (`bg-carbon`, `hover:border-ember/40`), índice + métrica |
+| `projects-muestra` | 3 cards (`bg-carbon`, `hover:border-ember/40`), índice + métrica |
 | `about` | Texto + 4 stats en cards `carbon` |
 | `contact` | Card `carbon` con CTA `mailto:` ficticio |
 | `icon-library` | 40 fichas de `components/icons/tech` (original, gris, Tabler) |
@@ -386,7 +414,7 @@ mono, H2 display, cards `carbon`, chips mono, `Button variant="primary"`
 sobre `#scroll-study`, porque es un laboratorio que se eliminará antes de
 publicar. También lleva su propio `<noscript>`.
 
-## 9. Movimiento
+## 10. Movimiento
 
 | Animación | Duración / easing | Disparador |
 | --------- | ----------------- | ---------- |
@@ -396,7 +424,9 @@ publicar. También lleva su propio `<noscript>`.
 | Intro de partículas | 4800ms `easeInOutSine` | carga |
 | `rise` (`animate-rise`) | 0.9s `--ease-site`, delay `0.55s + i·0.12s` | entrada de las celdas de logos |
 | `fade-in` (`animate-fade-in`) | 0.6s `ease-out` | disponible, sin uso actual |
-| `.v2-reveal` | 0.7s `--ease-site` + `--reveal-delay` | `IntersectionObserver` |
+| `.v2-reveal` | 0.9s `cubic-bezier(0.16, 1, 0.3, 1)` + `--reveal-delay`; opacity + translate + blur | `IntersectionObserver` |
+| Crossfade de proyectos | 0.6s `--ease-site`; opacity + translate + blur | scroll del track / clic |
+| Reveal móvil de proyectos | 0.6s `--ease-site`; opacity + translate + blur | `IntersectionObserver` |
 | Conveyor de logos | tick 2400ms, crossfade 1100ms | intervalo + visibilidad |
 | `v2-ring-spin` | 4.5s `linear infinite` | hover/focus del CTA |
 | Escala del CTA | 1 → 1.02 en 450ms `--ease-site` | hover/focus-within |
@@ -413,7 +443,7 @@ Política `prefers-reduced-motion`:
 - Los scripts escuchan `change` del media query y aplican el estado final sin
   recargar.
 
-## 10. Componentes y Starwind
+## 11. Componentes y Starwind
 
 Regla Starwind-first: todo lo interactivo se construye con
 `@/components/starwind/*` (`Button`, `Sheet`, `Tooltip`, `NavigationMenu`,
@@ -428,6 +458,7 @@ equivalente, y el hueco se documenta junto al componente.
 | `hero.astro` | Layout sticky + canvas + tira de logos |
 | `hero-logos.astro` | Conveyor ordenado; envuelve `TechIcon` con `Tooltip` |
 | `experience.astro` | Timeline editorial (contenido, no control) |
+| `projects.astro` | Escaparate con scroll: selector sticky + fichas de detalle (`projects.ts`) |
 | `scroll-study.astro` / `icon-library.astro` | Laboratorio temporal |
 
 Componentes Starwind instalados: `accordion`, `badge`, `button`, `card`,
@@ -448,7 +479,7 @@ toasts (v2 todavía no lo monta).
 - El botón interno conserva `variant="primary"` (ember/ink) y el `font-mono`
   uppercase del sistema.
 
-## 11. Iconografía
+## 12. Iconografía
 
 Dos capas de Tabler más los logos propios:
 
@@ -476,7 +507,7 @@ El tooltip de cada celda se actualiza con el icono activo
 (pointer: fine)` que suprime tooltips en táctil existe solo en el hero legacy;
 en v2 el `Tooltip` de Starwind responde a hover y foco.
 
-## 12. Accesibilidad
+## 13. Accesibilidad
 
 - Foco: `outline: 2px solid var(--color-ring)` con `offset 3px`; el anillo
   ember pasa AAA sobre ink, carbon y ash. No hay superficies claras donde
@@ -495,7 +526,7 @@ en v2 el `Tooltip` de Starwind responde a hover y foco.
 - `prefers-reduced-motion` se respeta en CSS y en cada script.
 - La página es `noindex, nofollow` mientras siga siendo borrador.
 
-## 13. TypeScript — reglas y tipos avanzados
+## 14. TypeScript — reglas y tipos avanzados
 
 Principio (skills `typescript-best-practices` + `typescript-advanced-types`):
 lo ilegal no se puede construir; lo externo se valida en la frontera; de lo
@@ -551,7 +582,7 @@ const navLinks = [
 Regla de oro: si un token o variante nuevo no rompe la compilación en todos
 sus usos, el tipo está mal escrito.
 
-## 14. Contratos DOM (markup ↔ scripts)
+## 15. Contratos DOM (markup ↔ scripts)
 
 | Selector / atributo | Owner | Uso |
 | ------------------- | ----- | --- |
@@ -562,10 +593,14 @@ sus usos, el tipo está mal escrito.
 | `main section[id]` | `navbar.ts` | Sección activa (incluye anidadas) |
 | `[data-v2-hero]`, `[data-v2-particles]`, `[data-v2-zone]` | `hero.ts` | Partículas y arte |
 | `[data-v2-hero-logos]`, `[data-v2-logo-cell]`, `[data-v2-logo]`, `[data-v2-logo-tooltip]` | `hero-logos.ts` | Conveyor y tooltip |
-| `[data-v2-reveal]` | `experience.ts` / `scroll-study.ts` | Reveal-on-scroll |
+| `[data-v2-reveal]` | `experience.ts` / `scroll-study.ts` | Reveal-on-scroll (acotado a su sección) |
+| `[data-v2-projects]`, `[data-project-track]`, `[data-project-stage]` | `projects.ts` | Raíz del escaparate y track sticky |
+| `[data-project-trigger]` / `[data-project-panel]` | `projects.ts` | Claves del selector ↔ panel |
+| `[data-project-counter]` / `[data-project-progress]` | `projects.ts` | Contador y barra de progreso |
+| `[data-active]` / `[data-visible]` | `projects.ts` + CSS | Estado del panel (desktop / móvil) |
 | `#experience` / `#scroll-study` + `[data-v2-hero]` | scripts | `--v2-lab-radius` |
 
-## 15. Pendientes antes de publicar
+## 16. Pendientes antes de publicar
 
 - Reemplazar los datos ficticios de `#experience` y eliminar
   `#scroll-study`/`#icon-library` (y sus scripts duplicados).

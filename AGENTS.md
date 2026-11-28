@@ -28,6 +28,7 @@ src/
 │       ├── nav-menu.astro # Shared Starwind NavigationMenu (desktop / sheet)
 │       ├── scroll-study.astro # Temporary fake section for scroll tests
 │       ├── icon-library.astro # Temporary icon comparison study
+│       ├── projects.astro # Scroll showcase: pinned stage + crossfading panels
 │       └── language-switcher.astro
 ├── data/                # Portfolio content (single module) + shared types
 │   ├── content.ts       # config, experience, projects, skills + re-exported tech lists
@@ -44,10 +45,11 @@ src/
 │   ├── docker-layout.astro
 │   └── v2-layout.astro  # V2 shell: favicon, noindex, fonts, scroll margins
 ├── lib/
-│   └── get-github-stats.ts
+│   ├── get-github-stats.ts
+│   └── projects-view.ts  # Locale-resolved project view model for the v2 proposals
 ├── pages/               # Thin routes only
 │   ├── index.astro      # English (/) → Layout + <Home lang="en" />
-│   ├── v2.astro         # V2 draft: navbar + hero + scroll-study
+│   ├── v2.astro         # V2 draft: navbar + hero + experience + projects + study
 │   ├── docker.astro     # Docker design study
 │   └── es/
 │       └── index.astro  # Spanish (/es/) → Layout + <Home lang="es" />
@@ -63,8 +65,9 @@ src/
 │   ├── v2/              # All V2 client scripts live here
 │   │   ├── hero.ts      # Particle intro anchored to the hero art zone
 │   │   ├── hero-logos.ts # Ordered conveyor: one cell per tick, no duplicate labels
-│   │   ├── navbar.ts    # Scroll % + active section (drawer state lives in Starwind Sheet)
-│   │   └── scroll-study.ts # Reveal-on-scroll + corner radius animation
+│   │   ├── navbar.ts    # Scroll % + active section + pill surface sync
+│   │   ├── scroll-study.ts # Reveal-on-scroll + corner radius animation
+│   │   └── projects.ts   # Scroll-driven project stage + click-to-jump
 │   └── top-bar.ts       # Live UTC clock
 ├── styles/
 │   ├── global.css       # Legacy Tailwind v4 tokens + global CSS layers
