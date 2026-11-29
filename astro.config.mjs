@@ -17,56 +17,8 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: 'Bebas Neue',
-      cssVariable: '--font-big',
-      provider: fontProviders.local(),
-      options: {
-        variants: [
-          {
-            weight: 400,
-            style: 'normal',
-            src: ['./src/assets/fonts/BebasNeue-Regular.woff2'],
-          },
-        ],
-      },
-    },
-    {
-      name: 'Space Grotesk',
-      cssVariable: '--font-sans',
-      provider: fontProviders.local(),
-      options: {
-        variants: [
-          {
-            weight: 300,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Light.woff2'],
-          },
-          {
-            weight: 400,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Regular.woff2'],
-          },
-          {
-            weight: 500,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Medium.woff2'],
-          },
-          {
-            weight: 600,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-SemiBold.woff2'],
-          },
-          {
-            weight: 700,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Bold.woff2'],
-          },
-        ],
-      },
-    },
-    {
       name: 'Inter Tight',
-      cssVariable: '--font-docker-display',
+      cssVariable: '--font-display',
       provider: fontProviders.local(),
       options: {
         variants: [
@@ -80,7 +32,7 @@ export default defineConfig({
     },
     {
       name: 'Inter',
-      cssVariable: '--font-docker-body',
+      cssVariable: '--font-body',
       provider: fontProviders.local(),
       options: {
         variants: [
