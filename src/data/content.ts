@@ -74,16 +74,16 @@ export const projects: Project[] = [
     name: "URL Shortener",
     nameEs: "URL Shortener",
     tagline:
-      "URL shortener in production. It issues custom codes and counts visits live. Cloudflare Workers serves each redirect from the edge in under 60ms.",
+      "URL shortener on serverless at the edge. It issues custom codes, counts visits live, manages your shorturls and more.",
     taglineEs:
-      "Acortador en producción. Emite códigos personalizados y cuenta visitas en vivo. Cloudflare Workers sirve cada redirección desde el edge en menos de 60ms.",
+      "Acortador de URLs con funcionamiento serverless en el edge. Emite códigos personalizados, cuenta visitas en vivo, administra tus shorturl y más funcionalidades.",
     tech: ["TypeScript", "Hono", "Drizzle ORM", "Cloudflare Workers", "Cloudflare D1", "Vue.js"],
     demo: "https://roly.top",
     github: "https://github.com/roldyoran/shorturl",
     // Image shown in the Projects section. Expected public path includes the 'porfolio' prefix per deployment.
     image: "/portfolio/imgs/url-shortener-demo-roldyoran.webp",
-    metrics: ["Live · p99 under 60ms", "REST API + OAuth", "Workers + D1"],
-    metricsEs: ["En vivo · p99 menos de 60ms", "API REST + OAuth", "Workers + D1"],
+    metrics: ["Live · p99 under 60ms", "Free to use", "REST API + OAuth", "Workers + D1"],
+    metricsEs: ["En vivo · p99 menos de 60ms", "Uso gratuito", "API REST + OAuth", "Workers + D1"],
   },
   {
     id: 2,
@@ -115,9 +115,9 @@ export const projects: Project[] = [
     name: "AI Front Skills",
     nameEs: "AI Front Skills",
     tagline:
-      "Registry of frontend design skills. Each entry shows a visual before and after comparison. Full-text search and topic filters cover English and Spanish.",
+      "Central registry of frontend design skills for AI agents. Each entry shows the visual before and after of using the skill. It works with any agent.",
     taglineEs:
-      "Registro de skills de diseño e interfaces. Cada entrada muestra una comparativa visual del antes y el después. La búsqueda de texto completo y los filtros por tema cubren inglés y español.",
+      "Registro centralizado de skills de diseño e interfaces para agentes de IA. Cada entrada muestra la comparativa visual del antes y el después de usar la skill. Funciona con cualquier agente.",
     tech: ["Astro", "TypeScript", "Tailwind CSS", "Svelte"],
     demo: "https://ai-front-skills.vercel.app",
     github: "https://github.com/roldyoran/ai-front-skills",
