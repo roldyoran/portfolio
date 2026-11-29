@@ -17,49 +17,29 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: 'Bebas Neue',
-      cssVariable: '--font-big',
+      name: 'Inter Tight',
+      cssVariable: '--font-display',
       provider: fontProviders.local(),
       options: {
         variants: [
           {
-            weight: 400,
+            weight: '300 500',
             style: 'normal',
-            src: ['./src/assets/fonts/BebasNeue-Regular.woff2'],
+            src: ['./src/assets/fonts/InterTight-Variable.woff2'],
           },
         ],
       },
     },
     {
-      name: 'Space Grotesk',
-      cssVariable: '--font-sans',
+      name: 'Inter',
+      cssVariable: '--font-body',
       provider: fontProviders.local(),
       options: {
         variants: [
           {
-            weight: 300,
+            weight: '300 500',
             style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Light.woff2'],
-          },
-          {
-            weight: 400,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Regular.woff2'],
-          },
-          {
-            weight: 500,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Medium.woff2'],
-          },
-          {
-            weight: 600,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-SemiBold.woff2'],
-          },
-          {
-            weight: 700,
-            style: 'normal',
-            src: ['./src/assets/fonts/SpaceGrotesk-Bold.woff2'],
+            src: ['./src/assets/fonts/Inter-Variable.woff2'],
           },
         ],
       },

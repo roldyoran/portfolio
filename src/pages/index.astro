@@ -1,12 +1,53 @@
 ---
 import Layout from "@/layouts/layout.astro";
-import Home from "@/components/home.astro";
+import Navbar from "@/components/navbar.astro";
+import Hero from "@/components/hero.astro";
+import Experience from "@/components/experience.astro";
+import Projects from "@/components/projects.astro";
+import About from "@/components/about.astro";
+import Contact from "@/components/contact.astro";
+import config, {
+  aboutEs,
+  experience as experienceData,
+  heroLogoLabels,
+  projects as projectData,
+} from "@/data/content";
+import { toProjectViews } from "@/lib/projects-view";
+import { toExperienceViews } from "@/lib/experience-view";
+import { useTranslations } from "@/i18n/ui";
 
-const title = "Edgar Alvarez | Ingeniero DevOps & Backend — Go, K8s, IA";
+const title = "Edgar Alvarez | Ingeniero en Sistemas — Backend, Cloud e IA";
 const description =
-  "Portafolio de Edgar Alvarez, ingeniero DevOps y backend en Guatemala. APIs en Go, Python y TypeScript, Kubernetes, cloud y harness de IA en producción.";
+  "Portafolio de Edgar Alvarez: APIs backend en Go, Python y TypeScript, Kubernetes y agentes de IA en producción.";
+const logosLabel = useTranslations("es").hero.technologies;
+
+const projects = toProjectViews(projectData, "es");
+const experience = toExperienceViews(experienceData, "es");
 ---
 
 <Layout title={title} description={description} lang="es">
-  <Home lang="es" />
+  <Navbar lang="es" />
+
+  <main id="main">
+    <Hero
+      hero={config.hero}
+      lang="es"
+      logosLabel={logosLabel}
+      logoItems={heroLogoLabels}
+    />
+
+    <Experience entries={experience} lang="es" />
+
+    <Projects projects={projects} lang="es" />
+
+    <About about={aboutEs} lang="es" />
+
+    <Contact lang="es" />
+  </main>
 </Layout>
+
+<script>
+  import { initReveal } from "@/scripts/reveal";
+
+  initReveal();
+</script>
