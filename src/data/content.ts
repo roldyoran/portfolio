@@ -62,12 +62,12 @@ export const experience: Experience[] = [
     highlights: [
       { value: "139", label: "Students", labelEs: "Estudiantes" },
       { value: "2", label: "Semesters", labelEs: "Semestres" },
-      { value: "5", label: "Technologies", labelEs: "Tecnologías" },
+      { value: "5+", label: "Technologies", labelEs: "Tecnologías" },
     ],
     description:
-      "I trained students in the USAC Operating Systems 1 lab as engineers. I taught virtualization with VirtManager, messaging with Kafka and RabbitMQ, and distributed caching with Valkey. I then assigned projects to apply them and graded each delivery against production criteria.",
+      "I trained students in the USAC Operating Systems 1 lab as engineers. Above all, I taught them Linux fundamentals, Docker, advanced Kubernetes, microservices, and virtualization with VirtManager. We also covered messaging with Kafka and RabbitMQ and distributed caching with Redis. I then assigned projects so they could put it all into practice and graded every delivery against production standards.",
     descriptionEs:
-      "Formé a estudiantes del laboratorio de Sistemas Operativos 1 de la USAC como ingenieros. Les enseñé virtualización con VirtManager, mensajería con Kafka y RabbitMQ, y caché distribuida con Valkey. Después les asigné proyectos para aplicarlas y califiqué cada entrega con criterios de producción.",
+      "Formé a estudiantes del laboratorio de Sistemas Operativos 1 de la USAC como ingenieros. Sobre todo les enseñé las bases de Linux, Docker, Kubernetes avanzado, microservicios y virtualización con VirtManager. Además trabajamos mensajería con Kafka y RabbitMQ y caché distribuida con Redis. Después les asigné proyectos para ponerlo todo en práctica y evalué cada entrega con estándares de producción.",
     tech: ["Linux", "Kubernetes", "gRPC", "Redis", "Grafana"],
     link: "https://roly.top/tutordtt",
   },
