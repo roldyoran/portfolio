@@ -188,9 +188,9 @@ const config: Config = {
     namePrimary: "Edgar",
     nameAccent: "Alvarez",
     description:
-      "Backend and DevOps engineer. I build and run Go and TypeScript services on Kubernetes, with AI agents in my daily workflow.",
+      "Systems and DevOps engineer. I build and operate backend software in the cloud, focused on reliable systems, AI and automation.",
     descriptionEs:
-      "Ingeniero backend y DevOps. Construyo y opero servicios en Go y TypeScript sobre Kubernetes, con agentes de IA en mi flujo diario.",
+      "Ingeniero en Sistemas y DevOps. Construyo y opero software backend en la nube, con foco en sistemas confiables, IA y automatización.",
   },
 };
 

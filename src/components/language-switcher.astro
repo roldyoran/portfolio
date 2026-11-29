@@ -1,5 +1,14 @@
 ---
 import { Button } from "@/components/starwind/button";
+import {
+  Dropdown,
+  DropdownContent,
+  DropdownLabel,
+  DropdownLinkItem,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "@/components/starwind/dropdown";
+import IconByName from "@/components/icons/icon-by-name.astro";
 import { languages, type Lang } from "@/i18n/config";
 import { useTranslations } from "@/i18n/ui";
 
@@ -25,32 +34,33 @@ const targets: { lang: Lang; href: string }[] = [
 const groupLabel = useTranslations(currentLang).language;
 ---
 
-<div class:list={["flex items-center gap-1", className]} role="group" aria-label={groupLabel}>
-  {
-    targets.map((target) =>
-      target.lang === currentLang ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          class="font-mono"
-          disabled
-          aria-current="true"
-          title={languages[target.lang]}
-        >
-          {target.lang.toUpperCase()}
-        </Button>
-      ) : (
-        <Button
-          href={target.href}
-          hreflang={target.lang}
-          variant="ghost"
-          size="sm"
-          class="font-mono"
-          title={languages[target.lang]}
-        >
-          {target.lang.toUpperCase()}
-        </Button>
-      ),
-    )
-  }
-</div>
+<Dropdown class={className}>
+  <DropdownTrigger asChild>
+    <Button variant="ghost" size="sm" class="w-28 justify-between font-mono" aria-label={groupLabel}>
+      <IconByName name="globe" size={16} />
+      {currentLang.toUpperCase()}
+      <IconByName name="chevron-down" size={14} />
+    </Button>
+  </DropdownTrigger>
+
+  <DropdownContent align="end" class="w-28 min-w-0">
+    <DropdownLabel>{groupLabel}</DropdownLabel>
+    <DropdownSeparator />
+    {
+      targets.map((target) => {
+        const active = target.lang === currentLang;
+        return (
+          <DropdownLinkItem
+            href={target.href}
+            hreflang={target.lang}
+            disabled={active}
+            aria-current={active ? "true" : undefined}
+          >
+            {active ? <IconByName name="check" size={16} /> : <span aria-hidden="true" class="size-4 shrink-0" />}
+            {languages[target.lang]}
+          </DropdownLinkItem>
+        );
+      })
+    }
+  </DropdownContent>
+</Dropdown>
