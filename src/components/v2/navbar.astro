@@ -27,7 +27,6 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const navLinks = [
-  { href: "#home", label: t.nav.home },
   { href: "#experience", label: t.nav.work },
   { href: "#projects", label: t.nav.projects },
   { href: "#about", label: t.nav.about },
@@ -47,13 +46,13 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
 
 <header class="v2-header" data-v2-header>
   <div class="v2-nav" data-v2-nav>
-    <a class="v2-wordmark" href="#home" aria-label="Edgar Alvarez — inicio">
+    <a class="v2-wordmark" href="#home" aria-label="Edgar Alvarez, inicio">
       <span class="v2-wordmark__dot" aria-hidden="true"></span>
       <span>@roldyoran</span>
     </a>
     <span class="v2-nav__pct" id="v2-scroll-pct" aria-hidden="true">00%</span>
 
-    <V2NavMenu items={navLinks} label={navLabel} activeHref="#home" />
+    <V2NavMenu items={navLinks} label={navLabel} activeHref="#experience" />
 
     <div class="v2-nav__utils">
       <Tooltip>

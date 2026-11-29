@@ -60,9 +60,9 @@ export const experience: Experience[] = [
       endEs: "Mayo 2026",
     },
     description:
-      "Teaching assistant for the Operating Systems I lab, supporting 139 students in hands-on Linux, virtualization with VirtManager, kernel modules and systems administration. I built distributed lab environments on Kubernetes with gRPC services, Kafka and RabbitMQ messaging, Redis and Valkey caching, plus Go and Rust automations for monitoring, with Grafana dashboards and Locust load testing.",
+      "I assisted the Operating Systems I lab and supported 139 students in Linux, virtualization with VirtManager, kernel modules and systems administration. I built distributed lab environments on Kubernetes with gRPC services, Kafka and RabbitMQ messaging, Redis and Valkey caching, and Go and Rust automations for monitoring. Grafana dashboards and Locust load tests verify each setup.",
     descriptionEs:
-      "Auxiliar del laboratorio de Sistemas Operativos I, apoyando a 139 estudiantes en Linux, virtualización con VirtManager, módulos del kernel y administración de sistemas. Armé entornos de prácticas distribuidos en Kubernetes con servicios gRPC, mensajería Kafka y RabbitMQ, caché Redis y Valkey, más automatizaciones en Go y Rust para monitoreo, con tableros Grafana y pruebas de carga Locust.",
+      "Apoyé el laboratorio de Sistemas Operativos I y a 139 estudiantes en Linux, virtualización con VirtManager, módulos del kernel y administración de sistemas. Armé entornos de prácticas distribuidos en Kubernetes con servicios gRPC, mensajería Kafka y RabbitMQ, caché en Redis y Valkey, y automatizaciones en Go y Rust para monitoreo. Tableros Grafana y pruebas de carga Locust verifican cada entorno.",
     tech: ["Linux", "Kubernetes", "gRPC", "Redis", "Grafana"],
     link: "https://roly.top/tutordtt",
   },
@@ -74,25 +74,25 @@ export const projects: Project[] = [
     name: "URL Shortener",
     nameEs: "URL Shortener",
     tagline:
-      "Production URL shortener with custom codes, a live visit counter and an OAuth-secured REST API, served from the edge in under 60ms.",
+      "URL shortener in production. It issues custom codes and counts visits live. Cloudflare Workers serves each redirect from the edge in under 60ms.",
     taglineEs:
-      "Acortador en producción con códigos personalizados, contador de visitas en vivo y API REST con OAuth, servido desde el edge en menos de 60ms.",
+      "Acortador en producción. Emite códigos personalizados y cuenta visitas en vivo. Cloudflare Workers sirve cada redirección desde el edge en menos de 60ms.",
     tech: ["TypeScript", "Hono", "Drizzle ORM", "Cloudflare Workers", "Cloudflare D1", "Vue.js"],
     demo: "https://roly.top",
     github: "https://github.com/roldyoran/shorturl",
     // Image shown in the Projects section. Expected public path includes the 'porfolio' prefix per deployment.
     image: "/portfolio/imgs/url-shortener-demo-roldyoran.webp",
-    metrics: ["Live · p99 <60ms", "REST API + OAuth", "Workers + D1"],
-    metricsEs: ["En vivo · p99 <60ms", "API REST + OAuth", "Workers + D1"],
+    metrics: ["Live · p99 under 60ms", "REST API + OAuth", "Workers + D1"],
+    metricsEs: ["En vivo · p99 menos de 60ms", "API REST + OAuth", "Workers + D1"],
   },
   {
     id: 2,
     name: "Olympic Monitoring Platform",
     nameEs: "Plataforma de Monitoreo Olímpico",
     tagline:
-      "Live monitoring platform with Go and Rust microservices, Kafka messaging and Grafana observability, autoscaled on GKE.",
+      "Monitoring platform for live data. Go and Rust microservices publish through Kafka. Grafana shows the metrics. The platform autoscales on Google Kubernetes Engine.",
     taglineEs:
-      "Plataforma de monitoreo en vivo con microservicios en Go y Rust, mensajería Kafka y observabilidad Grafana, autoescalada en GKE.",
+      "Plataforma de monitoreo de datos en vivo. Microservicios en Go y Rust publican con Kafka. Grafana muestra las métricas. La plataforma autoescala en Google Kubernetes Engine.",
     tech: [
       "Go",
       "Rust",
@@ -107,17 +107,17 @@ export const projects: Project[] = [
     github: "https://github.com/roldyoran/gke-k8s-olympic-microservices",
     // Image shown in the Projects section. Expected public path includes the 'porfolio' prefix per deployment.
     image: "/portfolio/imgs/gke-olimpic-platform-roldyoran.webp",
-    metrics: ["GKE autoscaling", "gRPC + Kafka", "Prometheus / Grafana"],
-    metricsEs: ["Autoescalado GKE", "gRPC + Kafka", "Prometheus / Grafana"],
+    metrics: ["Google Kubernetes Engine autoscaling", "gRPC + Kafka", "Prometheus / Grafana"],
+    metricsEs: ["Autoescalado en Google Kubernetes Engine", "gRPC + Kafka", "Prometheus / Grafana"],
   },
   {
     id: 3,
     name: "AI Front Skills",
     nameEs: "AI Front Skills",
     tagline:
-      "Skills registry for frontend design-engineering with visual before/after comparisons, full-text search and topic filters, in English and Spanish.",
+      "Registry of frontend design skills. Each entry shows a visual before and after comparison. Full-text search and topic filters cover English and Spanish.",
     taglineEs:
-      "Registro de skills de diseño e interfaces con comparativas visuales antes/después, búsqueda full-text y filtros por tema, en inglés y español.",
+      "Registro de skills de diseño e interfaces. Cada entrada muestra una comparativa visual del antes y el después. La búsqueda de texto completo y los filtros por tema cubren inglés y español.",
     tech: ["Astro", "TypeScript", "Tailwind CSS", "Svelte"],
     demo: "https://ai-front-skills.vercel.app",
     github: "https://github.com/roldyoran/ai-front-skills",
@@ -186,8 +186,8 @@ const config: Config = {
   },
   hero: {
     index: "01",
-    role: "DevOps & Backend Engineer, AI Harness",
-    roleEs: "Ingeniero DevOps & Backend, Harness de IA",
+    role: "DevOps and Systems Engineer, AI agents",
+    roleEs: "Ingeniero de Sistemas y DevOps, agentes de IA",
     namePrimary: "Edgar",
     nameAccent: "Alvarez",
     backdrop: "EDGAR",
@@ -195,8 +195,8 @@ const config: Config = {
       "Backend and DevOps engineer. I build and run Go and TypeScript services on Kubernetes, with AI agents in my daily workflow.",
     descriptionEs:
       "Ingeniero backend y DevOps. Construyo y opero servicios en Go y TypeScript sobre Kubernetes, con agentes de IA en mi flujo diario.",
-    tagline: "APIs, K8s & AI Harness<br />shipped to production.",
-    taglineEs: "APIs, K8s y Harness de IA<br />en producción.",
+    tagline: "APIs, Kubernetes and AI agents<br />in production.",
+    taglineEs: "APIs, Kubernetes y agentes de IA<br />en producción.",
     years: "5+",
     focus: "DevOps & Systems Engineering",
     reqDay: "60ms",
@@ -204,12 +204,12 @@ const config: Config = {
   },
   bio: [
     {
-        text: "I studied Computer Science and Systems Engineering at USAC and worked as a teaching assistant for the Operating Systems 1 lab for two semesters, teaching Linux, Docker, Kubernetes, kernel modules, VMs and Google Cloud Platform. I enjoy building backend APIs (Go, Python, TypeScript) and working with K8s and CI/CD. I use AI harnesses daily (Claude Code, OpenCode, Pi/Oh-my-pi) with my own configurations, plus open LLMs for automation. I'm looking for Junior Fullstack and DevOps roles.",
+        text: "I studied Computer Science and Systems Engineering at USAC. I worked as a teaching assistant for the Operating Systems 1 lab for two semesters. I taught Linux, Docker, Kubernetes, kernel modules, virtual machines and Google Cloud. I build backend APIs in Go, Python and TypeScript, and I work with Kubernetes and continuous integration and delivery. I use AI agents daily: Claude Code, OpenCode, Pi and Oh-my-pi with my own config files, plus open LLMs for automation. I am looking for junior fullstack and DevOps roles.",
     },
   ],
   bioEs: [
     {
-        text: "Estudié Ingeniería en Ciencias y Sistemas en la USAC y fui auxiliar docente del laboratorio de Sistemas Operativos 1 durante dos semestres, enseñando Linux, Docker, Kubernetes, módulos del kernel, VMs y Google Cloud Platform. Disfruto construir APIs backend (Go, Python, TypeScript) y trabajar con K8s y CI/CD. Uso a diario harness de IA (Claude Code, OpenCode, Pi/Oh-my-pi) con mis propias configuraciones, además de LLMs abiertos para automatización. Busco roles Junior Fullstack y DevOps.",
+        text: "Estudié Ingeniería en Ciencias y Sistemas en la USAC. Fui auxiliar docente del laboratorio de Sistemas Operativos 1 durante dos semestres. Enseñé Linux, Docker, Kubernetes, módulos del kernel, máquinas virtuales y Google Cloud. Construyo APIs backend en Go, Python y TypeScript, y trabajo con Kubernetes e integración y entrega continuas. Uso agentes de IA a diario: Claude Code, OpenCode, Pi y Oh-my-pi con mis propios archivos de configuración, además de LLMs abiertos para automatización. Busco roles junior fullstack y DevOps.",
     },
   ],
   marquee: [

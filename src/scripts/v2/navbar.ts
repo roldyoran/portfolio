@@ -48,6 +48,65 @@ interface SectionBox {
   readonly top: number;
 }
 
+/** Breathing room between the fixed pill and the landed title, in px. */
+const NAV_GAP = 12;
+/** Pill height used before the header is measurable. */
+const NAV_FALLBACK_HEIGHT = 68;
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function navOffset(): number {
+  const header = document.querySelector<HTMLElement>("[data-v2-header]");
+  const height = header?.getBoundingClientRect().height;
+  if (height === undefined || height === 0) return NAV_FALLBACK_HEIGHT + NAV_GAP;
+  return height + NAV_GAP;
+}
+
+/**
+ * Anchor lands on the labelled heading, not the section edge: the v2
+ * sections carry a large top padding (`pt-24`/`md:pt-32`) for the stacked
+ * lab look, so jumping to the edge leaves a void above the title.
+ */
+function scrollTargetFor(section: HTMLElement): HTMLElement {
+  const labelledBy = section.getAttribute("aria-labelledby");
+  if (labelledBy !== null) {
+    const heading = document.getElementById(labelledBy);
+    if (heading !== null) return heading;
+  }
+  return section;
+}
+
+function scrollToId(id: string, smooth: boolean): void {
+  if (id === "" || id === "home") {
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+    return;
+  }
+  const section = document.getElementById(id);
+  if (section === null) return;
+  const target = scrollTargetFor(section);
+  const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
+  window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+}
+
+/** Replaces the native anchor jump (section edge) with a title-aware offset. */
+function bindAnchorOffset(scope: ParentNode): void {
+  const anchors = Array.from(scope.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+  for (const anchor of anchors) {
+    anchor.addEventListener("click", (event) => {
+      const href = anchor.getAttribute("href");
+      if (href === null || !href.startsWith("#")) return;
+      const id = href.slice(1);
+      if (id === "") return;
+      // Other listeners (mobile drawer close) still run; only the jump is replaced.
+      event.preventDefault();
+      scrollToId(id, !prefersReducedMotion());
+      window.history.pushState(null, "", href);
+    });
+  }
+}
+
 function formatPercent(value: number): string {
   return `${String(value).padStart(2, "0")}%`;
 }
@@ -131,6 +190,17 @@ export function initV2Navbar(): void {
 
   const percentLabel = document.querySelector<HTMLElement>("#v2-scroll-pct");
   const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-v2-nav-link]"));
+
+  const header = nav.closest("[data-v2-header]") ?? document;
+  bindAnchorOffset(header);
+
+  // Deep links and back/forward land on the title, not the section edge.
+  if (window.location.hash.length > 1) {
+    requestAnimationFrame(() => scrollToId(window.location.hash.slice(1), false));
+  }
+  window.addEventListener("hashchange", () => {
+    scrollToId(window.location.hash.slice(1), false);
+  });
 
   /* Top-level sections own the surface; nested ones inherit it and would
      confuse the probe. Active links, however, can point to nested ids. */

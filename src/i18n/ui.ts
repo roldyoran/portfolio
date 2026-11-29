@@ -8,7 +8,7 @@ export const ui = {
       projects: "Projects",
       about: "About",
       contact: "Contact",
-      hireMe: "Contact Me",
+      hireMe: "Contact",
     },
     topbar: {
       availableForHire: "Available for hire",
@@ -29,8 +29,8 @@ export const ui = {
       availability: "Available - Guatemala",
       cards: {
         backend: "Backend APIs",
-        cloud: "Cloud & K8s",
-        ai: "AI Harness",
+        cloud: "Cloud and Kubernetes",
+        ai: "AI Agents",
       },
     },
     experience: {
@@ -86,7 +86,7 @@ export const ui = {
       projects: "Proyectos",
       about: "Sobre mí",
       contact: "Contacto",
-      hireMe: "Contáctame",
+      hireMe: "Contactar",
     },
     topbar: {
       availableForHire: "Disponible para trabajar",
@@ -107,8 +107,8 @@ export const ui = {
       availability: "Disponible - Guatemala",
       cards: {
         backend: "APIs Backend",
-        cloud: "Cloud y K8s",
-        ai: "Harness de IA",
+        cloud: "Cloud y Kubernetes",
+        ai: "Agentes de IA",
       },
     },
     experience: {
