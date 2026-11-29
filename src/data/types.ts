@@ -62,6 +62,12 @@ export interface Period {
   endEs: string;
 }
 
+export interface ExperienceHighlight {
+  value: string;
+  label: string;
+  labelEs: string;
+}
+
 export interface Experience {
   id: number;
   company: string;
@@ -72,6 +78,7 @@ export interface Experience {
   description: string;
   descriptionEs: string;
   tech: string[];
+  highlights?: ExperienceHighlight[];
   link?: string;
 }
 

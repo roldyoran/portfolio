@@ -59,10 +59,15 @@ export const experience: Experience[] = [
       end: "May 2026",
       endEs: "Mayo 2026",
     },
+    highlights: [
+      { value: "139", label: "Students", labelEs: "Estudiantes" },
+      { value: "2", label: "Semesters", labelEs: "Semestres" },
+      { value: "5", label: "Technologies", labelEs: "Tecnologías" },
+    ],
     description:
-      "I assisted the Operating Systems I lab and supported 139 students in Linux, virtualization with VirtManager, kernel modules and systems administration. I built distributed lab environments on Kubernetes with gRPC services, Kafka and RabbitMQ messaging, Redis and Valkey caching, and Go and Rust automations for monitoring. Grafana dashboards and Locust load tests verify each setup.",
+      "I trained students in the USAC Operating Systems 1 lab as engineers. I taught virtualization with VirtManager, messaging with Kafka and RabbitMQ, and distributed caching with Valkey. I then assigned projects to apply them and graded each delivery against production criteria.",
     descriptionEs:
-      "Apoyé el laboratorio de Sistemas Operativos I y a 139 estudiantes en Linux, virtualización con VirtManager, módulos del kernel y administración de sistemas. Armé entornos de prácticas distribuidos en Kubernetes con servicios gRPC, mensajería Kafka y RabbitMQ, caché en Redis y Valkey, y automatizaciones en Go y Rust para monitoreo. Tableros Grafana y pruebas de carga Locust verifican cada entorno.",
+      "Formé a estudiantes del laboratorio de Sistemas Operativos 1 de la USAC como ingenieros. Les enseñé virtualización con VirtManager, mensajería con Kafka y RabbitMQ, y caché distribuida con Valkey. Después les asigné proyectos para aplicarlas y califiqué cada entrega con criterios de producción.",
     tech: ["Linux", "Kubernetes", "gRPC", "Redis", "Grafana"],
     link: "https://roly.top/tutordtt",
   },

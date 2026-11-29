@@ -3,7 +3,7 @@ import TechIcon from "@/components/icons/tech-icon.astro";
 import IconByName from "@/components/icons/icon-by-name.astro";
 import TablerTechIcon from "@/components/icons/tabler-tech-icon.astro";
 import { Button } from "@/components/starwind/button";
-import type { ProjectView } from "@/lib/projects-view";
+import { toLetter, type ProjectView } from "@/lib/projects-view";
 import { getTech } from "@/data/technologies";
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 
 const { projects, sectionId = "projects" } = Astro.props;
 const titleId = `${sectionId}-title`;
-const total = String(projects.length).padStart(2, "0");
+const total = toLetter(projects.length);
 
 /**
  * Prefiere el logo `.astro` original de `components/icons/tech`; si el catálogo
