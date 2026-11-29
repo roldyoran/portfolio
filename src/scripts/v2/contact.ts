@@ -11,14 +11,14 @@ const COPIED_TITLE = "Correo copiado";
 const ERROR_TITLE = "No se pudo copiar el correo";
 
 async function copyEmail(button: HTMLElement): Promise<void> {
-  const { v2CopyEmail: email } = button.dataset;
+  const { v2CopyEmail: email, v2CopiedTitle, v2ErrorTitle } = button.dataset;
   if (email === undefined || email === "") return;
 
   try {
     await navigator.clipboard.writeText(email);
-    toast.success(COPIED_TITLE, { description: email });
+    toast.success(v2CopiedTitle ?? COPIED_TITLE, { description: email });
   } catch {
-    toast.error(ERROR_TITLE);
+    toast.error(v2ErrorTitle ?? ERROR_TITLE);
   }
 }
 

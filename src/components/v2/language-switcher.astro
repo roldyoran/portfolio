@@ -1,48 +1,55 @@
 ---
-import type { Lang } from "@/i18n/config";
+import { Button } from "@/components/starwind/button";
+import { languages, type Lang } from "@/i18n/config";
 
 interface Props {
+  /** Active locale. */
   currentLang: Lang;
-  esHref: string;
-  enHref: string;
+  /** Locale-less page path, e.g. "/v2". */
+  path?: string;
+  class?: string;
 }
 
-const { currentLang, esHref, enHref } = Astro.props;
+const { currentLang, path = "/", class: className } = Astro.props;
 
-interface SwitchLink {
-  href: string;
-  label: string;
-  lang: Lang;
-  active: boolean;
-}
+const base = import.meta.env.BASE_URL || "/";
+const baseUrl = base.endsWith("/") ? base.slice(0, -1) : base;
+const cleanPath = path === "/" ? "" : path;
 
-const links: SwitchLink[] = [
-  { href: enHref, label: "English", lang: "en", active: currentLang === "en" },
-  { href: esHref, label: "Español", lang: "es", active: currentLang === "es" },
+const targets: { lang: Lang; href: string }[] = [
+  { lang: "es", href: `${baseUrl}${cleanPath === "" ? "/" : cleanPath}` },
+  { lang: "en", href: `${baseUrl}/en${cleanPath}` },
 ];
+
+const groupLabel = currentLang === "es" ? "Idioma" : "Language";
 ---
 
-<div
-  class="flex items-center gap-1.5 font-mono text-[0.65rem] tracking-wider"
-  role="navigation"
-  aria-label="Language"
->
+<div class:list={["flex items-center gap-1", className]} role="group" aria-label={groupLabel}>
   {
-    links.map((link, index) => (
-      <>
-        {index > 0 && <span class="text-cream/40">/</span>}
-        <a
-          href={link.href}
-          hreflang={link.lang}
-          aria-current={link.active ? "true" : "false"}
-          class:list={[
-            "px-1.5 py-0.5 no-underline transition-colors duration-200",
-            link.active ? "font-bold text-ember" : "text-cream/60 hover:text-cream",
-          ]}
+    targets.map((target) =>
+      target.lang === currentLang ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          class="font-mono"
+          disabled
+          aria-current="true"
+          title={languages[target.lang]}
         >
-          {link.label}
-        </a>
-      </>
-    ))
+          {target.lang.toUpperCase()}
+        </Button>
+      ) : (
+        <Button
+          href={target.href}
+          hreflang={target.lang}
+          variant="ghost"
+          size="sm"
+          class="font-mono"
+          title={languages[target.lang]}
+        >
+          {target.lang.toUpperCase()}
+        </Button>
+      ),
+    )
   }
 </div>

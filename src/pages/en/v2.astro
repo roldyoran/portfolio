@@ -1,0 +1,52 @@
+---
+import V2Layout from "@/layouts/v2-layout.astro";
+import V2Navbar from "@/components/v2/navbar.astro";
+import V2Hero from "@/components/v2/hero.astro";
+import V2Experience from "@/components/v2/experience.astro";
+import V2Projects from "@/components/v2/projects.astro";
+import V2About from "@/components/v2/about.astro";
+import V2Contact from "@/components/v2/contact.astro";
+import config, {
+  about as aboutEn,
+  experience as experienceData,
+  heroLogoLabels,
+  projects as projectData,
+} from "@/data/content";
+import { toProjectViews } from "@/lib/projects-view";
+import { toExperienceViews } from "@/lib/experience-view";
+
+const title = "Edgar Alvarez, portfolio v2, draft";
+const description =
+  "V2 draft of Edgar Alvarez's portfolio. Dark theme with navigation, hero, experience and projects.";
+const logosLabel = "Technologies";
+
+const projects = toProjectViews(projectData, "en");
+const experience = toExperienceViews(experienceData, "en");
+---
+
+<V2Layout title={title} description={description} lang="en">
+  <V2Navbar lang="en" />
+
+  <main id="v2-main">
+    <V2Hero
+      hero={config.hero}
+      lang="en"
+      logosLabel={logosLabel}
+      logoItems={heroLogoLabels}
+    />
+
+    <V2Experience entries={experience} lang="en" />
+
+    <V2Projects projects={projects} lang="en" />
+
+    <V2About about={aboutEn} lang="en" />
+
+    <V2Contact lang="en" />
+  </main>
+</V2Layout>
+
+<script>
+  import { initV2Reveal } from "@/scripts/v2/reveal";
+
+  initV2Reveal();
+</script>

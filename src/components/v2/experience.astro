@@ -1,13 +1,17 @@
 ---
 import TechIcon from "@/components/icons/tech-icon.astro";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
 import type { ExperienceView } from "@/lib/experience-view";
 import { getTech } from "@/data/technologies";
 
 interface Props {
   readonly entries: readonly ExperienceView[];
+  readonly lang: Lang;
 }
 
-const { entries } = Astro.props;
+const { entries, lang } = Astro.props;
+const t = useTranslations(lang);
 
 /**
  * Prefiere el logo `.astro` original de `components/icons/tech`; si el catálogo
@@ -35,7 +39,7 @@ function resolveIconVariant(label: string): "original" | "auto" {
       >
         <span class="text-ember">02</span>
         <span aria-hidden="true" class="text-cream/35">·</span>
-        Experiencia
+        {t.nav.work}
       </h2>
     </header>
 

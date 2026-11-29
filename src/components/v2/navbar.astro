@@ -15,6 +15,7 @@ import {
 } from "@/components/starwind/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/starwind/tooltip";
 import RingCta from "@/components/v2/ring-cta.astro";
+import V2LanguageSwitcher from "@/components/v2/language-switcher.astro";
 import V2NavMenu from "@/components/v2/nav-menu.astro";
 import config from "@/data/content";
 import type { Lang } from "@/i18n/config";
@@ -89,6 +90,8 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
         <TooltipContent>LinkedIn</TooltipContent>
       </Tooltip>
 
+      <V2LanguageSwitcher currentLang={lang} path="/v2" />
+
       <Button
         href={cvUrl}
         variant="outline"
@@ -150,6 +153,10 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
           >
             {t.nav.hireMe}
           </RingCta>
+
+          <div class="flex w-full justify-center">
+            <V2LanguageSwitcher currentLang={lang} path="/v2" />
+          </div>
         </SheetFooter>
       </SheetContent>
     </Sheet>

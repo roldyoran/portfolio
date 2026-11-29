@@ -1,11 +1,15 @@
 ---
 import type { AboutSection } from "@/data/types";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   readonly about: AboutSection;
+  readonly lang: Lang;
 }
 
-const { about } = Astro.props;
+const { about, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section
@@ -22,7 +26,7 @@ const { about } = Astro.props;
       >
         <span class="text-ember">04</span>
         <span aria-hidden="true" class="text-cream/35">·</span>
-        Sobre mí
+        {t.nav.about}
       </h2>
     </header>
 

@@ -5,9 +5,26 @@ import IconByName from "@/components/icons/icon-by-name.astro";
 import { Button } from "@/components/starwind/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/starwind/tooltip";
 import config from "@/data/content";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
+
+interface Props {
+  readonly lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 
 const email = config.email;
-const mailto = `mailto:${email}?subject=${encodeURIComponent("Contacto desde el portfolio")}`;
+const subject =
+  lang === "es" ? "Contacto desde el portfolio" : "Contact from my portfolio";
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const talkTitle = lang === "es" ? "Hablemos" : "Let's talk";
+const sendLabel = lang === "es" ? "Enviar mensaje" : "Send message";
+const copyLabel = lang === "es" ? "Copiar correo" : "Copy email";
+const copiedTitle = lang === "es" ? "Correo copiado" : "Email copied";
+const copyErrorTitle =
+  lang === "es" ? "No se pudo copiar el correo" : "Could not copy the email";
 
 const base = import.meta.env.BASE_URL || "/";
 const baseUrl = base.endsWith("/") ? base : `${base}/`;
@@ -29,7 +46,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
       >
         <span class="text-ember">05</span>
         <span aria-hidden="true" class="text-cream/35">·</span>
-        Contacto
+        {t.nav.contact}
       </h2>
 
       <p
@@ -37,7 +54,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
         data-v2-reveal
         style="--reveal-delay:80ms"
       >
-        Hablemos<span class="text-ember">.</span>
+        {talkTitle}<span class="text-ember">.</span>
       </p>
 
       <a
@@ -55,13 +72,13 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
         style="--reveal-delay:240ms"
       >
         <Button href={mailto} variant="primary" size="lg" class="font-mono">
-          Enviar mensaje
+          {sendLabel}
           <IconByName name="arrow-up-right" size={18} />
         </Button>
 
-        <Button data-v2-copy-email={email} variant="outline" size="lg" class="font-mono">
+        <Button data-v2-copy-email={email} data-v2-copied-title={copiedTitle} data-v2-error-title={copyErrorTitle} variant="outline" size="lg" class="font-mono">
           <IconByName name="copy" size={18} />
-          Copiar correo
+          {copyLabel}
         </Button>
 
         <Button
@@ -73,7 +90,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
           class="font-mono"
         >
           <IconByName name="file-download" size={18} />
-          Descargar CV
+          {t.hero.downloadCV}
         </Button>
       </div>
 
