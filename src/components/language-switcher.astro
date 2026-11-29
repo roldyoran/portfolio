@@ -36,14 +36,14 @@ const groupLabel = useTranslations(currentLang).language;
 
 <Dropdown class={className}>
   <DropdownTrigger asChild>
-    <Button variant="ghost" size="sm" class="font-mono" aria-label={groupLabel}>
+    <Button variant="ghost" size="sm" class="w-28 justify-between font-mono" aria-label={groupLabel}>
       <IconByName name="globe" size={16} />
       {currentLang.toUpperCase()}
       <IconByName name="chevron-down" size={14} />
     </Button>
   </DropdownTrigger>
 
-  <DropdownContent align="end">
+  <DropdownContent align="end" class="w-28 min-w-0">
     <DropdownLabel>{groupLabel}</DropdownLabel>
     <DropdownSeparator />
     {
@@ -56,7 +56,7 @@ const groupLabel = useTranslations(currentLang).language;
             disabled={active}
             aria-current={active ? "true" : undefined}
           >
-            {active && <IconByName name="check" size={16} />}
+            {active ? <IconByName name="check" size={16} /> : <span aria-hidden="true" class="size-4 shrink-0" />}
             {languages[target.lang]}
           </DropdownLinkItem>
         );
