@@ -141,7 +141,7 @@ function sortTech(labels: readonly string[]): string[] {
                           size="sm"
                           class="font-mono font-semibold tracking-widest"
                         >
-                          Ver demo
+                          {t.projects.viewDemo}
                           <IconByName name="arrow-up-right" size={14} />
                         </Button>
                         <Button
@@ -153,7 +153,7 @@ function sortTech(labels: readonly string[]): string[] {
                           class="font-mono tracking-widest"
                         >
                           <TablerTechIcon name="brand-github" size={14} />
-                          Código
+                          {t.projects.readCode}
                         </Button>
                       </>
                     ) : (
@@ -166,7 +166,7 @@ function sortTech(labels: readonly string[]): string[] {
                         class="font-mono font-semibold tracking-widest"
                       >
                         <TablerTechIcon name="brand-github" size={14} />
-                        Ver repositorio
+                        {t.projects.viewRepository}
                         <IconByName name="arrow-up-right" size={14} />
                       </Button>
                     )}

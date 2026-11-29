@@ -56,6 +56,8 @@ export const ui = {
       stackOf: "Stack of",
       live: "Live",
       repository: "Repository",
+      viewDemo: "View demo",
+      viewRepository: "View repository",
     },
     about: {
       title: "About",
@@ -153,6 +155,8 @@ export const ui = {
       stackOf: "Stack de",
       live: "En vivo",
       repository: "Repositorio",
+      viewDemo: "Ver demo",
+      viewRepository: "Ver repositorio",
     },
     about: {
       title: "Sobre mí",
