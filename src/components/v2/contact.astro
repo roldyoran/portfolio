@@ -24,7 +24,8 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
     <div class="flex flex-col items-center text-center">
       <h2
         id="v2-contact-title"
-        class="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
+        class="v2-reveal inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
+        data-v2-reveal
       >
         <span class="text-ember">05</span>
         <span aria-hidden="true" class="text-cream/35">·</span>
@@ -32,20 +33,26 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
       </h2>
 
       <p
-        class="mt-10 font-display text-[clamp(52px,12vw,168px)] leading-[0.92] tracking-[-0.03em] text-cream"
+        class="v2-reveal mt-10 font-display text-[clamp(52px,12vw,168px)] leading-[0.92] tracking-[-0.03em] text-cream"
+        data-v2-reveal
+        style="--reveal-delay:80ms"
       >
         Hablemos<span class="text-ember">.</span>
       </p>
 
       <a
         href={mailto}
-        class="mt-12 max-w-full font-display text-[clamp(22px,4.4vw,60px)] leading-none tracking-[-0.02em] break-all text-cream transition-colors hover:text-ember focus-visible:text-ember"
+        class="v2-reveal mt-12 max-w-full font-display text-[clamp(22px,4.4vw,60px)] leading-none tracking-[-0.02em] break-all text-cream transition-colors hover:text-ember focus-visible:text-ember"
+        data-v2-reveal
+        style="--reveal-delay:160ms"
       >
         {email}
       </a>
 
       <div
-        class="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+        class="v2-reveal mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+        data-v2-reveal
+        style="--reveal-delay:240ms"
       >
         <Button href={mailto} variant="primary" size="lg" class="font-mono">
           Enviar mensaje
@@ -70,7 +77,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
         </Button>
       </div>
 
-      <div class="mt-8 flex items-center gap-2">
+      <div class="v2-reveal mt-8 flex items-center gap-2" data-v2-reveal style="--reveal-delay:320ms">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button

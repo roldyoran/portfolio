@@ -69,7 +69,8 @@ src/
 │   │   ├── hero.ts      # Particle intro anchored to the hero art zone
 │   │   ├── hero-logos.ts # Ordered conveyor: one cell per tick, no duplicate labels
 │   │   ├── navbar.ts    # Scroll % + active section + pill surface sync
-│   │   ├── scroll-study.ts # Reveal-on-scroll + corner radius animation
+│   │   ├── reveal.ts    # Shared reveal-on-scroll for every [data-v2-reveal]
+│   │   ├── scroll-study.ts # Corner radius animation for the study section
 │   │   └── projects.ts   # Scroll-driven project stage + click-to-jump
 │   └── top-bar.ts       # Live UTC clock
 ├── styles/

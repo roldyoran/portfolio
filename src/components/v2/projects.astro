@@ -53,7 +53,7 @@ function sortTech(labels: readonly string[]): string[] {
   class="v2-lab relative z-10 bg-ink text-cream"
 >
   <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-20 md:pt-32 lg:px-16">
-    <header class="max-w-[68ch]">
+    <header class="v2-reveal max-w-[68ch]" data-v2-reveal>
       <h2
         id={titleId}
         class="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
@@ -69,7 +69,11 @@ function sortTech(labels: readonly string[]): string[] {
         projects.map((project, position) => {
           const flip = position % 2 === 1;
           return (
-            <li class="border-t border-cream/10 py-10 first:mt-0 last:border-b md:py-12">
+            <li
+              class="v2-reveal border-t border-cream/10 py-10 first:mt-0 last:border-b md:py-12"
+              data-v2-reveal
+              style={`--reveal-delay:${position * 80}ms`}
+            >
               <article
                 aria-labelledby={`${sectionId}-row-${project.index}-title`}
                 class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"

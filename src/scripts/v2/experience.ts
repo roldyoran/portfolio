@@ -1,54 +1,12 @@
 /**
  * V2 experience section:
- * - reveal-on-scroll for timeline cards
  * - "unrounding" of the dark section's top corners as the hero is covered
+ *
+ * Scroll reveals for the timeline rows are handled by the shared
+ * `@/scripts/v2/reveal` module.
  */
 
 const MAX_EDGE_RADIUS = 48;
-
-function initReveals(): void {
-  const revealItems = Array.from(
-    document.querySelectorAll<HTMLElement>("#experience [data-v2-reveal]"),
-  );
-  if (revealItems.length === 0) return;
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  const showAll = (): void => {
-    for (const element of revealItems) {
-      element.classList.add("is-visible");
-    }
-  };
-
-  if (reduceMotion.matches) {
-    showAll();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    },
-    /* Arranca cuando el borde superior del bloque entra en el 88% del
-       viewport, en vez de esperar un porcentaje de su propia altura: el
-       timing es igual para tarjetas cortas y largas. */
-    { threshold: 0, rootMargin: "0px 0px -12% 0px" },
-  );
-
-  for (const element of revealItems) {
-    observer.observe(element);
-  }
-
-  reduceMotion.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    observer.disconnect();
-    showAll();
-  });
-}
 
 function initEdgeRadius(): void {
   const section = document.querySelector<HTMLElement>("#experience");
@@ -86,6 +44,5 @@ function initEdgeRadius(): void {
 }
 
 export function initV2Experience(): void {
-  initReveals();
   initEdgeRadius();
 }

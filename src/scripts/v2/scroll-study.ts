@@ -1,47 +1,12 @@
 /**
  * Temporary V2 study section:
- * - reveal-on-scroll for the fake content blocks
- * - “unrounding” of the light section's top corners as the hero is covered
+ * - "unrounding" of the light section's top corners as the hero is covered
+ *
+ * Scroll reveals for the fake content blocks are handled by the shared
+ * `@/scripts/v2/reveal` module.
  */
 
 const MAX_EDGE_RADIUS = 48;
-
-function initReveals(): void {
-  const revealItems = Array.from(
-    document.querySelectorAll<HTMLElement>("#scroll-study [data-v2-reveal]"),
-  );
-  if (revealItems.length === 0) return;
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  const showAll = (): void => {
-    revealItems.forEach((element) => element.classList.add("is-visible"));
-  };
-
-  if (reduceMotion.matches) {
-    showAll();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0, rootMargin: "0px 0px -12% 0px" },
-  );
-
-  revealItems.forEach((element) => observer.observe(element));
-
-  reduceMotion.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    observer.disconnect();
-    showAll();
-  });
-}
 
 function initEdgeRadius(): void {
   const section = document.querySelector<HTMLElement>("#scroll-study");
@@ -79,6 +44,5 @@ function initEdgeRadius(): void {
 }
 
 export function initV2ScrollStudy(): void {
-  initReveals();
   initEdgeRadius();
 }

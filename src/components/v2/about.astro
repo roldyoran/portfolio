@@ -15,7 +15,7 @@ const { about } = Astro.props;
   class="v2-lab relative z-10 bg-ink text-cream"
 >
   <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-24 md:pt-32 lg:px-16">
-    <header class="border-b border-cream/15 pb-6">
+    <header class="v2-reveal border-b border-cream/15 pb-6" data-v2-reveal>
       <h2
         id="v2-about-title"
         class="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
@@ -27,7 +27,9 @@ const { about } = Astro.props;
     </header>
 
     <p
-      class="mt-10 max-w-[32ch] text-balance font-display text-[clamp(27px,3.8vw,46px)] leading-[1.1] tracking-[-0.015em] text-cream md:mt-14"
+      class="v2-reveal mt-10 max-w-[32ch] text-balance font-display text-[clamp(27px,3.8vw,46px)] leading-[1.1] tracking-[-0.015em] text-cream md:mt-14"
+      data-v2-reveal
+      style="--reveal-delay:80ms"
     >
       {
         about.lead.map((segment) => (
@@ -38,8 +40,12 @@ const { about } = Astro.props;
 
     <ol class="mt-12 grid list-none gap-x-10 gap-y-8 p-0 md:mt-16 lg:grid-cols-3">
       {
-        about.notes.map((note) => (
-          <li class="border-t border-cream/15 pt-5">
+        about.notes.map((note, position) => (
+          <li
+            class="v2-reveal border-t border-cream/15 pt-5"
+            data-v2-reveal
+            style={`--reveal-delay:${160 + position * 80}ms`}
+          >
             <div class="flex items-baseline gap-3 font-mono">
               <span class="text-[11px] tracking-[0.2em] text-ember">/{note.index}</span>
               <h3 class="text-[11px] uppercase tracking-[0.18em] text-cream/55">{note.title}</h3>
