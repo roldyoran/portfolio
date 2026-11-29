@@ -1,88 +1,138 @@
 ---
-import ButtonGroup from "@/components/button-group.astro";
-import type { Lang } from "@/i18n/config";
-import { useTranslations } from "@/i18n/ui";
-import IconByName from "@/components/icons/icon-by-name.astro";
 import GithubIcon from "@/components/icons/github.astro";
 import LinkedinIcon from "@/components/icons/linkedin.astro";
+import IconByName from "@/components/icons/icon-by-name.astro";
+import { Button } from "@/components/starwind/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/starwind/tooltip";
+import config from "@/data/content";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
-  email?: string;
-  social?: {
-    github?: string;
-    linkedin?: string;
-    twitter?: string;
-  };
-  lang: Lang;
+  readonly lang: Lang;
 }
 
-const { email = "#", social = {}, lang } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
-const base = import.meta.env.BASE_URL || '/';
-const baseUrl = base.endsWith('/') ? base : `${base}/`;
+
+const email = config.email;
+const subject =
+  lang === "es" ? "Contacto desde el portfolio" : "Contact from my portfolio";
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const talkTitle = lang === "es" ? "Hablemos" : "Let's talk";
+const sendLabel = lang === "es" ? "Enviar mensaje" : "Send message";
+const copyLabel = lang === "es" ? "Copiar correo" : "Copy email";
+const copiedTitle = lang === "es" ? "Correo copiado" : "Email copied";
+const copyErrorTitle =
+  lang === "es" ? "No se pudo copiar el correo" : "Could not copy the email";
+
+const base = import.meta.env.BASE_URL || "/";
+const baseUrl = base.endsWith("/") ? base : `${base}/`;
 const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.pdf`;
 ---
 
-<script>
-  import "@/scripts/download-cv";
-</script>
+<section
+  id="contact"
+  data-v2-surface="ink"
+  aria-labelledby="v2-contact-title"
+  class="v2-lab relative z-10 flex min-h-svh items-center bg-ink text-cream"
+>
+  <div class="mx-auto w-full max-w-[1400px] px-6 pt-28 pb-24 md:pt-32 md:pb-28 lg:px-16">
+    <div class="flex flex-col items-center text-center">
+      <h2
+        id="v2-contact-title"
+        class="v2-reveal inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
+        data-v2-reveal
+      >
+        <span class="text-ember">05</span>
+        <span aria-hidden="true" class="text-cream/35">·</span>
+        {t.nav.contact}
+      </h2>
 
-<section id="contact" class="section-inner py-10 md:py-14">
-  <div class="reveal-hidden mb-6 md:mb-8">
-    <h2 class="font-big text-[clamp(3.2rem,11vw,7rem)] leading-[0.95] text-t1">
-      {t.contact.title} <span class="text-t1">{t.contact.subtitle}</span> <span class="text-o2">{t.contact.highlight}</span>
-    </h2>
+      <p
+        class="v2-reveal mt-10 font-display text-[clamp(52px,12vw,168px)] leading-[0.92] tracking-[-0.03em] text-cream"
+        data-v2-reveal
+        style="--reveal-delay:80ms"
+      >
+        {talkTitle}<span class="text-ember">.</span>
+      </p>
+
+      <a
+        href={mailto}
+        class="v2-reveal mt-12 max-w-full font-display text-[clamp(22px,4.4vw,60px)] leading-none tracking-[-0.02em] break-all text-cream transition-colors hover:text-ember focus-visible:text-ember"
+        data-v2-reveal
+        style="--reveal-delay:160ms"
+      >
+        {email}
+      </a>
+
+      <div
+        class="v2-reveal mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+        data-v2-reveal
+        style="--reveal-delay:240ms"
+      >
+        <Button href={mailto} variant="primary" size="lg" class="font-mono">
+          {sendLabel}
+          <IconByName name="arrow-up-right" size={18} />
+        </Button>
+
+        <Button data-v2-copy-email={email} data-v2-copied-title={copiedTitle} data-v2-error-title={copyErrorTitle} variant="outline" size="lg" class="font-mono">
+          <IconByName name="copy" size={18} />
+          {copyLabel}
+        </Button>
+
+        <Button
+          href={cvUrl}
+          target="_blank"
+          rel="noopener"
+          variant="outline"
+          size="lg"
+          class="font-mono"
+        >
+          <IconByName name="file-download" size={18} />
+          {t.hero.downloadCV}
+        </Button>
+      </div>
+
+      <div class="v2-reveal mt-8 flex items-center gap-2" data-v2-reveal style="--reveal-delay:320ms">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              href={config.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="ghost"
+              size="icon-lg"
+              aria-label="GitHub"
+            >
+              <GithubIcon size={22} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>GitHub</TooltipContent>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              href={config.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="ghost"
+              size="icon-lg"
+              aria-label="LinkedIn"
+            >
+              <LinkedinIcon size={22} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>LinkedIn</TooltipContent>
+        </Tooltip>
+      </div>
+    </div>
   </div>
-
-  <article class="bento-card reveal-hidden flex flex-col lg:flex-row gap-6 lg:items-center md:p-8">
-    <div class="flex items-start gap-4 flex-1 min-w-0">
-      <span class="icon-chip"><IconByName name="mail" size={18} /></span>
-      <div class="min-w-0">
-        <a href={`mailto:${email}`} class="block text-[1.1rem] md:text-[1.35rem] font-semibold text-t1 hover:text-o2 transition-colors break-all">
-          {email}
-        </a>
-      </div>
-    </div>
-    <div class="flex flex-col gap-2 w-full lg:w-auto lg:shrink-0 lg:min-w-80">
-      <div class="flex gap-2 items-stretch">
-        <ButtonGroup
-          variant="primary"
-          size="lg"
-          href={`mailto:${email}?subject=${encodeURIComponent(lang === "es" ? "Contacto desde el portfolio" : "Contact from portfolio")}`}
-        iconLeft="mail"
-        iconRight="arrow-right"
-        label={t.contact.sendMessage}
-        ariaLabel={lang === "es" ? "Enviar correo electrónico" : "Send email"}
-        class="justify-center flex-1"
-        />
-        <ButtonGroup
-          variant="ghost"
-          size="lg"
-          copyEmail={true}
-          email={email}
-          iconLeft="mail"
-          label={t.hero.copyEmail}
-          ariaLabel={lang === "es" ? "Copiar correo electrónico al portapapeles" : "Copy email to clipboard"}
-          data-tooltip={lang === "es" ? "Copiar email" : "Copy Email"}
-          data-copied-text={t.hero.copied}
-          class="copy-email-btn-contact"
-        />
-      </div>
-      <div class="flex gap-2 w-full">
-        {social.github && (
-          <a href={social.github} target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub · @roldyoran" class="icon-chip flex-1 !w-auto !h-14 hover:border-white/25 transition-colors">
-            <GithubIcon size={20} />
-          </a>
-        )}
-        {social.linkedin && (
-          <a href={social.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn · Edgar Alvarez" class="icon-chip flex-1 !w-auto !h-14 hover:border-white/25 transition-colors">
-            <LinkedinIcon size={20} />
-          </a>
-        )}
-        <a href={cvUrl} data-download-cv aria-label={t.hero.downloadCV} data-tip={t.hero.downloadCV} class="icon-chip flex-1 !w-auto !h-14 hover:border-white/25 transition-colors">
-          <IconByName name="file-download" size={20} />
-        </a>
-      </div>
-    </div>
-  </article>
 </section>
+
+<script>
+  import { initV2Contact } from "@/scripts/v2/contact";
+
+  initV2Contact();
+</script>

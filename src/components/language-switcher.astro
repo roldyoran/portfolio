@@ -1,46 +1,55 @@
 ---
-import { languages, type Lang } from '@/i18n/config';
+import { Button } from "@/components/starwind/button";
+import { languages, type Lang } from "@/i18n/config";
 
 interface Props {
+  /** Active locale. */
   currentLang: Lang;
+  /** Locale-less page path, e.g. "/v2". */
+  path?: string;
+  class?: string;
 }
 
-const { currentLang } = Astro.props;
+const { currentLang, path = "/", class: className } = Astro.props;
 
-const currentPath = Astro.url.pathname;
-const base = '/portfolio';
-const pathWithoutBase = currentPath.replace(base, '') || '/';
+const base = import.meta.env.BASE_URL || "/";
+const baseUrl = base.endsWith("/") ? base.slice(0, -1) : base;
+const cleanPath = path === "/" ? "" : path;
 
-const esPath = pathWithoutBase.replace(/^\/en(\/.*)?$/, '$1') || '/';
-const enPath = pathWithoutBase.startsWith('/en') ? pathWithoutBase : `/en${pathWithoutBase === '/' ? '' : pathWithoutBase}`;
+const targets: { lang: Lang; href: string }[] = [
+  { lang: "es", href: `${baseUrl}${cleanPath === "" ? "/" : cleanPath}` },
+  { lang: "en", href: `${baseUrl}/en${cleanPath}` },
+];
+
+const groupLabel = currentLang === "es" ? "Idioma" : "Language";
 ---
 
-<div class="lang-switcher flex items-center gap-1.5 font-mono text-[0.65rem] tracking-wider" role="navigation" aria-label="Language selector">
-  <a
-    href={`${base}${enPath}`}
-    class:list={[
-      'lang-btn px-1.5 py-0.5 transition-colors duration-200 no-underline',
-      currentLang === 'en' ? 'text-o font-bold' : 'text-t3 hover:text-t2'
-    ]}
-    aria-current={currentLang === 'en' ? 'true' : 'false'}
-  >
-    English
-  </a>
-  <span class="text-t3">/</span>
-  <a
-    href={`${base}${esPath}`}
-    class:list={[
-      'lang-btn px-1.5 py-0.5 transition-colors duration-200 no-underline',
-      currentLang === 'es' ? 'text-o font-bold' : 'text-t3 hover:text-t2'
-    ]}
-    aria-current={currentLang === 'es' ? 'true' : 'false'}
-  >
-    Español
-  </a>
-</div>
-
-<style>
-  .lang-btn:hover {
-    color: var(--color-o2);
+<div class:list={["flex items-center gap-1", className]} role="group" aria-label={groupLabel}>
+  {
+    targets.map((target) =>
+      target.lang === currentLang ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          class="font-mono"
+          disabled
+          aria-current="true"
+          title={languages[target.lang]}
+        >
+          {target.lang.toUpperCase()}
+        </Button>
+      ) : (
+        <Button
+          href={target.href}
+          hreflang={target.lang}
+          variant="ghost"
+          size="sm"
+          class="font-mono"
+          title={languages[target.lang]}
+        >
+          {target.lang.toUpperCase()}
+        </Button>
+      ),
+    )
   }
-</style>
+</div>

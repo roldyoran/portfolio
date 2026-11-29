@@ -1,67 +1,213 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/forms";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *:not([dir="rtl"] [dir="ltr"], [dir="rtl"] [dir="ltr"] *)));
+@custom-variant ltr (&:where(:not([dir="rtl"], [dir="rtl"] *:not([dir="rtl"] [dir="ltr"], [dir="rtl"] [dir="ltr"] *))));
 
 @theme {
-  --color-o: #f97316;
-  --color-o2: #fb923c;
-  --color-o3: rgba(249,115,22,0.12);
-  --color-o4: rgba(249,115,22,0.06);
-  --color-o-hover: #ea580c;
-  --color-bg: #0a0a0a;
-  --color-bg2: #0f0f0f;
-  --color-bg3: #181818;
-  --color-line: rgba(255,255,255,0.07);
-  --color-t1: #F5F3EF;
-  --color-t2: rgba(245,243,239,0.92);
-  --color-t3: rgba(245,243,239,0.8);
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
 
-  /* Design System v2 — tokens (ver design-system-v2.md) */
-  --color-ink: oklch(17.3% 0 0);
-  --color-cream: oklch(99.47% 0.004 78);
-  --color-soft-ink: color-mix(in oklch, oklch(99.47% 0.004 78) 62%, oklch(17.3% 0 0));
-  --color-line2: oklch(99.47% 0.004 78 / 0.09);
-  --color-ember: oklch(65.85% 0.167 44);
-  --color-ember-hover: oklch(71.08% 0.154 46);
-  --color-ember-deep: oklch(55.64% 0.139 46);
-  --color-ember-soft: color-mix(in oklch, oklch(65.85% 0.167 44) 12%, transparent);
-  --color-ring: oklch(65.85% 0.167 44);
-
-  --font-mono: 'Geist Mono', monospace;
-  --font-sans: 'Space Grotesk', sans-serif;
-  --font-big: 'Bebas Neue', sans-serif;
-
-  --animate-pulse: pulse 3s ease-in-out infinite;
-  --animate-fade-in: fadeIn 0.6s ease-out forwards;
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--starwind-accordion-content-height);
+    }
   }
 
-  --shadow-text-sm: 0 0 40px rgba(0,0,0,0.5);
+  @keyframes accordion-up {
+    from {
+      height: var(--starwind-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
 
-  /* Design System v2 — esquinas afiladas + easing del sitio */
+@theme inline {
+  /* Tipografía v2: Starwind usa la fuente de cuerpo y la display del portafolio. */
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-accent: var(--primary-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-outline: var(--outline);
+
+  --radius-xs: calc(var(--radius) - 0.375rem);
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.5rem);
+  --radius-3xl: calc(var(--radius) + 1rem);
+
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-outline: var(--sidebar-outline);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+/* Paleta v2 (dark-only). Los tokens de Starwind apuntan a los del portafolio:
+   ink/carbon/ash para superficies y cream para texto; ember/ember-hover son
+   el único acento (azul). No hay modo claro. */
+:root,
+.dark {
+  --background: var(--color-ink);
+  --foreground: var(--color-cream);
+  --card: var(--color-carbon);
+  --card-foreground: var(--color-cream);
+  --popover: var(--color-carbon);
+  --popover-foreground: var(--color-cream);
+  --primary: var(--color-harbor);
+  /* Azul profundo con texto cream: 11.38:1 (AAA) · hover 13.09:1. */
+  --primary-foreground: var(--color-cream);
+  --primary-accent: var(--color-harbor-hover);
+  --secondary: color-mix(in oklch, var(--color-cream) 12%, var(--color-ink));
+  --secondary-foreground: var(--color-cream);
+  --secondary-accent: var(--color-ember);
+  --muted: color-mix(in oklch, var(--color-cream) 7%, var(--color-ink));
+  --muted-foreground: var(--color-soft-ink);
+  --accent: var(--color-line);
+  --accent-foreground: var(--color-cream);
+  --info: var(--color-sky-300);
+  --info-foreground: var(--color-sky-950);
+  --success: var(--color-green-300);
+  --success-foreground: var(--color-green-950);
+  --warning: var(--color-amber-300);
+  --warning-foreground: var(--color-amber-950);
+  --error: var(--color-red-800);
+  --error-foreground: var(--color-neutral-50);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --outline: var(--color-ember);
+  --radius: 0.375rem;
+
+  /* sidebar variables */
+  --sidebar-background: var(--color-ink);
+  --sidebar-foreground: var(--color-cream);
+  --sidebar-primary: var(--color-harbor);
+  --sidebar-primary-foreground: var(--color-cream);
+  --sidebar-accent: var(--color-line);
+  --sidebar-accent-foreground: var(--color-cream);
+  --sidebar-border: var(--color-line);
+  --sidebar-outline: var(--color-ember);
+
+  --chart-1: var(--color-ember);
+  --chart-2: var(--color-ember-hover);
+  --chart-3: var(--color-cream);
+  --chart-4: var(--color-soft-ink);
+  --chart-5: color-mix(in oklch, var(--color-cream) 30%, var(--color-ink));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-outline/50;
+  }
+  body {
+    @apply bg-background text-foreground scheme-light dark:scheme-dark;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+
+/* ==========================================================================
+   Design System v2 — tokens y primitivas del portafolio v2.
+   Fusionado desde v2.css: Starwind es la única hoja de estilos de v2.
+   ========================================================================== */
+
+
+/* Design System v2 — tokens únicos del lienzo limpio (ver design-system-v2.md).
+   Vive en esta hoja junto a Starwind; no hay tailwind.config. */
+
+@theme {
+  /* Full dark: tres escalones de superficie. ink es la base de la página,
+     carbon levanta la banda de experiencia y ash define cards y hover.
+     Oscurecidos sin tocar el acento ni los tonos de texto. */
+  --color-ink: oklch(11.5% 0.003 55);
+  --color-carbon: oklch(16.5% 0.004 55);
+  --color-ash: oklch(21.5% 0.005 55);
+  --color-cream: oklch(98.4% 0.008 80);
+  --color-soft-ink: color-mix(in oklch, oklch(98.4% 0.008 80) 66%, oklch(11.5% 0.003 55));
+  --color-line: oklch(98.4% 0.008 80 / 0.1);
+
+  /* Único acento: azul (de la imagen de referencia). ember = CTA/activo, ember-hover = hover.
+     Sobre ink: 8.10:1 y 9.72:1 · ink sobre ember: 8.10:1 (AAA). */
+  --color-ember: oklch(72% 0.12 271);
+  --color-ember-hover: oklch(77% 0.1 271);
+
+  /* Azul profundo de la imagen de referencia: fondo de botones primarios
+     con texto cream: 11.38:1 (AAA) · hover 13.09:1. */
+  --color-harbor: oklch(36% 0.175 271);
+  --color-harbor-hover: oklch(32% 0.16 271);
+
+  /* Alias semántico: el anillo de foco usa el acento claro. */
+  --color-ring: var(--color-ember);
+
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
   --radius-lg: 0.375rem;
+
   --ease-site: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --animate-rise: rise 0.9s var(--ease-site) forwards;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-/* Design System v2 — display/body mapean a las fuentes actuales del portafolio */
+/* display/body mapean a las fuentes actuales del portafolio (Bebas + Space Grotesk) */
+/* display/body son las Docker (trío v2 §2 del design-system) */
 @theme inline {
-  --font-display: var(--font-big);
-  --font-body: var(--font-sans);
+  --font-display: var(--font-docker-display), system-ui, sans-serif;
+  --font-body: var(--font-docker-body), system-ui, sans-serif;
 }
 
 @layer base {
@@ -71,487 +217,380 @@
   }
 
   body {
-    background: var(--color-bg);
-    color: var(--color-t1);
-    font-family: var(--font-sans);
-    font-weight: 400;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-body);
     line-height: 1.6;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: var(--color-o);
-    color: white;
+    background: var(--color-ember);
+    color: var(--color-ink);
   }
 
-  .motion-ready .reveal-hidden {
-    opacity: 0;
-    transform: translateY(40px);
-    will-change: transform, opacity;
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
   }
 
-  noscript .reveal-hidden {
-    opacity: 1 !important;
-    transform: none !important;
-    will-change: auto;
-  }
-
+  /* Full dark: el anillo ember contrasta sobre ink, carbon y ash. */
   @media (prefers-reduced-motion: reduce) {
-    .motion-ready .reveal-hidden {
-      opacity: 1 !important;
-      transform: none !important;
-      will-change: auto;
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
 
+/* ==========================================================================
+   V2 navbar — réplica estructural del navbar de /docker con la marca del
+   portafolio. El CSS vive aquí (no en el componente) para que los tokens y
+   las primitivas de v2 se lean en un solo archivo.
+   ========================================================================== */
+
 @layer components {
-  .text-shadow-sm {
-    text-shadow: 0 0 40px rgba(0,0,0,0.5);
+  .v2-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding: 12px clamp(24px, 4vw, 64px) 0;
+    opacity: 0;
+    animation: v2-nav-in 0.9s ease 0.5s forwards;
+    transition:
+      transform 0.45s var(--ease-site),
+      opacity 0.9s ease;
   }
 
-  .section-header {
+  @keyframes v2-nav-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .v2-nav {
+    position: relative;
+    z-index: 1;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
-    padding: 2rem 1.5rem 1.5rem;
-    gap: 0.5rem;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 56px;
+    margin: 0 auto;
+    padding: 0 8px;
+    border: 1px solid color-mix(in oklch, var(--color-cream) 16%, transparent);
+    border-radius: 8px;
+    /* La pill toma el tono de la sección que tiene detrás: el script valida
+       el `data-v2-surface` de la sección y escribe --v2-nav-bg con su token.
+       El borde y la sombra la separan del fondo. */
+    --v2-nav-hover: var(--color-ember);
+    --v2-ring: var(--color-cream);
+    background: var(--v2-nav-bg, var(--color-ink));
+    box-shadow: 0 18px 40px -28px oklch(0% 0 0 / 0.9);
+    color: var(--color-cream);
+    transition:
+      transform 0.45s var(--ease-site),
+      opacity 0.9s ease,
+      background-color 0.45s ease,
+      color 0.45s ease,
+      border-color 0.45s ease,
+      box-shadow 0.45s ease;
   }
 
-  @media (min-width: 768px) {
-    .section-header {
-      flex-direction: row;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 3rem 3rem 2rem;
-      gap: 0;
-    }
-  }
-
-  .sec-num {
+  .v2-wordmark {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 0 16px 0 8px;
+    color: var(--color-cream);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--color-t3);
-    letter-spacing: 0.15em;
-    flex-shrink: 0;
-  }
-
-  .sec-title {
-    font-family: var(--font-big);
-    font-size: clamp(32px, 8vw, 76px);
-    line-height: 1.1;
+    font-size: 13px;
+    font-weight: 500;
     letter-spacing: 0.02em;
-    flex: 1;
-    margin: 0.5rem 0;
-  }
-
-  @media (min-width: 768px) {
-    .sec-title {
-      margin: 0;
-      margin-left: 2rem;
-      line-height: 1;
-    }
-  }
-
-  .sec-desc {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-t3);
-    letter-spacing: 0.06em;
-    text-align: center;
-    line-height: 1.7;
-    max-width: 180px;
-  }
-
-  @media (min-width: 768px) {
-    .sec-desc {
-      text-align: right;
-    }
-  }
-
-  .reveal-hidden {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-
-  .chip {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    padding: 2px 8px;
-    border: 1px solid var(--color-line);
-    color: var(--color-t2);
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  /* 60/30/10: metric badges, neutral by default, one accent max per card */
-  .metric-badge {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border: 1px solid var(--color-line);
-    color: var(--color-t2);
-    background: rgba(255, 255, 255, 0.04);
+    line-height: 1;
+    text-decoration: none;
     white-space: nowrap;
+    transition: color 0.2s ease;
   }
 
-  .metric-badge-accent {
-    border-color: rgba(249, 115, 22, 0.45);
-    color: var(--color-o2);
-    background: rgba(249, 115, 22, 0.08);
+  .v2-wordmark:hover {
+    color: var(--color-cream);
   }
 
-  /* Bento system, neutral cards, single accent variant */
-  .bento-card {
-    position: relative;
-    background: color-mix(in srgb, var(--color-bg2) 78%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
-    padding: 1.25rem;
-    overflow: hidden;
-    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  .v2-wordmark__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-ember);
   }
 
-  @media (min-width: 768px) {
-    .bento-card {
-      padding: 1.5rem;
-    }
+  .v2-nav__pct {
+    padding-left: 4px;
+    color: var(--color-soft-ink);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    line-height: 1;
   }
 
-  .bento-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.15);
-    background: color-mix(in srgb, var(--color-bg3) 82%, transparent);
-  }
-
-  .bento-card-accent {
-    border-color: rgba(249, 115, 22, 0.4);
-  }
-
-  .bento-card-accent:hover {
-    border-color: rgba(249, 115, 22, 0.65);
-  }
-
-  .icon-chip {
-    display: inline-flex;
+  .v2-nav__utils {
+    display: flex;
+    flex: 0 0 auto;
     align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    border: 1px solid var(--color-line);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--color-t2);
+    gap: 6px;
+    padding-left: 8px;
   }
 
-  .icon-chip-accent {
-    border-color: rgba(249, 115, 22, 0.45);
-    background: rgba(249, 115, 22, 0.1);
-    color: var(--color-o2);
-  }
-
-  .bento-label {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-t3);
-  }
-
-  /* Accessible CSS-only tooltip (no JS, no deps).
-     Usage: <a data-tip="Label" data-tip-pos="below">…</a>
-     Default shows above; use data-tip-pos="below" inside
-     overflow-hidden cards or near the viewport top. */
-  [data-tip] {
-    position: relative;
-  }
-
-  [data-tip]::after {
-    content: attr(data-tip);
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    background: #161616;
-    color: var(--color-t2);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    padding: 6px 10px;
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-    z-index: 80;
-  }
-
-  [data-tip]::before {
-    content: "";
-    position: absolute;
-    bottom: calc(100% + 4px);
-    left: 50%;
-    transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: #161616;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease;
-    z-index: 80;
-  }
-
-  [data-tip]:hover::after,
-  [data-tip]:focus-visible::after,
-  [data-tip]:hover::before,
-  [data-tip]:focus-visible::before {
-    opacity: 1;
-  }
-
-  [data-tip]:hover::after,
-  [data-tip]:focus-visible::after {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  [data-tip-pos="below"]::after {
-    top: calc(100% + 10px);
-    bottom: auto;
-    transform: translateX(-50%) translateY(-4px);
-  }
-
-  [data-tip-pos="below"]::before {
-    top: calc(100% + 4px);
-    bottom: auto;
-    border-top-color: transparent;
-    border-bottom-color: #161616;
-  }
-
-  [data-tip-pos="below"]:hover::after,
-  [data-tip-pos="below"]:focus-visible::after {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @media (hover: none) {
-    [data-tip]::after,
-    [data-tip]::before {
+  @media (max-width: 1079px) {
+    .v2-nav__utils,
+    .v2-nav__pct {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-tip]::after,
-    [data-tip]::before {
-      transition: opacity 0.12s ease;
-    }
-  }
-
-  .cta-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 26px;
-    background: var(--color-o);
-    color: #fff;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border: none;
-    text-decoration: none;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .cta-primary:hover {
-    background: var(--color-o-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
-  }
-
-  .cta-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 11px 22px;
-    background: transparent;
-    color: var(--color-t2);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border: 1px solid var(--color-line);
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .cta-ghost:hover {
-    border-color: var(--color-o);
-    color: var(--color-o2);
-  }
-
-  /* Copy-email floating tooltip (JS-created, one per button, fixed positioned) */
-  .copy-email-tooltip {
-    position: fixed;
-    transform: translate(-50%, -100%);
-    background: #161616;
-    color: var(--color-t2);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    padding: 6px 10px;
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.18s ease;
-    z-index: 9999;
-  }
-
-  .copy-email-tooltip.show {
-    opacity: 1;
-  }
-
-  /* Copy-email toast (sonner-like, bottom center) */
-  .copy-toast {
-    position: fixed;
-    bottom: 1.5rem;
-    left: 50%;
-    transform: translateX(-50%) translateY(12px);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #161616;
-    color: var(--color-t1);
-    border: 1px solid rgba(34, 197, 94, 0.4);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    padding: 10px 16px;
-    border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    z-index: 9999;
-    max-width: calc(100vw - 2rem);
-  }
-
-  .copy-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .copy-toast svg {
-    color: #22c55e;
-    flex-shrink: 0;
-  }
-
-  /* Contact copy button: icon-only square, same height as primary CTA */
-  .copy-email-btn-contact {
-    position: relative;
-    width: 56px;
-    flex: 0 0 56px;
-    min-height: 56px;
-    padding: 0 !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .copy-email-btn-contact .email-label {
-    display: none;
-  }
-
-  /* Subtle pulse for copy-email buttons (hero + contact) */
-  .copy-email-btn-hero,
-  .copy-email-btn-contact {
-    animation: copy-pulse 2.8s ease-out infinite;
-  }
-
-  .copy-email-btn-hero:hover,
-  .copy-email-btn-contact:hover {
-    animation-play-state: paused;
-  }
-
-  .copy-email-btn-contact.copied,
-  .copy-email-btn-hero.copied {
-    background: #16a34a !important;
-    border-color: #16a34a !important;
-    color: #fff !important;
-    animation: none;
-  }
-
-  @keyframes copy-pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35);
-    }
-    70% {
-      box-shadow: 0 0 0 9px rgba(249, 115, 22, 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
-    }
-  }
-
-  @keyframes iconPopIn {
-    0% { transform: scale(0.4); opacity: 0; }
-    60% { transform: scale(1.15); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .copy-toast,
-    .copy-email-tooltip {
-      transition: opacity 0.12s ease;
-    }
-    .copy-email-btn-hero,
-    .copy-email-btn-contact {
+    .v2-header {
+      opacity: 1;
+      transform: none;
       animation: none;
+      transition: none;
     }
   }
 }
 
+/* Borde giratorio del CTA. El ángulo se anima como custom property registrada
+   para que el conic-gradient pueda rotar dos trazos con el cream de Starwind. */
+@property --v2-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes v2-ring-spin {
+  to {
+    --v2-ring-angle: 360deg;
+  }
+}
+
+/* CTA con dos trazos crema recorriendo el perímetro al hover/focus. La
+   animación se pausa en reposo y retoma donde quedó. */
+@layer components {
+  .v2-ring-cta {
+    position: relative;
+    display: inline-flex;
+    border-radius: 0.375rem;
+    isolation: isolate;
+    transform: scale(1);
+    transform-origin: center;
+    /* Un solo recorrido lento y simétrico para el hover de entrada y el de
+       salida: crecer y volver se leen igual de suaves. */
+    transition: transform 0.45s var(--ease-site);
+    will-change: transform;
+  }
+
+  .v2-ring-cta:hover,
+  .v2-ring-cta:focus-within {
+    transform: scale(1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v2-ring-cta:hover,
+    .v2-ring-cta:focus-within {
+      transform: none;
+    }
+  }
+
+  .v2-ring-cta::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    padding: 2px;
+    border-radius: inherit;
+    /* --v2-ring lo define cada contexto (crema por defecto, ember en el CTA). */
+    background: conic-gradient(
+      from var(--v2-ring-angle),
+      transparent 0deg,
+      var(--v2-ring, var(--color-cream)) 18deg,
+      transparent 40deg,
+      transparent 180deg,
+      var(--v2-ring, var(--color-cream)) 198deg,
+      transparent 220deg
+    );
+    /* Deja solo la banda de 2px: el centro queda enmascarado, así el
+       gradiente no puede asomar dentro del botón. */
+    -webkit-mask:
+      linear-gradient(oklch(0% 0 0) 0 0) content-box,
+      linear-gradient(oklch(0% 0 0) 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(oklch(0% 0 0) 0 0) content-box,
+      linear-gradient(oklch(0% 0 0) 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    animation: v2-ring-spin 4.5s linear infinite;
+    animation-play-state: paused;
+    transition: opacity 0.45s var(--ease-site);
+    pointer-events: none;
+  }
+
+  .v2-ring-cta:hover::before,
+  .v2-ring-cta:focus-within::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+
+  .v2-ring-cta__button {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* CTA del navbar: el azul sobre la pill oscura. Nivel utilities
+   para imponerse a Starwind. El hover conserva el mismo ember: solo se mueve
+   el anillo crema. */
 @layer utilities {
-  .font-mono { font-family: var(--font-mono); }
-  .font-sans { font-family: var(--font-sans); }
-  .font-big { font-family: var(--font-big); }
-
-  .container-page {
-    width: 100%;
-    max-width: 1189px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+  .v2-nav .v2-ring-cta__button,
+  .v2-nav .v2-ring-cta__button:hover {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
   }
 
-  @media (min-width: 768px) {
-    .container-page {
-      padding-left: 3rem;
-      padding-right: 3rem;
+  .v2-nav .v2-ring-cta:hover {
+    --v2-ring: var(--color-cream);
+  }
+
+  /* Hovers de botones fantasma y outline: velo uniforme en oscuro. */
+  .v2-nav [data-slot="button"]:not(.v2-ring-cta__button):hover {
+    background-color: color-mix(in oklch, var(--color-cream) 12%, transparent);
+  }
+}
+
+/* Reveal primitives (experience + scroll studies). The entrance is an
+   animation, not a transition: per-element `transition-*` utilities (hover
+   colors on the timeline rows) reset `transition-property`, which used to make
+   the cards pop in with no fade at all. Expo-out adds a soft landing, the blur
+   hides the hard edge and `backwards` keeps the promotion only while running. */
+@layer components {
+  .v2-reveal {
+    opacity: 0;
+    translate: 0 var(--v2-reveal-distance, 28px);
+    filter: blur(var(--v2-reveal-blur, 6px));
+  }
+
+  .v2-reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+    animation: v2-reveal-in var(--v2-reveal-duration, 900ms)
+      var(--v2-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1))
+      var(--reveal-delay, 0ms) backwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v2-reveal,
+    .v2-reveal.is-visible {
+      opacity: 1;
+      translate: none;
+      filter: none;
+      animation: none;
+      transition: none;
     }
   }
+}
 
-  @media (min-width: 1024px) {
-    .container-page {
-      padding-left: 4rem;
-      padding-right: 4rem;
-    }
+@keyframes v2-reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--v2-reveal-distance, 28px);
+    filter: blur(var(--v2-reveal-blur, 6px));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+/* Las bandas oscuras nacen con las esquinas superiores curvas y las enderezan
+   según el scroll; el tono de la sección anterior queda detrás de los recortes. */
+.v2-lab {
+  border-top-left-radius: var(--v2-lab-radius, 48px);
+  border-top-right-radius: var(--v2-lab-radius, 48px);
+  /* Sin `overflow: hidden`: crearía un contenedor de scroll y rompería los
+     `position: sticky` internos (selector de proyectos). El radio no lo
+     necesita porque los hijos no se salen del padding. */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-lab {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+/* ==========================================================================
+   V2 toast — el estado success usa el azul ember: borde de 2px y un resplandor
+   cónico que gira alrededor del borde.
+   ========================================================================== */
+
+@property --v2-toast-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer utilities {
+  /* Sin sombra de elevación: el toast se apoya solo en su borde. */
+  [data-sw-toast-viewport] [data-slot="toast"] {
+    box-shadow: none;
   }
 
-  .section-inner {
-    width: 100%;
+  [data-slot="toast"][data-variant="success"] {
+    border-width: 2px;
+    border-color: var(--color-ember);
+    /* Deja salir el resplandor del anillo giratorio fuera del borde. */
+    overflow: visible;
+  }
+
+  [data-slot="toast"][data-variant="success"]::before {
+    content: "";
+    position: absolute;
+    /* Cubre exactamente el borde de 2px (inset = ancho del borde). */
+    inset: -2px;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 2px;
+    /* Cometa sin costura: transparente en 0 y 360, estela suave hasta el brillo. */
+    background: conic-gradient(
+      from var(--v2-toast-angle),
+      transparent 0deg 240deg,
+      color-mix(in oklch, var(--color-ember) 45%, transparent) 300deg,
+      var(--color-ember-hover) 340deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    filter: drop-shadow(0 0 5px var(--color-ember));
+    animation: v2-toast-spin 3.2s linear infinite;
+    pointer-events: none;
+  }
+
+  [data-slot="toast"][data-variant="success"] [data-slot="toast-title"] svg {
+    color: var(--color-ember);
+  }
+}
+
+@keyframes v2-toast-spin {
+  to {
+    --v2-toast-angle: 360deg;
   }
 }
