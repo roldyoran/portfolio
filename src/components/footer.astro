@@ -1,0 +1,79 @@
+---
+import GithubIcon from "@/components/icons/github.astro";
+import LinkedinIcon from "@/components/icons/linkedin.astro";
+import IconByName from "@/components/icons/icon-by-name.astro";
+import { Button } from "@/components/starwind/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/starwind/tooltip";
+import config from "@/data/content";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
+
+interface Props {
+  readonly lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const year = new Date().getFullYear();
+const name = `${config.hero.namePrimary} ${config.hero.nameAccent}`;
+---
+
+<footer class="relative z-10 border-t border-cream/10 bg-ink text-cream">
+  <div class="mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row lg:px-16">
+    <p class="font-mono text-[11px] tracking-[0.08em] text-cream/50">
+      © {year} {name} ·{" "}
+      <a
+        href={config.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-cream/70 transition-colors hover:text-cream"
+      >
+        @{config.githubUsername}
+      </a>
+    </p>
+
+    <div class="flex items-center gap-2">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            href={config.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="GitHub"
+          >
+            <GithubIcon size={18} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>GitHub</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            href={config.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="LinkedIn"
+          >
+            <LinkedinIcon size={18} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>LinkedIn</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button href="#home" variant="ghost" size="icon-sm" aria-label={t.footer.top}>
+            <IconByName name="arrow-up" size={18} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{t.footer.top}</TooltipContent>
+      </Tooltip>
+    </div>
+  </div>
+</footer>
