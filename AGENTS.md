@@ -22,6 +22,8 @@ src/
 │   ├── top-bar.astro
 │   ├── starwind/        # Starwind UI components (PascalCase, CLI-generated)
 │   └── v2/              # All V2 UI lives here (no flat v2-* files at components root)
+│       ├── about.astro  # V2 text-only About focused on AI agents and automation
+│       ├── contact.astro # V2 full-screen centered contact: email, copy, CV, social
 │       ├── hero.astro   # V2 sticky hero (one-line name, summary, ordered logos)
 │       ├── hero-logos.astro # Ordered logo conveyor + Starwind Tooltip labels
 │       ├── navbar.astro # V2 navbar: NavigationMenu + Sheet drawer + Button CTAs
@@ -63,6 +65,7 @@ src/
 │   ├── navbar.ts        # Scroll percentage counter, active section highlight
 │   ├── hero-logos.ts    # Legacy home hero: random crossfade + tooltip label
 │   ├── v2/              # All V2 client scripts live here
+│   │   ├── contact.ts   # Copy email with in-place label feedback
 │   │   ├── hero.ts      # Particle intro anchored to the hero art zone
 │   │   ├── hero-logos.ts # Ordered conveyor: one cell per tick, no duplicate labels
 │   │   ├── navbar.ts    # Scroll % + active section + pill surface sync

@@ -3,6 +3,7 @@
  * Types live in ./types.ts
  */
 import type {
+  AboutSection,
   Config,
   Experience,
   IconProps,
@@ -52,7 +53,7 @@ export const experience: Experience[] = [
     company: "Universidad de San Carlos de Guatemala (USAC)",
     location: "Guatemala",
     role: "Academic Tutor, Operating Systems I Lab",
-    roleEs: "Tutor Académico, Laboratorio de Sistemas Operativos 1",
+    roleEs: "Tutor Académico, Laboratorio de Sistemas Operativos I",
     period: {
       start: "July 2025",
       startEs: "Julio 2025",
@@ -65,13 +66,71 @@ export const experience: Experience[] = [
       { value: "5+", label: "Technologies", labelEs: "Tecnologías" },
     ],
     description:
-      "I trained students in the USAC Operating Systems 1 lab as engineers. Above all, I taught them Linux fundamentals, Docker, advanced Kubernetes, microservices, and virtualization with VirtManager. We also covered messaging with Kafka and RabbitMQ and distributed caching with Redis. I then assigned projects so they could put it all into practice and graded every delivery against production standards.",
+      "I trained students in the USAC Operating Systems I lab as engineers. Above all, I taught them Linux fundamentals, Docker, advanced Kubernetes, microservices, and virtualization with VirtManager. We also covered messaging with Kafka and RabbitMQ and distributed caching with Redis. I then assigned projects so they could put it all into practice and graded every delivery against production standards.",
     descriptionEs:
-      "Formé a estudiantes del laboratorio de Sistemas Operativos 1 de la USAC como ingenieros. Sobre todo les enseñé las bases de Linux, Docker, Kubernetes avanzado, microservicios y virtualización con VirtManager. Además trabajamos mensajería con Kafka y RabbitMQ y caché distribuida con Redis. Después les asigné proyectos para ponerlo todo en práctica y evalué cada entrega con estándares de producción.",
+      "Formé a estudiantes del laboratorio de Sistemas Operativos I de la USAC como ingenieros. Sobre todo les enseñé las bases de Linux, Docker, Kubernetes avanzado, microservicios y virtualización con VirtManager. Además trabajamos mensajería con Kafka y RabbitMQ y caché distribuida con Redis. Después les asigné proyectos para ponerlo todo en práctica y evalué cada entrega con estándares de producción.",
     tech: ["Linux", "Kubernetes", "gRPC", "Redis", "Grafana"],
     link: "https://roly.top/tutordtt",
   },
 ];
+
+/**
+ * V2 About section: text-only, focused on AI agents and automation.
+ * The legacy homepage still reads its bio from `config.bio`.
+ */
+export const about: AboutSection = {
+  lead: [
+    { text: "I am passionate about building " },
+    { text: "complex programs", emphasis: true },
+    { text: " and about using " },
+    { text: "AI", emphasis: true },
+    { text: " in different parts of my workflow." },
+  ],
+  notes: [
+    {
+      index: "01",
+      title: "Origin",
+      text: "I studied Computer Science and Systems Engineering at USAC and was a teaching assistant for the Operating Systems I lab for two semesters. There I taught Linux, Docker, Kubernetes, kernel modules, virtual machines and Google Cloud.",
+    },
+    {
+      index: "02",
+      title: "Systems",
+      text: "I build backend APIs in Go, Python and TypeScript and run them on Kubernetes with continuous integration and delivery.",
+    },
+    {
+      index: "03",
+      title: "Agents and automation",
+      text: "I use AI agents every day. Claude Code, OpenCode, Pi and Oh-my-pi run with my own config files, and I use open language models to automate deployments and code reviews.",
+    },
+  ],
+};
+
+export const aboutEs: AboutSection = {
+  lead: [
+    { text: "Me apasiona construir " },
+    { text: "programas complejos", emphasis: true },
+    { text: " y, a su vez, usar " },
+    { text: "IA", emphasis: true },
+    { text: " en distintas partes de mi flujo de trabajo." },
+  ],
+  notes: [
+    {
+      index: "01",
+      title: "Origen",
+      text: "Estudié Ingeniería en Ciencias y Sistemas en la USAC y fui auxiliar docente del laboratorio de Sistemas Operativos I durante dos semestres. Ahí enseñé Linux, Docker, Kubernetes, módulos del kernel, máquinas virtuales y Google Cloud.",
+    },
+    {
+      index: "02",
+      title: "Sistemas",
+      text: "Construyo APIs backend en Go, Python y TypeScript y las opero sobre Kubernetes con integración y entrega continuas.",
+    },
+    {
+      index: "03",
+      title: "Agentes y automatización",
+      text: "Uso agentes de IA todos los días. Claude Code, OpenCode, Pi y Oh-my-pi corren con mis propios archivos de configuración, y uso modelos de lenguaje abiertos para automatizar despliegues y revisiones de código.",
+    },
+  ],
+};
 
 export const projects: Project[] = [
   {
@@ -209,12 +268,12 @@ const config: Config = {
   },
   bio: [
     {
-        text: "I studied Computer Science and Systems Engineering at USAC. I worked as a teaching assistant for the Operating Systems 1 lab for two semesters. I taught Linux, Docker, Kubernetes, kernel modules, virtual machines and Google Cloud. I build backend APIs in Go, Python and TypeScript, and I work with Kubernetes and continuous integration and delivery. I use AI agents daily: Claude Code, OpenCode, Pi and Oh-my-pi with my own config files, plus open LLMs for automation. I am looking for junior fullstack and DevOps roles.",
+        text: "I studied Computer Science and Systems Engineering at USAC. I worked as a teaching assistant for the Operating Systems I lab for two semesters. I taught Linux, Docker, Kubernetes, kernel modules, virtual machines and Google Cloud. I build backend APIs in Go, Python and TypeScript, and I work with Kubernetes and continuous integration and delivery. I use AI agents daily: Claude Code, OpenCode, Pi and Oh-my-pi with my own config files, plus open LLMs for automation. I am looking for junior fullstack and DevOps roles.",
     },
   ],
   bioEs: [
     {
-        text: "Estudié Ingeniería en Ciencias y Sistemas en la USAC. Fui auxiliar docente del laboratorio de Sistemas Operativos 1 durante dos semestres. Enseñé Linux, Docker, Kubernetes, módulos del kernel, máquinas virtuales y Google Cloud. Construyo APIs backend en Go, Python y TypeScript, y trabajo con Kubernetes e integración y entrega continuas. Uso agentes de IA a diario: Claude Code, OpenCode, Pi y Oh-my-pi con mis propios archivos de configuración, además de LLMs abiertos para automatización. Busco roles junior fullstack y DevOps.",
+        text: "Estudié Ingeniería en Ciencias y Sistemas en la USAC. Fui auxiliar docente del laboratorio de Sistemas Operativos I durante dos semestres. Enseñé Linux, Docker, Kubernetes, módulos del kernel, máquinas virtuales y Google Cloud. Construyo APIs backend en Go, Python y TypeScript, y trabajo con Kubernetes e integración y entrega continuas. Uso agentes de IA a diario: Claude Code, OpenCode, Pi y Oh-my-pi con mis propios archivos de configuración, además de LLMs abiertos para automatización. Busco roles junior fullstack y DevOps.",
     },
   ],
   marquee: [

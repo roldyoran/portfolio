@@ -1,6 +1,7 @@
 ---
 import "../styles/starwind.css";
 import { Font } from "astro:assets";
+import { Toaster } from "@/components/starwind/toast";
 
 interface Props {
   title?: string;
@@ -46,6 +47,8 @@ const baseUrl = base.endsWith("/") ? base : `${base}/`;
     </a>
 
     <slot />
+
+    <Toaster />
   </body>
 </html>
 

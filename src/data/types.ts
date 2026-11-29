@@ -30,6 +30,25 @@ export interface Bio {
   textEs?: string;
 }
 
+/** Inline run of the v2 About lead; `emphasis` renders in the accent color. */
+export interface AboutLeadSegment {
+  readonly text: string;
+  readonly emphasis?: boolean;
+}
+
+/** One numbered note in the v2 About section. */
+export interface AboutNote {
+  readonly index: string;
+  readonly title: string;
+  readonly text: string;
+}
+
+/** Text-only copy for the v2 About section. */
+export interface AboutSection {
+  readonly lead: readonly AboutLeadSegment[];
+  readonly notes: readonly AboutNote[];
+}
+
 export interface GithubStats {
   yearsExp: number;
   repos: number;

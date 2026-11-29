@@ -530,3 +530,67 @@
     border-top-right-radius: 0;
   }
 }
+
+/* ==========================================================================
+   V2 toast — el estado success usa el azul ember: borde de 2px y un resplandor
+   cónico que gira alrededor del borde.
+   ========================================================================== */
+
+@property --v2-toast-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer utilities {
+  /* Sin sombra de elevación: el toast se apoya solo en su borde. */
+  [data-sw-toast-viewport] [data-slot="toast"] {
+    box-shadow: none;
+  }
+
+  [data-slot="toast"][data-variant="success"] {
+    border-width: 2px;
+    border-color: var(--color-ember);
+    /* Deja salir el resplandor del anillo giratorio fuera del borde. */
+    overflow: visible;
+  }
+
+  [data-slot="toast"][data-variant="success"]::before {
+    content: "";
+    position: absolute;
+    /* Cubre exactamente el borde de 2px (inset = ancho del borde). */
+    inset: -2px;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 2px;
+    /* Cometa sin costura: transparente en 0 y 360, estela suave hasta el brillo. */
+    background: conic-gradient(
+      from var(--v2-toast-angle),
+      transparent 0deg 240deg,
+      color-mix(in oklch, var(--color-ember) 45%, transparent) 300deg,
+      var(--color-ember-hover) 340deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    filter: drop-shadow(0 0 5px var(--color-ember));
+    animation: v2-toast-spin 3.2s linear infinite;
+    pointer-events: none;
+  }
+
+  [data-slot="toast"][data-variant="success"] [data-slot="toast-title"] svg {
+    color: var(--color-ember);
+  }
+}
+
+@keyframes v2-toast-spin {
+  to {
+    --v2-toast-angle: 360deg;
+  }
+}

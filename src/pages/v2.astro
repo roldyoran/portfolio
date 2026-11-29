@@ -4,8 +4,15 @@ import V2Navbar from "@/components/v2/navbar.astro";
 import V2Hero from "@/components/v2/hero.astro";
 import V2Experience from "@/components/v2/experience.astro";
 import V2Projects from "@/components/v2/projects.astro";
+import V2About from "@/components/v2/about.astro";
+import V2Contact from "@/components/v2/contact.astro";
 import V2ScrollStudy from "@/components/v2/scroll-study.astro";
-import config, { experience as experienceData, heroLogoLabels, projects as projectData } from "@/data/content";
+import config, {
+  aboutEs,
+  experience as experienceData,
+  heroLogoLabels,
+  projects as projectData,
+} from "@/data/content";
 import { toProjectViews } from "@/lib/projects-view";
 import { toExperienceViews } from "@/lib/experience-view";
 
@@ -32,6 +39,10 @@ const experience = toExperienceViews(experienceData, "es");
     <V2Experience entries={experience} />
 
     <V2Projects projects={projects} />
+
+    <V2About about={aboutEs} />
+
+    <V2Contact />
 
     <V2ScrollStudy />
   </main>

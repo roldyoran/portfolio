@@ -49,7 +49,7 @@ interface SectionBox {
 }
 
 /** Breathing room between the fixed pill and the landed title, in px. */
-const NAV_GAP = 12;
+const NAV_GAP = 64;
 /** Pill height used before the header is measurable. */
 const NAV_FALLBACK_HEIGHT = 68;
 
@@ -191,8 +191,7 @@ export function initV2Navbar(): void {
   const percentLabel = document.querySelector<HTMLElement>("#v2-scroll-pct");
   const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-v2-nav-link]"));
 
-  const header = nav.closest("[data-v2-header]") ?? document;
-  bindAnchorOffset(header);
+  bindAnchorOffset(document);
 
   // Deep links and back/forward land on the title, not the section edge.
   if (window.location.hash.length > 1) {
