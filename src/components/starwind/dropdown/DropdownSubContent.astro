@@ -1,0 +1,46 @@
+---
+import MenuPrimitive from "@starwind-ui/astro/menu";
+import type { HTMLAttributes } from "astro/types";
+import { dropdownContent } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
+  sideOffset?: number;
+  avoidCollisions?: boolean;
+  portalContainer?: string;
+  disablePortal?: boolean;
+};
+
+const {
+  class: className,
+  side,
+  align = "start",
+  sideOffset = 0,
+  avoidCollisions = true,
+  portalContainer,
+  disablePortal = false,
+  ...rest
+} = Astro.props;
+
+const subContentClassName = className;
+---
+
+<MenuPrimitive.Portal
+  container={portalContainer}
+  disabled={disablePortal}
+  data-slot="dropdown-sub-portal"
+>
+  <MenuPrimitive.Popup
+    class={dropdownContent({ class: subContentClassName })}
+    side={side ?? "right"}
+    align={align}
+    sideOffset={sideOffset}
+    avoidCollisions={avoidCollisions}
+    data-sw-menu-side-intent={side ?? ""}
+    {...rest}
+    data-slot="dropdown-sub-content"
+  >
+    <slot />
+  </MenuPrimitive.Popup>
+</MenuPrimitive.Portal>
