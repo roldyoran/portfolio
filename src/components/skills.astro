@@ -1,0 +1,184 @@
+---
+import TechIcon from "@/components/icons/tech-icon.astro";
+import {
+  getTech,
+  technologiesByCategory,
+  type TechCategory,
+} from "@/data/technologies";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
+
+interface Props {
+  readonly lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** AI abre el bento; el resto mantiene su orden. */
+const order: readonly TechCategory[] = [
+  "AI",
+  "Language",
+  "Frontend",
+  "Backend",
+  "Database",
+  "DevOps",
+  "Cloud",
+];
+
+/**
+ * Prefiere el logo `.astro` original del catálogo; si no trae uno,
+ * deja el glifo Tabler (`auto`). Igual que en experiencia y proyectos.
+ */
+function resolveIconVariant(label: string): "original" | "auto" {
+  const tech = getTech(label);
+  const original =
+    tech?.original ?? (tech?.icon.kind === "astro" ? tech.icon.file : undefined);
+  return original === undefined ? "auto" : "original";
+}
+---
+
+<section
+  id="skills"
+  data-surface="ink"
+  aria-labelledby="skills-title"
+  class="relative z-10 bg-harbor text-cream"
+>
+  <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-24 md:pt-32 lg:px-16">
+    <header class="reveal border-b border-cream/40 pb-6" data-reveal>
+      <h2
+        id="skills-title"
+        class="inline-flex items-center gap-2 rounded-md border border-cream/40 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream md:text-[15px]"
+      >
+        <span class="text-ember">✱</span>
+        <span aria-hidden="true" class="text-cream/60">·</span>
+        {t.skills.title}
+      </h2>
+    </header>
+
+    <div class="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+      <article
+        data-ai-card
+        class="reveal relative isolate flex min-h-[380px] flex-col overflow-hidden rounded-lg border border-ember/40 bg-white/10 p-6 [touch-action:pan-y] md:col-span-2 lg:row-span-2 lg:min-h-[460px] lg:p-8"
+        data-reveal
+        style="--reveal-delay:0ms"
+      >
+        <canvas
+          data-ai-orb
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 h-full w-full"
+        ></canvas>
+        <div class="relative z-10" data-ai-heading>
+        <h3 class="font-display text-[clamp(40px,6vw,72px)] leading-[1.02] tracking-[-0.02em] text-cream">
+          {t.about.categories.AI}
+        </h3>
+        </div>
+        <ul class="ai-drift relative m-0 mt-6 flex list-none flex-wrap gap-3 p-0" data-ai-drift>
+          {technologiesByCategory.AI.map((entry, index) => (
+            <li
+              class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-cream/30 bg-ink/40 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-cream"
+              style={`--drift-delay:${(-index * 0.9).toFixed(1)}s;--drift-duration:${(6 + (index % 3) * 1.5).toFixed(1)}s`}
+            >
+              <TechIcon
+                name={entry.label}
+                variant={resolveIconVariant(entry.label)}
+                size={26}
+              />
+              {entry.label}
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      {
+        order
+          .filter((category) => category !== "AI")
+          .map((category, position) => {
+            const entries = technologiesByCategory[category] ?? [];
+            if (entries.length === 0) return null;
+            const wide = category === "Cloud";
+            return (
+              <article
+                class:list={[
+                  "reveal flex flex-col rounded-lg border border-cream/30 bg-white/10 p-6",
+                  wide && "md:col-span-2 lg:col-span-3",
+                ]}
+                data-reveal
+                style={`--reveal-delay:${(position + 1) * 80}ms`}
+              >
+                <h3 class="font-display text-[clamp(28px,3.5vw,40px)] leading-[1.04] tracking-[-0.02em] text-cream">
+                  {t.about.categories[category]}
+                </h3>
+                <ul class="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
+                  {entries.map((entry) => (
+                    <li class="inline-flex items-center gap-2 rounded border border-cream/30 bg-ink/40 px-2 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-cream">
+                      <TechIcon
+                        name={entry.label}
+                        variant={resolveIconVariant(entry.label)}
+                        size={20}
+                      />
+                      {entry.label}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-drift > li {
+    animation: ai-drift var(--drift-duration, 7s) ease-in-out infinite;
+    animation-delay: var(--drift-delay, 0s);
+    will-change: transform;
+  }
+
+  @keyframes ai-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(5px, -7px);
+    }
+    50% {
+      transform: translate(-4px, 2px);
+    }
+    75% {
+      transform: translate(4px, 5px);
+    }
+  }
+  /* Driven mode: the list becomes a full-card overlay and the script owns every chip. */
+  .ai-drift.is-driven {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+  .ai-drift.is-driven > li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: none;
+    pointer-events: none;
+    will-change: transform;
+  }
+</style>
+
+<script>
+  import { initReveal } from "@/scripts/reveal";
+  import { initSkillsAi } from "@/scripts/skills-ai";
+  import { mountAiOrb } from "@/scripts/ai-orb";
+
+  initReveal();
+  initSkillsAi();
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>("[data-ai-orb]")) {
+    mountAiOrb(canvas);
+  }
+</script>
