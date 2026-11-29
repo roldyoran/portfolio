@@ -8,6 +8,7 @@
 
 import activity from "../../node_modules/@tabler/icons/icons/outline/activity.svg?raw";
 import arrowRight from "../../node_modules/@tabler/icons/icons/outline/arrow-right.svg?raw";
+import arrowUp from "../../node_modules/@tabler/icons/icons/outline/arrow-up.svg?raw";
 import arrowUpRight from "../../node_modules/@tabler/icons/icons/outline/arrow-up-right.svg?raw";
 import bolt from "../../node_modules/@tabler/icons/icons/outline/bolt.svg?raw";
 import building from "../../node_modules/@tabler/icons/icons/outline/building.svg?raw";
@@ -36,6 +37,7 @@ import x from "../../node_modules/@tabler/icons/icons/outline/x.svg?raw";
 export const tablerUiSvg = {
   activity,
   "arrow-right": arrowRight,
+  "arrow-up": arrowUp,
   "arrow-up-right": arrowUpRight,
   bolt,
   building,

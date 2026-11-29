@@ -94,6 +94,7 @@ export const ui = {
       skipToContent: "Skip to content",
     },
     footer: {
+      top: "Back to top",
       builtWith: "Built with",
       and: "and",
       astro: "Astro",
@@ -193,6 +194,7 @@ export const ui = {
       skipToContent: "Saltar al contenido",
     },
     footer: {
+      top: "Volver arriba",
       builtWith: "Hecho con",
       and: "y",
       astro: "Astro",
