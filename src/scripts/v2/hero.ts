@@ -56,11 +56,23 @@ export function initV2Hero(): void {
   }
 
   if (!reduceMotion.matches) {
+    // El hero es sticky (top: 0): su rect es estable durante la intro salvo
+    // resize (el observer resincroniza). Solo la zona se mide por frame.
+    const heroRect = hero.getBoundingClientRect();
     const start = performance.now();
     const intro = (now: number): void => {
       const progress = clamp((now - start) / INTRO_MS, 0, 1);
       field?.setDisperse(1 - easeInOutSine(progress));
-      syncView();
+      if (field) {
+        const zoneRect = zone.getBoundingClientRect();
+        if (zoneRect.width >= 2) {
+          field.setView(
+            zoneRect.left + zoneRect.width / 2 - heroRect.left,
+            zoneRect.top + zoneRect.height / 2 - heroRect.top,
+            zoneRect.width,
+          );
+        }
+      }
       if (progress < 1) {
         requestAnimationFrame(intro);
       } else {
@@ -70,7 +82,17 @@ export function initV2Hero(): void {
     requestAnimationFrame(intro);
   }
 
-  const resizeObserver = new ResizeObserver(syncView);
+  // hero + zone suelen cambiar en el mismo frame: un solo sync por frame.
+  let syncFrame = 0;
+  const requestSync = (): void => {
+    if (syncFrame !== 0) return;
+    syncFrame = requestAnimationFrame(() => {
+      syncFrame = 0;
+      syncView();
+    });
+  };
+
+  const resizeObserver = new ResizeObserver(requestSync);
   resizeObserver.observe(hero);
   resizeObserver.observe(zone);
 

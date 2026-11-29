@@ -90,6 +90,7 @@ export function initV2HeroLogos(): void {
   };
 
   const schedule = (): void => {
+    window.clearTimeout(timer);
     timer = window.setTimeout(() => {
       if (disposed) return;
 
@@ -98,11 +99,23 @@ export function initV2HeroLogos(): void {
     }, CHANGE_INTERVAL);
   };
 
+  const onVisibility = (): void => {
+    if (disposed) return;
+    // En background los timers ya van throttled: se pausa y se retoma con
+    // intervalo completo al volver, sin avance acumulado.
+    if (document.hidden) {
+      window.clearTimeout(timer);
+    } else {
+      schedule();
+    }
+  };
+
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? false;
   });
 
   observer.observe(root);
+  document.addEventListener("visibilitychange", onVisibility);
   schedule();
 
   reduceMotion.addEventListener("change", () => {
@@ -110,6 +123,7 @@ export function initV2HeroLogos(): void {
 
     disposed = true;
     window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisibility);
     observer.disconnect();
   });
 }

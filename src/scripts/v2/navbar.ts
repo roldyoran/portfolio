@@ -57,8 +57,7 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function navOffset(): number {
-  const header = document.querySelector<HTMLElement>("[data-v2-header]");
+function navOffset(header: HTMLElement | null): number {
   const height = header?.getBoundingClientRect().height;
   if (height === undefined || height === 0) return NAV_FALLBACK_HEIGHT + NAV_GAP;
   return height + NAV_GAP;
@@ -78,7 +77,7 @@ function scrollTargetFor(section: HTMLElement): HTMLElement {
   return section;
 }
 
-function scrollToId(id: string, smooth: boolean): void {
+function scrollToId(id: string, smooth: boolean, header: HTMLElement | null): void {
   if (id === "" || id === "home") {
     window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
     return;
@@ -86,25 +85,26 @@ function scrollToId(id: string, smooth: boolean): void {
   const section = document.getElementById(id);
   if (section === null) return;
   const target = scrollTargetFor(section);
-  const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
+  const top = target.getBoundingClientRect().top + window.scrollY - navOffset(header);
   window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
 }
 
-/** Replaces the native anchor jump (section edge) with a title-aware offset. */
-function bindAnchorOffset(scope: ParentNode): void {
-  const anchors = Array.from(scope.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
-  for (const anchor of anchors) {
-    anchor.addEventListener("click", (event) => {
-      const href = anchor.getAttribute("href");
-      if (href === null || !href.startsWith("#")) return;
-      const id = href.slice(1);
-      if (id === "") return;
-      // Other listeners (mobile drawer close) still run; only the jump is replaced.
-      event.preventDefault();
-      scrollToId(id, !prefersReducedMotion());
-      window.history.pushState(null, "", href);
-    });
-  }
+/** Replaces the native anchor jump (section edge) with a title-aware offset. Single delegated listener instead of one per anchor. */
+function bindAnchorOffset(header: HTMLElement | null): void {
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const anchor = target.closest('a[href^="#"]');
+    if (anchor === null) return;
+    const href = anchor.getAttribute("href");
+    if (href === null || !href.startsWith("#")) return;
+    const id = href.slice(1);
+    if (id === "") return;
+    // Other listeners (mobile drawer close) still run; only the jump is replaced.
+    event.preventDefault();
+    scrollToId(id, !prefersReducedMotion(), header);
+    window.history.pushState(null, "", href);
+  });
 }
 
 function formatPercent(value: number): string {
@@ -165,8 +165,10 @@ function sectionAt(boxes: readonly SectionBox[], y: number): NavSection | null {
 function linkedSectionIds(links: readonly HTMLAnchorElement[]): ReadonlySet<string> {
   const ids = new Set<string>();
   for (const link of links) {
-    const id = link.getAttribute("href")?.replace("#", "");
-    if (id !== undefined && id !== "") ids.add(id);
+    const href = link.getAttribute("href");
+    if (href === null || !href.startsWith("#")) continue;
+    const id = href.slice(1);
+    if (id !== "") ids.add(id);
   }
   return ids;
 }
@@ -190,24 +192,26 @@ export function initV2Navbar(): void {
 
   const percentLabel = document.querySelector<HTMLElement>("#v2-scroll-pct");
   const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-v2-nav-link]"));
+  const header = document.querySelector<HTMLElement>("[data-v2-header]");
 
-  bindAnchorOffset(document);
+  bindAnchorOffset(header);
 
   // Deep links and back/forward land on the title, not the section edge.
   if (window.location.hash.length > 1) {
-    requestAnimationFrame(() => scrollToId(window.location.hash.slice(1), false));
+    requestAnimationFrame(() => scrollToId(window.location.hash.slice(1), false, header));
   }
   window.addEventListener("hashchange", () => {
-    scrollToId(window.location.hash.slice(1), false);
+    scrollToId(window.location.hash.slice(1), false, header);
   });
 
   /* Top-level sections own the surface; nested ones inherit it and would
-     confuse the probe. Active links, however, can point to nested ids. */
+     confuse the probe. Active links, however, can point to nested ids.
+     All boxes are measured once per frame in document order; the two syncs
+     filter views over that single pass instead of reading rects twice. */
   const surfaceSections = collectSections(document, "main > section[id]");
+  const surfaceIds = new Set(surfaceSections.map((section) => section.id));
   const linkedIds = linkedSectionIds(links);
-  const activeSections = collectSections(document, "main section[id]").filter((section) =>
-    linkedIds.has(section.id),
-  );
+  const allSections = collectSections(document, "main section[id]");
 
   let surface: Surface | null = null;
   let activeId: string | null = null;
@@ -241,8 +245,9 @@ export function initV2Navbar(): void {
   const update = (): void => {
     frame = 0;
     syncPercent();
-    syncSurface(measure(surfaceSections));
-    syncActivity(measure(activeSections));
+    const boxes = measure(allSections);
+    syncSurface(boxes.filter((box) => surfaceIds.has(box.section.id)));
+    syncActivity(boxes.filter((box) => linkedIds.has(box.section.id)));
   };
 
   const requestUpdate = (): void => {

@@ -100,7 +100,7 @@ export const about: AboutSection = {
     {
       index: "03",
       title: "Agents and automation",
-      text: "I use AI agents every day. Claude Code, OpenCode, Pi and Oh-my-pi run with my own config files, and I use open language models to automate deployments and code reviews.",
+      text: "I use AI agents every day. Claude Code, OpenCode, Pi and Oh-my-pi run with my own config files, and I use different language models (LLMs) to automate deployments and code reviews.",
     },
   ],
 };
@@ -127,7 +127,7 @@ export const aboutEs: AboutSection = {
     {
       index: "03",
       title: "Agentes y automatización",
-      text: "Uso agentes de IA todos los días. Claude Code, OpenCode, Pi y Oh-my-pi corren con mis propios archivos de configuración, y uso modelos de lenguaje abiertos para automatizar despliegues y revisiones de código.",
+      text: "Uso agentes de IA todos los días. Claude Code, OpenCode, Pi y Oh-my-pi corren con mis propios archivos de configuración, y uso distintos modelos de lenguaje (LLM) para automatizar despliegues y revisiones de código.",
     },
   ],
 };

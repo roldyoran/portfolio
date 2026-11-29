@@ -15,6 +15,9 @@ function initEdgeRadius(): void {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let ticking = false;
+  // La altura del hero solo cambia con el viewport: se cachea en resize
+  // para no forzar layout (offsetHeight) en cada frame de scroll.
+  let distance = Math.max(1, hero.offsetHeight * 0.75);
 
   const update = (): void => {
     ticking = false;
@@ -24,7 +27,6 @@ function initEdgeRadius(): void {
       return;
     }
 
-    const distance = Math.max(1, hero.offsetHeight * 0.75);
     const progress = Math.min(1, Math.max(0, window.scrollY / distance));
     const radius = MAX_EDGE_RADIUS * (1 - progress);
     section.style.setProperty("--v2-lab-radius", `${radius.toFixed(1)}px`);
@@ -36,8 +38,13 @@ function initEdgeRadius(): void {
     requestAnimationFrame(update);
   };
 
+  const requestResize = (): void => {
+    distance = Math.max(1, hero.offsetHeight * 0.75);
+    requestUpdate();
+  };
+
   window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestResize, { passive: true });
   reduceMotion.addEventListener("change", requestUpdate);
 
   update();

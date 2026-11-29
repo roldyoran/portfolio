@@ -23,6 +23,11 @@ async function copyEmail(button: HTMLElement): Promise<void> {
 }
 
 export function initV2Contact(): void {
+  // Idempotente como el hero: HMR en dev puede re-ejecutar el script y
+  // duplicaría listeners sobre los mismos botones.
+  if (document.documentElement.dataset.v2ContactInit === "1") return;
+  document.documentElement.dataset.v2ContactInit = "1";
+
   const buttons = document.querySelectorAll<HTMLElement>("[data-v2-copy-email]");
   for (const button of buttons) {
     button.addEventListener("click", () => {

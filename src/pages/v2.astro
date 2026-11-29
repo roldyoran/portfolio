@@ -6,7 +6,6 @@ import V2Experience from "@/components/v2/experience.astro";
 import V2Projects from "@/components/v2/projects.astro";
 import V2About from "@/components/v2/about.astro";
 import V2Contact from "@/components/v2/contact.astro";
-import V2ScrollStudy from "@/components/v2/scroll-study.astro";
 import config, {
   aboutEs,
   experience as experienceData,
@@ -43,8 +42,6 @@ const experience = toExperienceViews(experienceData, "es");
     <V2About about={aboutEs} />
 
     <V2Contact />
-
-    <V2ScrollStudy />
   </main>
 </V2Layout>
 
