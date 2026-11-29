@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/layout.astro";
+import Navbar from "@/components/navbar.astro";
+import Skills from "@/components/skills.astro";
+import Footer from "@/components/footer.astro";
+
+const title = "Skills | Edgar Alvarez";
+const description = "Test page: technical skills grouped by category.";
+---
+
+<Layout title={title} description={description} lang="en">
+  <Navbar lang="en" path="/skills" />
+
+  <main id="main">
+    <Skills lang="en" />
+  </main>
+
+  <Footer lang="en" />
+</Layout>

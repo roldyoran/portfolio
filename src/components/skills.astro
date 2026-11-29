@@ -76,7 +76,7 @@ function resolveIconVariant(label: string): "original" | "auto" {
         <ul class="ai-drift relative m-0 mt-6 flex list-none flex-wrap gap-3 p-0" data-ai-drift>
           {technologiesByCategory.AI.map((entry, index) => (
             <li
-              class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-cream/30 bg-ink/40 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-cream"
+              class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-cream/30 bg-blue-950 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-cream"
               style={`--drift-delay:${(-index * 0.9).toFixed(1)}s;--drift-duration:${(6 + (index % 3) * 1.5).toFixed(1)}s`}
             >
               <TechIcon
@@ -111,7 +111,7 @@ function resolveIconVariant(label: string): "original" | "auto" {
                 </h3>
                 <ul class="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
                   {entries.map((entry) => (
-                    <li class="inline-flex items-center gap-2 rounded border border-cream/30 bg-ink/40 px-2 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-cream">
+                    <li class="inline-flex items-center gap-2 rounded border border-cream/30 bg-blue-950 px-2 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-cream">
                       <TechIcon
                         name={entry.label}
                         variant={resolveIconVariant(entry.label)}

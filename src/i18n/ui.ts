@@ -90,6 +90,9 @@ export const ui = {
       subject: "Contact from my portfolio",
     },
     language: "Language",
+    skills: {
+      title: "Skills",
+    },
     a11y: {
       skipToContent: "Skip to content",
     },
@@ -190,6 +193,9 @@ export const ui = {
       subject: "Contacto desde el portfolio",
     },
     language: "Idioma",
+    skills: {
+      title: "Habilidades",
+    },
     a11y: {
       skipToContent: "Saltar al contenido",
     },

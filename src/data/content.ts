@@ -8,16 +8,14 @@ import { tablerBrandLabels } from "./technologies";
 /**
  * Hero logo strip: Tabler brand glyphs plus the project's .astro logos that
  * the owner wants in the hero. The hero renders with `tone="mono"`, so the
- * custom OpenCode, Claude Code, Pi, Claude AI, Linux and RabbitMQ logos are
- * forced to white, and PostgreSQL uses its white outline variant (`mono` file).
+ * custom OpenCode, Claude Code and Pi logos are forced to white, and
+ * PostgreSQL uses its white outline variant (`mono` file).
  */
 export const heroLogoLabels: string[] = [
   "OpenCode",
   "Claude Code",
   "Pi",
-  "GPT",
-  "Claude AI",
-  ...tablerBrandLabels.filter((label) => label !== "GPT" && label !== "GraphQL"),
+  ...tablerBrandLabels.filter((label) => label !== "GraphQL"),
   "Linux",
   "PostgreSQL",
   "RabbitMQ",
