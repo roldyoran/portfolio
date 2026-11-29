@@ -1,0 +1,98 @@
+[data-sw-toast-viewport] [data-slot="toast"] {
+  --scale: max(0.9, 1 - (var(--toast-index, 0) * 0.05));
+  z-index: calc(1000 - var(--toast-index, 0));
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(calc(var(--toast-swipe-movement-y, 0px) - (var(--toast-index, 0) * var(--peek))))
+    scale(var(--scale));
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-swiping] {
+  transition: none;
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-expanded] {
+  --scale: 1;
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(calc(var(--toast-swipe-movement-y, 0px) - var(--toast-offset-y, 0px)));
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-state="closed"][data-swipe-direction="down"] {
+  transform: translateY(calc(var(--toast-swipe-movement-y, 0px) + 150%));
+  opacity: 0;
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-state="closed"][data-swipe-direction="up"] {
+  transform: translateY(calc(var(--toast-swipe-movement-y, 0px) - 150%));
+  opacity: 0;
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-state="closed"][data-swipe-direction="right"] {
+  transform: translateX(calc(var(--toast-swipe-movement-x, 0px) + 150%))
+    translateY(calc(var(--toast-offset-y, 0px) * -1));
+  opacity: 0;
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-state="closed"][data-swipe-direction="left"] {
+  transform: translateX(calc(var(--toast-swipe-movement-x, 0px) - 150%))
+    translateY(calc(var(--toast-offset-y, 0px) * -1));
+  opacity: 0;
+}
+[data-sw-toast-viewport][data-position^="top"] [data-slot="toast"] {
+  top: 0;
+  bottom: auto;
+  transform-origin: top center;
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(calc(var(--toast-swipe-movement-y, 0px) + (var(--toast-index, 0) * var(--peek))))
+    scale(var(--scale));
+}
+[data-sw-toast-viewport][data-position^="top"] [data-slot="toast"][data-expanded] {
+  transform: translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(calc(var(--toast-swipe-movement-y, 0px) + var(--toast-offset-y, 0px)));
+}
+[data-sw-toast-viewport][data-position^="top"]
+  [data-slot="toast"][data-state="closed"][data-swipe-direction="left"] {
+  transform: translateX(calc(var(--toast-swipe-movement-x, 0px) - 150%))
+    translateY(var(--toast-offset-y, 0px));
+  opacity: 0;
+}
+[data-sw-toast-viewport][data-position^="top"]
+  [data-slot="toast"][data-state="closed"][data-swipe-direction="right"] {
+  transform: translateX(calc(var(--toast-swipe-movement-x, 0px) + 150%))
+    translateY(var(--toast-offset-y, 0px));
+  opacity: 0;
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-starting-style] {
+  transform: translateY(150%);
+  opacity: 0;
+}
+[data-sw-toast-viewport] [data-slot="toast"][data-state="closed"]:not([data-swipe-direction]) {
+  transform: translateY(150%);
+  opacity: 0;
+}
+[data-sw-toast-viewport][data-position^="top"] [data-slot="toast"][data-starting-style] {
+  transform: translateY(-150%);
+  opacity: 0;
+}
+[data-sw-toast-viewport][data-position^="top"]
+  [data-slot="toast"][data-state="closed"]:not([data-swipe-direction]) {
+  transform: translateY(-150%);
+  opacity: 0;
+}
+
+/* Entrada y salida más suaves. La salida dura 200ms porque el runtime
+   retira el nodo en ese plazo, así que se acorta el recorrido en vez del
+   tiempo: un desplazamiento leve con fade en lugar del 150% del original. */
+[data-sw-toast-viewport] [data-slot="toast"] {
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease-out;
+}
+
+[data-sw-toast-viewport][data-position="bottom-right"]
+  [data-slot="toast"][data-starting-style] {
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+}
+
+[data-sw-toast-viewport][data-position="bottom-right"]
+  [data-slot="toast"][data-state="closed"]:not([data-swipe-direction]) {
+  transform: translateY(10px) scale(0.98);
+  opacity: 0;
+  transition:
+    transform 200ms ease-in,
+    opacity 180ms ease-in;
+}

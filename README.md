@@ -1,6 +1,6 @@
 # Portfolio
 
-Sitio web personal construido con Astro, Tailwind CSS v4 y Motion. Soporta inglés (`/`) y español (`/es/`).
+Sitio web personal construido con Astro, Tailwind CSS v4 y Starwind UI. Español (`/`) e inglés (`/en/`).
 
 Rápido inicio
 
@@ -14,7 +14,7 @@ Estructura clave
 
 - src/data/content.ts — contenido principal (perfil, proyectos, experiencia, skills)
 - src/components/* — componentes UI (kebab-case)
-- src/scripts/* — lógica cliente (Motion, descargas)
+- src/scripts/* — lógica cliente (reveal, navbar, partículas del hero)
 - src/styles/global.css — tokens y estilos globales
 
 Notas rápidas

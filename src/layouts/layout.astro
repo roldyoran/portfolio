@@ -1,189 +1,61 @@
 ---
 import "../styles/global.css";
-import type { Lang } from "../i18n/config";
 import { Font } from "astro:assets";
-import config from "@/data/content";
+import { Toaster } from "@/components/starwind/toast";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: Lang;
+  lang?: "es" | "en";
 }
 
-const { title = "", description, lang = "es" } = Astro.props;
+const {
+  title = "Edgar Alvarez, portfolio",
+  description = "Portafolio de Edgar Alvarez, ingeniero de sistemas y DevOps.",
+  lang = "es",
+} = Astro.props;
 
-const descriptions = {
-  en: "Portfolio of Edgar Alvarez, DevOps and backend engineer based in Guatemala. Go, Python and TypeScript APIs, Kubernetes, cloud and AI harness in production.",
-  es: "Portafolio de Edgar Alvarez, ingeniero DevOps y backend en Guatemala. APIs en Go, Python y TypeScript, Kubernetes, cloud y harness de IA en producción.",
-};
-
-const origin = Astro.url.origin;
-const pathname = Astro.url.pathname;
-const base = "/portfolio";
-const pathWithoutBase = pathname.replace(base, "") || "/";
-
-let esPath = pathWithoutBase.startsWith("/en") ? pathWithoutBase.slice(3) || "/" : pathWithoutBase;
-if (!esPath.startsWith("/")) {
-  esPath = `/${esPath}`;
-}
-const hrefLangEs = new URL(`${base}${esPath}`, origin).href;
-
-const enPath = pathWithoutBase.startsWith("/en")
-  ? pathWithoutBase
-  : `/en${pathWithoutBase === "/" ? "" : pathWithoutBase}`;
-const hrefLangEn = new URL(`${base}${enPath}`, origin).href;
-
-const canonicalUrl = new URL(pathname, origin).href;
-const siteUrl = new URL(`${base}/`, origin).href;
-const ogImage = new URL(`${base}/og-cover.png`, origin).href;
-const metaDescription = description ?? descriptions[lang];
-
-const locale = lang === "es" ? "es_ES" : "en_US";
-const localeAlt = lang === "es" ? "en_US" : "es_ES";
-const ogImageAlt =
-  lang === "es"
-    ? "Edgar Alvarez, ingeniero DevOps y backend"
-    : "Edgar Alvarez, DevOps and backend engineer";
-
-const sameAs = [config.social.github, config.social.linkedin].filter(
-  (url): url is string => Boolean(url) && url !== "#"
-);
-
-const jsonLd = JSON.stringify(
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}#website`,
-        url: siteUrl,
-        name: "Edgar Alvarez — Portfolio",
-        inLanguage: ["es", "en"],
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": `${canonicalUrl}#profilepage`,
-        url: canonicalUrl,
-        name: title,
-        description: metaDescription,
-        inLanguage: lang,
-        isPartOf: { "@id": `${siteUrl}#website` },
-        about: { "@id": `${siteUrl}#person` },
-      },
-      {
-        "@type": "Person",
-        "@id": `${siteUrl}#person`,
-        name: config.name,
-        jobTitle: lang === "es" ? config.titleEs ?? config.title : config.title,
-        description: metaDescription,
-        url: siteUrl,
-        image: ogImage,
-        email: `mailto:${config.email}`,
-        sameAs,
-        knowsAbout: [
-          "Go",
-          "Python",
-          "TypeScript",
-          "Kubernetes",
-          "Docker",
-          "Cloud",
-          "CI/CD",
-          "Claude Code",
-          "OpenCode",
-          "Open LLMs",
-          "AI Harness",
-          "AI Automation",
-        ],
-        knowsLanguage: ["es", "en"],
-        alumniOf: {
-          "@type": "CollegeOrUniversity",
-          name: "Universidad de San Carlos de Guatemala (USAC)",
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "San Miguel Petapa",
-          addressRegion: "Guatemala",
-          addressCountry: "GT",
-        },
-      },
-    ],
-  },
-  null,
-  2
-);
+const base = import.meta.env.BASE_URL || "/";
+const baseUrl = base.endsWith("/") ? base : `${base}/`;
+const t = useTranslations(lang);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <link rel="icon" href={`${base}/favicon.ico`} />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content="Edgar Alvarez" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-    <meta name="description" content={metaDescription} />
+    <meta name="theme-color" content="oklch(11.5% 0.003 55)" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
     <title>{title}</title>
 
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="es" href={hrefLangEs} />
-    <link rel="alternate" hreflang="en" href={hrefLangEn} />
-    <link rel="alternate" hreflang="x-default" href={hrefLangEs} />
-    <link rel="sitemap" type="application/xml" href={`${base}/sitemap-index.xml`} />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    <link rel="icon" href={`${baseUrl}favicon.ico`} />
 
-    <Font cssVariable="--font-big" preload />
-    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-mono" preload />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Edgar Alvarez" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={metaDescription} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:locale" content={locale} />
-    <meta property="og:locale:alternate" content={localeAlt} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={ogImageAlt} />
-
-    <script type="application/ld+json" set:html={jsonLd} />
-
-    <script is:inline>
-      document.documentElement.classList.add("motion-ready");
-    </script>
   </head>
-  <body class="bg-bg text-t1 font-sans min-h-screen relative">
+  <body class="bg-ink text-cream font-body min-h-screen">
     <a
-      href="#main-content"
-      class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-999 focus:bg-o focus:text-white focus:px-4 focus:py-2 focus:rounded focus:font-mono focus:text-sm"
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-999 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-primary-foreground"
     >
-      Skip to main content
+      {t.a11y.skipToContent}
     </a>
 
     <slot />
+
+    <Toaster />
   </body>
 </html>
 
 <style is:global>
   section[id] {
-    scroll-margin-top: 4rem;
-  }
-  @media (max-width: 1024px) {
-    section[id] {
-      scroll-margin-top: 3.5rem;
-    }
+    scroll-margin-top: 5.5rem;
   }
 </style>

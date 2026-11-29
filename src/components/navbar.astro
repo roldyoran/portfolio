@@ -1,8 +1,25 @@
 ---
-import type { Lang } from '@/i18n/config';
-import { useTranslations } from '@/i18n/ui';
-import LanguageSwitcher from '@/components/language-switcher.astro';
-import GithubIcon from '@/components/icons/github.astro';
+import IconByName from "@/components/icons/icon-by-name.astro";
+import LinkedinIcon from "@/components/icons/linkedin.astro";
+import TablerTechIcon from "@/components/icons/tabler-tech-icon.astro";
+import { Button } from "@/components/starwind/button";
+import { Separator } from "@/components/starwind/separator";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/starwind/sheet";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/starwind/tooltip";
+import RingCta from "@/components/ring-cta.astro";
+import LanguageSwitcher from "@/components/language-switcher.astro";
+import NavMenu from "@/components/nav-menu.astro";
+import config from "@/data/content";
+import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   lang: Lang;
@@ -11,125 +28,143 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const navItems = [
-  { href: '#home', label: t.nav.home },
-  { href: '#experience', label: t.nav.work },
-  { href: '#projects', label: t.nav.projects },
-  { href: '#about', label: t.nav.about },
-  { href: '#contact', label: t.nav.contact },
-];
+const navLinks = [
+  { href: "#experience", label: t.nav.work },
+  { href: "#projects", label: t.nav.projects },
+  { href: "#about", label: t.nav.about },
+  { href: "#contact", label: t.nav.contact },
+] satisfies { href: `#${string}`; label: string }[];
+
+const base = import.meta.env.BASE_URL || "/";
+const baseUrl = base.endsWith("/") ? base : `${base}/`;
+const cvUrl = `${baseUrl}${config.cvFile}`;
+const githubUrl = config.social.github;
+const linkedinUrl = config.social.linkedin;
+
+const navLabel = t.nav.mainNav;
+const mobileNavLabel = t.nav.mobileNav;
+const menuLabel = t.nav.menu;
+const closeMenuLabel = t.nav.closeMenu;
 ---
 
-<nav id="sidenav" class="fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-100 hidden lg:block w-[min(1060px,calc(100%-3rem))]" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
-  <div class="flex items-center justify-between gap-6 rounded-full border border-line bg-bg2/90 backdrop-blur-md pl-5 pr-2 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
-  <div class="flex items-center gap-2 min-w-0">
-    <a href="#home" class="nav-logo">@roldyoran</a>
-    <div id="scroll-pct" class="nav-counter font-mono text-[0.72rem] text-t3 tracking-widest">00%</div>
-  </div>
-
-  <div class="nav-items flex gap-7 items-center min-w-0">
-    {navItems.map((item) => (
-      <a href={item.href} class="nav-item" aria-current={item.href === '#home' ? 'true' : 'false'}>{item.label}</a>
-    ))}
-    <a href="https://github.com/roldyoran" target="_blank" rel="noopener noreferrer" class="nav-icon" aria-label="GitHub" data-tip="GitHub · @roldyoran" data-tip-pos="below">
-      <GithubIcon size={16} />
+<header class="header" data-header>
+  <div class="nav" data-nav>
+    <a class="wordmark" href="#home" aria-label="Edgar Alvarez, inicio">
+      <span class="wordmark__dot" aria-hidden="true"></span>
+      <span>@roldyoran</span>
     </a>
-    <a href="#contact" class="nav-hire">{t.nav.hireMe}</a>
+    <span class="nav__pct" id="scroll-pct" aria-hidden="true">00%</span>
+
+    <NavMenu items={navLinks} label={navLabel} activeHref="#experience" />
+
+    <div class="nav__utils">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="GitHub"
+          >
+            <TablerTechIcon name="brand-github" size={20} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>GitHub</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="LinkedIn"
+          >
+            <LinkedinIcon size={20} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>LinkedIn</TooltipContent>
+      </Tooltip>
+
+      <LanguageSwitcher currentLang={lang} path="/" />
+
+      <Button
+        href={cvUrl}
+        variant="outline"
+        size="sm"
+        target="_blank"
+        rel="noopener"
+        class="font-mono"
+      >
+        {t.hero.downloadCV}
+      </Button>
+      <RingCta href="#contact" size="sm">{t.nav.hireMe}</RingCta>
+    </div>
+
+    <Sheet class="flex max-[1079px]:ml-auto">
+      <SheetTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={menuLabel}
+          class="hidden max-[1079px]:inline-flex"
+        >
+          <IconByName name="menu-2" size={20} />
+        </Button>
+      </SheetTrigger>
+
+      <SheetContent side="right" closeLabel={closeMenuLabel}>
+        <SheetHeader>
+          <SheetTitle>{menuLabel}</SheetTitle>
+          <SheetDescription class="sr-only">{mobileNavLabel}</SheetDescription>
+        </SheetHeader>
+
+        <NavMenu
+          items={navLinks}
+          label={mobileNavLabel}
+          orientation="vertical"
+          closeOnNavigate
+        />
+
+        <Separator />
+
+        <SheetFooter>
+          <Button
+            href={cvUrl}
+            variant="outline"
+            size="md"
+            target="_blank"
+            rel="noopener"
+            data-sw-drawer-close
+            class="w-full font-mono"
+          >
+            {t.hero.downloadCV}
+          </Button>
+          <RingCta
+            href="#contact"
+            size="md"
+            data-sw-drawer-close
+            class="w-full"
+            buttonClass="w-full"
+          >
+            {t.nav.hireMe}
+          </RingCta>
+
+          <div class="flex w-full justify-center">
+            <LanguageSwitcher currentLang={lang} path="/" />
+          </div>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   </div>
-
-  <LanguageSwitcher currentLang={lang} />
-  </div>
-  </nav>
-
-<style>
-  .nav-logo {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
-    color: var(--color-t1);
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .nav-item {
-    position: relative;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-t3);
-    text-decoration: none;
-    padding: 4px 0;
-    transition: color 0.2s;
-  }
-
-  .nav-item::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background: var(--color-o);
-    transition: width 0.3s ease, left 0.3s ease;
-  }
-
-  .nav-item:hover {
-    color: var(--color-t1);
-  }
-
-  .nav-item:hover::after {
-    width: 100%;
-    left: 0;
-  }
-
-  .nav-item.active {
-    color: var(--color-t1);
-  }
-
-  .nav-item.active::after {
-    width: 100%;
-    left: 0;
-  }
-
-  .nav-counter {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-t3);
-    letter-spacing: 0.06em;
-  }
-
-  .nav-icon {
-    color: var(--color-t3);
-    transition: color 0.2s;
-  }
-
-  .nav-icon:hover {
-    color: var(--color-t1);
-  }
-
-  .nav-hire {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: #000;
-    background: var(--color-o);
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 999px;
-    transition: background 0.2s, transform 0.2s;
-    white-space: nowrap;
-  }
-
-  .nav-hire:hover {
-    background: var(--color-o-hover);
-    color: #fff;
-    transform: translateY(-1px);
-  }
-</style>
+</header>
 
 <script>
-  import "@/scripts/navbar";
+  import { initNavbar } from "@/scripts/navbar";
+
+  initNavbar();
 </script>

@@ -1,85 +1,152 @@
 ---
+import TechIcon from "@/components/icons/tech-icon.astro";
 import type { Lang } from "@/i18n/config";
 import { useTranslations } from "@/i18n/ui";
-import { techIcons } from "@/data/content";
-import { bentoIcons } from "@/data/icon-map";
-
-interface Experience {
-  id: number;
-  company: string;
-  location: string;
-  role: string;
-  roleEs?: string;
-  period: { start: string; startEs?: string; end: string; endEs?: string };
-  description: string;
-  descriptionEs?: string;
-  tech: string[];
-  link?: string;
-}
+import type { ExperienceView } from "@/lib/experience-view";
+import { getTech } from "@/data/technologies";
 
 interface Props {
-  experience: Experience[];
-  lang: Lang;
+  readonly entries: readonly ExperienceView[];
+  readonly lang: Lang;
 }
 
-const { experience, lang } = Astro.props;
+const { entries, lang } = Astro.props;
 const t = useTranslations(lang);
-const WorkIcon = bentoIcons.work;
-const ArrowIcon = bentoIcons.arrowUpRight;
+
+/**
+ * Prefiere el logo `.astro` original de `components/icons/tech`; si el catálogo
+ * no trae uno, deja el glifo Tabler (`auto`). Igual que en proyectos.
+ */
+function resolveIconVariant(label: string): "original" | "auto" {
+  const tech = getTech(label);
+  const original =
+    tech?.original ?? (tech?.icon.kind === "astro" ? tech.icon.file : undefined);
+  return original === undefined ? "auto" : "original";
+}
 ---
 
-<section id="experience" class="section-inner py-10 md:py-14">
-  <div class="reveal-hidden mb-6 md:mb-8">
-    <h2 class="font-big text-[clamp(2.2rem,6vw,4rem)] leading-none text-t1">
-      {t.experience.title} {t.experience.subtitle}
-    </h2>
-  </div>
+<section
+  id="experience"
+  data-surface="carbon"
+  class="lab relative z-10 overflow-hidden bg-carbon text-cream"
+  aria-labelledby="experience-title"
+>
+  <div class="relative mx-auto w-full max-w-[1140px] px-6 pt-24 pb-14 md:pt-32 md:pb-16 lg:px-16">
+    <header class="reveal border-b border-cream/15 pb-6" data-reveal>
+      <h2
+        id="experience-title"
+        class="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
+      >
+        <span class="text-ember">02</span>
+        <span aria-hidden="true" class="text-cream/35">·</span>
+        {t.nav.work}
+      </h2>
+    </header>
 
-  <div class="grid grid-cols-1 gap-3 md:gap-4">
-    {
-      experience.map((exp) => (
-        <article class="bento-card reveal-hidden flex flex-col md:flex-row gap-5 md:gap-8 md:items-start">
-          <span class="icon-chip"><WorkIcon size={18} /></span>
-          <div class="flex-1 min-w-0">
-            <h3 class="font-big text-[1.7rem] md:text-[2rem] leading-none tracking-wide text-t1">
-              {lang === "es" && exp.roleEs ? exp.roleEs : exp.role}
-            </h3>
-            <p class="mt-1.5 font-mono text-[0.72rem] tracking-wider text-t2">
-              {exp.company} · {exp.location}
-            </p>
-            <p class="mt-3 text-[0.9rem] text-t2/90 leading-relaxed max-w-2xl">
-              {lang === "es" && exp.descriptionEs ? exp.descriptionEs : exp.description}
-            </p>
-            <ul class="flex flex-wrap gap-x-1.5 gap-y-2 mt-4">
-              {exp.tech.slice(0, 5).map((techItem) => {
-                const Icon = techIcons[techItem];
-                return (
-                  <li class="chip inline-flex items-center gap-1.5">
-                    {Icon ? <Icon size={14} class="block h-3.5 w-3.5 opacity-70" /> : null}
-                    {techItem}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div class="flex md:flex-col items-center md:items-end gap-2 md:text-right shrink-0">
-            <span class="font-mono text-[0.7rem] text-t3 tracking-widest whitespace-nowrap">
-              {lang === "es" && exp.period.startEs ? exp.period.startEs : exp.period.start} ·{" "}
-              {lang === "es" && exp.period.endEs ? exp.period.endEs : exp.period.end}
+    <ol
+      class="relative m-0 mt-2 list-none p-0 pl-6 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-0.5 before:rounded-full before:bg-linear-to-b before:from-cream/55 before:to-cream/[0.06] before:content-[''] md:mt-4 md:pl-8"
+    >
+      {
+        entries.map((entry, position) => (
+          <li
+            class="reveal group relative transition-colors duration-300 after:absolute after:right-0 after:bottom-0 after:-left-6 after:h-px after:bg-cream/10 after:content-[''] hover:bg-cream/[0.04] md:after:-left-8"
+            data-reveal
+            style={`--reveal-delay:${position * 90}ms`}
+          >
+            <span
+              class="absolute -left-6 top-6 grid size-4 place-items-center transition-transform duration-300 group-hover:scale-110 md:-left-8 md:top-8"
+              aria-hidden="true"
+            >
+              <span
+                class={`size-2.5 rounded-full border-2 ${
+                  position === 0
+                    ? "border-ember bg-ember shadow-[0_0_0_4px_oklch(72%_0.12_271/0.18)]"
+                    : "border-cream/70 bg-carbon shadow-[0_0_0_4px_oklch(98.4%_0.008_80/0.05)]"
+                }`}
+              />
             </span>
-            {exp.link && (
-              <a
-                href={exp.link}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-1 font-mono text-[0.68rem] tracking-widest uppercase text-t3 hover:text-t1 transition-colors"
+
+            <span
+              class="pointer-events-none absolute top-0 left-0 size-3.5 origin-top-left scale-75 border-t-2 border-l-2 border-ember opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:scale-100 group-hover:opacity-100 group-hover:delay-500 group-hover:duration-700 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+            <span
+              class="pointer-events-none absolute right-0 bottom-0 size-3.5 origin-bottom-right scale-75 border-r-2 border-b-2 border-ember opacity-0 transition-[opacity,transform] duration-200 ease-out group-hover:scale-100 group-hover:opacity-100 group-hover:delay-500 group-hover:duration-700 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+
+            <article class="grid gap-x-8 gap-y-4 px-2 py-6 sm:px-3 md:grid-cols-[7.5rem_minmax(0,1fr)] md:py-7 lg:grid-cols-[8rem_minmax(0,1fr)_11.5rem]">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:flex-col md:items-start md:gap-1.5 md:pt-1">
+                <span class="font-mono text-[11px] tracking-[0.2em] text-cream/35 transition-colors group-hover:text-ember">
+                  /{entry.index}
+                </span>
+                <span class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-cream">
+                  {entry.period}
+                </span>
+              </div>
+
+              <div class="min-w-0">
+                <h3 class="font-display text-[clamp(22px,2.4vw,30px)] leading-[1.06] tracking-[-0.01em] text-cream">
+                  {entry.role}
+                </h3>
+                <p class="mt-1.5 font-mono text-[11px] tracking-[0.04em] text-cream/55">
+                  <span class="text-cream/85">{entry.company}</span>
+                  <span aria-hidden="true"> · </span>
+                  {entry.location}
+                </p>
+
+                <p class="mt-5 max-w-[58ch] font-body text-[14px] font-light leading-[1.6] text-cream/70">
+                  {entry.description}
+                </p>
+
+                <ul
+                  class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5"
+                  aria-label={`${t.experience.technologiesAt} ${entry.company}`}
+                >
+                  {entry.tech.map((label) => (
+                    <li class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-cream/50 transition-colors group-hover:text-cream/75">
+                      <TechIcon name={label} variant={resolveIconVariant(label)} size={13} />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <dl
+                class="grid grid-cols-3 gap-3 border-t border-cream/10 pt-4 sm:gap-4 md:col-start-2 lg:col-start-3 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-cream/10 lg:border-t-0 lg:border-l lg:border-cream/10 lg:pt-0 lg:pl-6"
               >
-                {t.experience.docs} <ArrowIcon size={13} />
-              </a>
-            )}
-          </div>
-        </article>
-      ))
-    }
+                {entry.highlights.map((item) => (
+                  <div class="flex flex-col-reverse lg:py-2 lg:first:pt-1 lg:last:pb-1">
+                    <dt class="mt-1 font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-cream/45">
+                      {item.label}
+                    </dt>
+                    <dd class="font-display text-[21px] leading-none tracking-[-0.01em] text-cream/90 tabular-nums">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
+
+<noscript>
+  <style>
+    .reveal {
+      opacity: 1 !important;
+      translate: none !important;
+      filter: none !important;
+      animation: none !important;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { initExperience } from "@/scripts/experience";
+
+  initExperience();
+</script>
