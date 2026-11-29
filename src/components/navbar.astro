@@ -14,9 +14,9 @@ import {
   SheetTrigger,
 } from "@/components/starwind/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/starwind/tooltip";
-import RingCta from "@/components/v2/ring-cta.astro";
-import V2LanguageSwitcher from "@/components/v2/language-switcher.astro";
-import V2NavMenu from "@/components/v2/nav-menu.astro";
+import RingCta from "@/components/ring-cta.astro";
+import LanguageSwitcher from "@/components/language-switcher.astro";
+import NavMenu from "@/components/nav-menu.astro";
 import config from "@/data/content";
 import type { Lang } from "@/i18n/config";
 import { useTranslations } from "@/i18n/ui";
@@ -37,27 +37,27 @@ const navLinks = [
 
 const base = import.meta.env.BASE_URL || "/";
 const baseUrl = base.endsWith("/") ? base : `${base}/`;
-const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.pdf`;
+const cvUrl = `${baseUrl}${config.cvFile}`;
 const githubUrl = config.social.github;
 const linkedinUrl = config.social.linkedin;
 
-const navLabel = lang === "es" ? "Navegación principal" : "Main navigation";
-const mobileNavLabel = lang === "es" ? "Navegación móvil" : "Mobile navigation";
-const menuLabel = lang === "es" ? "Menú" : "Menu";
-const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
+const navLabel = t.nav.mainNav;
+const mobileNavLabel = t.nav.mobileNav;
+const menuLabel = t.nav.menu;
+const closeMenuLabel = t.nav.closeMenu;
 ---
 
-<header class="v2-header" data-v2-header>
-  <div class="v2-nav" data-v2-nav>
-    <a class="v2-wordmark" href="#home" aria-label="Edgar Alvarez, inicio">
-      <span class="v2-wordmark__dot" aria-hidden="true"></span>
+<header class="header" data-header>
+  <div class="nav" data-nav>
+    <a class="wordmark" href="#home" aria-label="Edgar Alvarez, inicio">
+      <span class="wordmark__dot" aria-hidden="true"></span>
       <span>@roldyoran</span>
     </a>
-    <span class="v2-nav__pct" id="v2-scroll-pct" aria-hidden="true">00%</span>
+    <span class="nav__pct" id="scroll-pct" aria-hidden="true">00%</span>
 
-    <V2NavMenu items={navLinks} label={navLabel} activeHref="#experience" />
+    <NavMenu items={navLinks} label={navLabel} activeHref="#experience" />
 
-    <div class="v2-nav__utils">
+    <div class="nav__utils">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
@@ -90,7 +90,7 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
         <TooltipContent>LinkedIn</TooltipContent>
       </Tooltip>
 
-      <V2LanguageSwitcher currentLang={lang} path="/v2" />
+      <LanguageSwitcher currentLang={lang} path="/" />
 
       <Button
         href={cvUrl}
@@ -123,7 +123,7 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
           <SheetDescription class="sr-only">{mobileNavLabel}</SheetDescription>
         </SheetHeader>
 
-        <V2NavMenu
+        <NavMenu
           items={navLinks}
           label={mobileNavLabel}
           orientation="vertical"
@@ -155,7 +155,7 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
           </RingCta>
 
           <div class="flex w-full justify-center">
-            <V2LanguageSwitcher currentLang={lang} path="/v2" />
+            <LanguageSwitcher currentLang={lang} path="/" />
           </div>
         </SheetFooter>
       </SheetContent>
@@ -164,7 +164,7 @@ const closeMenuLabel = lang === "es" ? "Cerrar menú" : "Close menu";
 </header>
 
 <script>
-  import { initV2Navbar } from "@/scripts/v2/navbar";
+  import { initNavbar } from "@/scripts/navbar";
 
-  initV2Navbar();
+  initNavbar();
 </script>

@@ -1,15 +1,15 @@
 /**
- * V2 navbar behaviour.
+ * Navbar behaviour.
  *
  * Responsibilities:
- * - Scroll progress indicator (`#v2-scroll-pct`).
+ * - Scroll progress indicator (`#scroll-pct`).
  * - Active section highlight on the Starwind NavigationMenu links
  *   (`aria-current="page"` + `data-active`).
  * - Pill surface: follows the tone of the section under the navbar.
  *
- * Surfaces are declared in markup (`data-v2-surface`) as literals and
+ * Surfaces are declared in markup (`data-surface`) as literals and
  * validated here; the script only writes the matching design token into
- * `--v2-nav-bg`. Styling stays in CSS and no color is parsed at runtime.
+ * `--nav-bg`. Styling stays in CSS and no color is parsed at runtime.
  *
  * The mobile drawer is owned by Starwind `Sheet`; this module keeps no state
  * for it.
@@ -64,7 +64,7 @@ function navOffset(header: HTMLElement | null): number {
 }
 
 /**
- * Anchor lands on the labelled heading, not the section edge: the v2
+ * Anchor lands on the labelled heading, not the section edge: the
  * sections carry a large top padding (`pt-24`/`md:pt-32`) for the stacked
  * lab look, so jumping to the edge leaves a void above the title.
  */
@@ -112,12 +112,12 @@ function formatPercent(value: number): string {
 }
 
 function readSurface(element: HTMLElement): Surface {
-  const declared = element.dataset.v2Surface;
+  const declared = element.dataset.surface;
   if (declared === undefined) return DEFAULT_SURFACE;
   if (isSurface(declared)) return declared;
   if (import.meta.env.DEV) {
     console.warn(
-      `[v2-navbar] Unknown surface "${declared}" on #${element.id}; using "${DEFAULT_SURFACE}".`,
+      `[navbar] Unknown surface "${declared}" on #${element.id}; using "${DEFAULT_SURFACE}".`,
     );
   }
   return DEFAULT_SURFACE;
@@ -186,13 +186,13 @@ function syncActiveLinks(links: readonly HTMLAnchorElement[], activeId: string |
   }
 }
 
-export function initV2Navbar(): void {
-  const nav = document.querySelector<HTMLElement>("[data-v2-nav]");
+export function initNavbar(): void {
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
   if (nav === null) return;
 
-  const percentLabel = document.querySelector<HTMLElement>("#v2-scroll-pct");
-  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-v2-nav-link]"));
-  const header = document.querySelector<HTMLElement>("[data-v2-header]");
+  const percentLabel = document.querySelector<HTMLElement>("#scroll-pct");
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const header = document.querySelector<HTMLElement>("[data-header]");
 
   bindAnchorOffset(header);
 
@@ -222,7 +222,7 @@ export function initV2Navbar(): void {
     const next = sectionAt(boxes, SURFACE_PROBE_Y)?.surface ?? DEFAULT_SURFACE;
     if (next === surface) return;
     surface = next;
-    nav.style.setProperty("--v2-nav-bg", SURFACE_TOKENS[next]);
+    nav.style.setProperty("--nav-bg", SURFACE_TOKENS[next]);
   };
 
   const syncActivity = (boxes: readonly SectionBox[]): void => {

@@ -1,38 +1,37 @@
 /**
- * V2 hero: mesh-wave field anchored to the 12-column art zone.
+ * Hero: mesh-wave field anchored to the 12-column art zone.
  *
- * The /docker study pins the hero and disperses the field on scroll. V2
- * keeps the hero sticky instead, so this script only owns the intro
+ * The hero stays sticky, so this script only owns the intro
  * assembly and keeps the mesh aligned with the art zone on resize.
  */
 
-import { mountDockerParticles, type DockerParticleField } from "@/scripts/docker-particles";
+import { mountHeroParticles, type HeroParticleField } from "@/scripts/hero-particles";
 
 const INTRO_MS = 4800;
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
-/** Sine in-out: a gentler, more even settle than the /docker quintic. */
+/** Sine in-out settle for the intro. */
 const easeInOutSine = (value: number): number => {
   const t = clamp(value, 0, 1);
   return 0.5 - Math.cos(Math.PI * t) / 2;
 };
 
-export function initV2Hero(): void {
-  const hero = document.querySelector<HTMLElement>("[data-v2-hero]");
-  const canvas = document.querySelector<HTMLCanvasElement>("[data-v2-particles]");
-  const zone = document.querySelector<HTMLElement>("[data-v2-zone]");
+export function initHero(): void {
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-particles]");
+  const zone = document.querySelector<HTMLElement>("[data-zone]");
   if (!hero || !canvas || !zone) return;
 
   // El script del componente puede re-ejecutarse (HMR en dev): un segundo
   // init duplicaría observers y rAF loops sobre el mismo canvas.
-  if (hero.dataset.v2HeroInit === "1") return;
-  hero.dataset.v2HeroInit = "1";
+  if (hero.dataset.heroInit === "1") return;
+  hero.dataset.heroInit = "1";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   /* Sin las 4 filas superiores: la malla nace más abajo, misma densidad. */
-  const field: DockerParticleField | null = mountDockerParticles(canvas, { topCutRows: 4 });
+  const field: HeroParticleField | null = mountHeroParticles(canvas, { topCutRows: 4 });
 
   const syncView = (): void => {
     if (!field) return;

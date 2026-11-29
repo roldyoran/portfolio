@@ -9,6 +9,10 @@ export const ui = {
       about: "About",
       contact: "Contact",
       hireMe: "Contact",
+      menu: "Menu",
+      closeMenu: "Close menu",
+      mainNav: "Main navigation",
+      mobileNav: "Mobile navigation",
     },
     topbar: {
       availableForHire: "Available for hire",
@@ -27,6 +31,7 @@ export const ui = {
       contributions: "Contributions",
       liveP99: "Live p99 latency",
       availability: "Available - Guatemala",
+      technologies: "Technologies",
       cards: {
         backend: "Backend APIs",
         cloud: "Cloud and Kubernetes",
@@ -38,6 +43,7 @@ export const ui = {
       subtitle: "Work",
       desc: "",
       docs: "Official Documents",
+      technologiesAt: "Technologies at",
     },
     projects: {
       title: "Selected",
@@ -47,6 +53,9 @@ export const ui = {
       liveDemo: "Live Demo",
       readCode: "Code",
       architecture: "README / Architecture",
+      stackOf: "Stack of",
+      live: "Live",
+      repository: "Repository",
     },
     about: {
       title: "About",
@@ -71,6 +80,16 @@ export const ui = {
       highlight: "Together",
       dropLine: "DROP A LINE",
       sendMessage: "Send Message",
+      talk: "Let's talk",
+      send: "Send message",
+      copy: "Copy email",
+      copied: "Email copied",
+      copyError: "Could not copy the email",
+      subject: "Contact from my portfolio",
+    },
+    language: "Language",
+    a11y: {
+      skipToContent: "Skip to content",
     },
     footer: {
       builtWith: "Built with",
@@ -87,6 +106,10 @@ export const ui = {
       about: "Sobre mí",
       contact: "Contacto",
       hireMe: "Contactar",
+      menu: "Menú",
+      closeMenu: "Cerrar menú",
+      mainNav: "Navegación principal",
+      mobileNav: "Navegación móvil",
     },
     topbar: {
       availableForHire: "Disponible para trabajar",
@@ -105,6 +128,7 @@ export const ui = {
       contributions: "Contribuciones",
       liveP99: "Latencia p99 en vivo",
       availability: "Disponible - Guatemala",
+      technologies: "Tecnologías",
       cards: {
         backend: "APIs Backend",
         cloud: "Cloud y Kubernetes",
@@ -116,6 +140,7 @@ export const ui = {
       subtitle: "Laboral",
       desc: "",
       docs: "Documentos oficiales",
+      technologiesAt: "Tecnologías en",
     },
     projects: {
       title: "Proyectos",
@@ -125,6 +150,9 @@ export const ui = {
       liveDemo: "Demo en Vivo",
       readCode: "Código",
       architecture: "README / Arquitectura",
+      stackOf: "Stack de",
+      live: "En vivo",
+      repository: "Repositorio",
     },
     about: {
       title: "Sobre mí",
@@ -149,6 +177,16 @@ export const ui = {
       highlight: "Juntos",
       dropLine: "ENVÍA UN MENSAJE",
       sendMessage: "Enviar Mensaje",
+      talk: "Hablemos",
+      send: "Enviar mensaje",
+      copy: "Copiar correo",
+      copied: "Correo copiado",
+      copyError: "No se pudo copiar el correo",
+      subject: "Contacto desde el portfolio",
+    },
+    language: "Idioma",
+    a11y: {
+      skipToContent: "Saltar al contenido",
     },
     footer: {
       builtWith: "Hecho con",

@@ -21,14 +21,14 @@ interface LogoCell {
   active: number;
 }
 
-export function initV2HeroLogos(): void {
-  const root = document.querySelector<HTMLElement>("[data-v2-hero-logos]");
+export function initHeroLogos(): void {
+  const root = document.querySelector<HTMLElement>("[data-hero-logos]");
   if (!root) return;
 
   const cells: LogoCell[] = Array.from(
-    root.querySelectorAll<HTMLElement>("[data-v2-logo-cell]"),
+    root.querySelectorAll<HTMLElement>("[data-logo-cell]"),
   ).map((element) => {
-    const icons = Array.from(element.querySelectorAll<HTMLElement>("[data-v2-logo]"));
+    const icons = Array.from(element.querySelectorAll<HTMLElement>("[data-logo]"));
     const active = icons.findIndex((icon) => icon.classList.contains("is-in"));
 
     return { element, icons, active: active < 0 ? 0 : active };
@@ -51,7 +51,7 @@ export function initV2HeroLogos(): void {
   let nextIndex = cells.length;
 
   const syncTooltip = (cell: LogoCell, label: string): void => {
-    const node = cell.element.querySelector<HTMLElement>("[data-v2-logo-tooltip]");
+    const node = cell.element.querySelector<HTMLElement>("[data-logo-tooltip]");
     if (node) node.textContent = label;
   };
 

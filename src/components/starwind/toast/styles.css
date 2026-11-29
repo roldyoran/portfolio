@@ -73,7 +73,7 @@
   opacity: 0;
 }
 
-/* V2: entrada y salida más suaves. La salida dura 200ms porque el runtime
+/* Entrada y salida más suaves. La salida dura 200ms porque el runtime
    retira el nodo en ese plazo, así que se acorta el recorrido en vez del
    tiempo: un desplazamiento leve con fade en lugar del 150% del original. */
 [data-sw-toast-viewport] [data-slot="toast"] {

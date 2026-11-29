@@ -29,7 +29,7 @@
 }
 
 @theme inline {
-  /* Tipografía v2: Starwind usa la fuente de cuerpo y la display del portafolio. */
+  /* Tipografía: Starwind usa la fuente de cuerpo y la display del portafolio. */
   --font-sans: var(--font-body);
   --font-heading: var(--font-display);
 
@@ -85,7 +85,7 @@
   --color-chart-5: var(--chart-5);
 }
 
-/* Paleta v2 (dark-only). Los tokens de Starwind apuntan a los del portafolio:
+/* Paleta (dark-only). Los tokens de Starwind apuntan a los del portafolio:
    ink/carbon/ash para superficies y cream para texto; ember/ember-hover son
    el único acento (azul). No hay modo claro. */
 :root,
@@ -151,12 +151,12 @@
 
 
 /* ==========================================================================
-   Design System v2 — tokens y primitivas del portafolio v2.
-   Fusionado desde v2.css: Starwind es la única hoja de estilos de v2.
+   Design System — tokens y primitivas del portafolio.
+   Starwind es la única hoja de estilos.
    ========================================================================== */
 
 
-/* Design System v2 — tokens únicos del lienzo limpio (ver design-system-v2.md).
+/* Design System — tokens únicos del lienzo limpio (ver design-system.md).
    Vive en esta hoja junto a Starwind; no hay tailwind.config. */
 
 @theme {
@@ -203,11 +203,10 @@
   }
 }
 
-/* display/body mapean a las fuentes actuales del portafolio (Bebas + Space Grotesk) */
-/* display/body son las Docker (trío v2 §2 del design-system) */
+/* display/body son las fuentes del portafolio (Inter Tight + Inter, vía Astro Fonts). */
 @theme inline {
-  --font-display: var(--font-docker-display), system-ui, sans-serif;
-  --font-body: var(--font-docker-body), system-ui, sans-serif;
+  --font-display: "Inter Tight", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 }
 
 @layer base {
@@ -244,31 +243,30 @@
 }
 
 /* ==========================================================================
-   V2 navbar — réplica estructural del navbar de /docker con la marca del
-   portafolio. El CSS vive aquí (no en el componente) para que los tokens y
-   las primitivas de v2 se lean en un solo archivo.
+   Navbar — pill fija con la marca del portafolio. El CSS vive aquí (no en el
+   componente) para que los tokens y las primitivas se lean en un solo archivo.
    ========================================================================== */
 
 @layer components {
-  .v2-header {
+  .header {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
     padding: 12px clamp(24px, 4vw, 64px) 0;
     opacity: 0;
-    animation: v2-nav-in 0.9s ease 0.5s forwards;
+    animation: nav-in 0.9s ease 0.5s forwards;
     transition:
       transform 0.45s var(--ease-site),
       opacity 0.9s ease;
   }
 
-  @keyframes v2-nav-in {
+  @keyframes nav-in {
     to {
       opacity: 1;
     }
   }
 
-  .v2-nav {
+  .nav {
     position: relative;
     z-index: 1;
     display: flex;
@@ -281,11 +279,11 @@
     border: 1px solid color-mix(in oklch, var(--color-cream) 16%, transparent);
     border-radius: 8px;
     /* La pill toma el tono de la sección que tiene detrás: el script valida
-       el `data-v2-surface` de la sección y escribe --v2-nav-bg con su token.
+       el `data-surface` de la sección y escribe --nav-bg con su token.
        El borde y la sombra la separan del fondo. */
-    --v2-nav-hover: var(--color-ember);
-    --v2-ring: var(--color-cream);
-    background: var(--v2-nav-bg, var(--color-ink));
+    --nav-hover: var(--color-ember);
+    --ring: var(--color-cream);
+    background: var(--nav-bg, var(--color-ink));
     box-shadow: 0 18px 40px -28px oklch(0% 0 0 / 0.9);
     color: var(--color-cream);
     transition:
@@ -297,7 +295,7 @@
       box-shadow 0.45s ease;
   }
 
-  .v2-wordmark {
+  .wordmark {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
@@ -315,18 +313,18 @@
     transition: color 0.2s ease;
   }
 
-  .v2-wordmark:hover {
+  .wordmark:hover {
     color: var(--color-cream);
   }
 
-  .v2-wordmark__dot {
+  .wordmark__dot {
     width: 6px;
     height: 6px;
     border-radius: 9999px;
     background: var(--color-ember);
   }
 
-  .v2-nav__pct {
+  .nav__pct {
     padding-left: 4px;
     color: var(--color-soft-ink);
     font-family: var(--font-mono);
@@ -335,7 +333,7 @@
     line-height: 1;
   }
 
-  .v2-nav__utils {
+  .nav__utils {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
@@ -344,14 +342,14 @@
   }
 
   @media (max-width: 1079px) {
-    .v2-nav__utils,
-    .v2-nav__pct {
+    .nav__utils,
+    .nav__pct {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .v2-header {
+    .header {
       opacity: 1;
       transform: none;
       animation: none;
@@ -362,22 +360,22 @@
 
 /* Borde giratorio del CTA. El ángulo se anima como custom property registrada
    para que el conic-gradient pueda rotar dos trazos con el cream de Starwind. */
-@property --v2-ring-angle {
+@property --ring-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 
-@keyframes v2-ring-spin {
+@keyframes ring-spin {
   to {
-    --v2-ring-angle: 360deg;
+    --ring-angle: 360deg;
   }
 }
 
 /* CTA con dos trazos crema recorriendo el perímetro al hover/focus. La
    animación se pausa en reposo y retoma donde quedó. */
 @layer components {
-  .v2-ring-cta {
+  .ring-cta {
     position: relative;
     display: inline-flex;
     border-radius: 0.375rem;
@@ -390,33 +388,33 @@
     will-change: transform;
   }
 
-  .v2-ring-cta:hover,
-  .v2-ring-cta:focus-within {
+  .ring-cta:hover,
+  .ring-cta:focus-within {
     transform: scale(1.02);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .v2-ring-cta:hover,
-    .v2-ring-cta:focus-within {
+    .ring-cta:hover,
+    .ring-cta:focus-within {
       transform: none;
     }
   }
 
-  .v2-ring-cta::before {
+  .ring-cta::before {
     content: "";
     position: absolute;
     inset: -2px;
     z-index: -1;
     padding: 2px;
     border-radius: inherit;
-    /* --v2-ring lo define cada contexto (crema por defecto, ember en el CTA). */
+    /* --ring lo define cada contexto (crema por defecto, ember en el CTA). */
     background: conic-gradient(
-      from var(--v2-ring-angle),
+      from var(--ring-angle),
       transparent 0deg,
-      var(--v2-ring, var(--color-cream)) 18deg,
+      var(--ring, var(--color-cream)) 18deg,
       transparent 40deg,
       transparent 180deg,
-      var(--v2-ring, var(--color-cream)) 198deg,
+      var(--ring, var(--color-cream)) 198deg,
       transparent 220deg
     );
     /* Deja solo la banda de 2px: el centro queda enmascarado, así el
@@ -430,19 +428,19 @@
       linear-gradient(oklch(0% 0 0) 0 0);
     mask-composite: exclude;
     opacity: 0;
-    animation: v2-ring-spin 4.5s linear infinite;
+    animation: ring-spin 4.5s linear infinite;
     animation-play-state: paused;
     transition: opacity 0.45s var(--ease-site);
     pointer-events: none;
   }
 
-  .v2-ring-cta:hover::before,
-  .v2-ring-cta:focus-within::before {
+  .ring-cta:hover::before,
+  .ring-cta:focus-within::before {
     opacity: 1;
     animation-play-state: running;
   }
 
-  .v2-ring-cta__button {
+  .ring-cta__button {
     position: relative;
     z-index: 1;
   }
@@ -452,46 +450,46 @@
    para imponerse a Starwind. El hover conserva el mismo ember: solo se mueve
    el anillo crema. */
 @layer utilities {
-  .v2-nav .v2-ring-cta__button,
-  .v2-nav .v2-ring-cta__button:hover {
+  .nav .ring-cta__button,
+  .nav .ring-cta__button:hover {
     background-color: var(--primary);
     color: var(--primary-foreground);
   }
 
-  .v2-nav .v2-ring-cta:hover {
-    --v2-ring: var(--color-cream);
+  .nav .ring-cta:hover {
+    --ring: var(--color-cream);
   }
 
   /* Hovers de botones fantasma y outline: velo uniforme en oscuro. */
-  .v2-nav [data-slot="button"]:not(.v2-ring-cta__button):hover {
+  .nav [data-slot="button"]:not(.ring-cta__button):hover {
     background-color: color-mix(in oklch, var(--color-cream) 12%, transparent);
   }
 }
 
-/* Reveal primitives (experience + scroll studies). The entrance is an
+/* Reveal primitives (experience + studies). The entrance is an
    animation, not a transition: per-element `transition-*` utilities (hover
    colors on the timeline rows) reset `transition-property`, which used to make
    the cards pop in with no fade at all. Expo-out adds a soft landing, the blur
    hides the hard edge and `backwards` keeps the promotion only while running. */
 @layer components {
-  .v2-reveal {
+  .reveal {
     opacity: 0;
-    translate: 0 var(--v2-reveal-distance, 28px);
-    filter: blur(var(--v2-reveal-blur, 6px));
+    translate: 0 var(--reveal-distance, 28px);
+    filter: blur(var(--reveal-blur, 6px));
   }
 
-  .v2-reveal.is-visible {
+  .reveal.is-visible {
     opacity: 1;
     translate: 0 0;
     filter: none;
-    animation: v2-reveal-in var(--v2-reveal-duration, 900ms)
-      var(--v2-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1))
+    animation: reveal-in var(--reveal-duration, 900ms)
+      var(--reveal-ease, cubic-bezier(0.16, 1, 0.3, 1))
       var(--reveal-delay, 0ms) backwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .v2-reveal,
-    .v2-reveal.is-visible {
+    .reveal,
+    .reveal.is-visible {
       opacity: 1;
       translate: none;
       filter: none;
@@ -501,11 +499,11 @@
   }
 }
 
-@keyframes v2-reveal-in {
+@keyframes reveal-in {
   from {
     opacity: 0;
-    translate: 0 var(--v2-reveal-distance, 28px);
-    filter: blur(var(--v2-reveal-blur, 6px));
+    translate: 0 var(--reveal-distance, 28px);
+    filter: blur(var(--reveal-blur, 6px));
   }
   to {
     opacity: 1;
@@ -516,27 +514,27 @@
 
 /* Las bandas oscuras nacen con las esquinas superiores curvas y las enderezan
    según el scroll; el tono de la sección anterior queda detrás de los recortes. */
-.v2-lab {
-  border-top-left-radius: var(--v2-lab-radius, 48px);
-  border-top-right-radius: var(--v2-lab-radius, 48px);
+.lab {
+  border-top-left-radius: var(--lab-radius, 48px);
+  border-top-right-radius: var(--lab-radius, 48px);
   /* Sin `overflow: hidden`: crearía un contenedor de scroll y rompería los
      `position: sticky` internos (selector de proyectos). El radio no lo
      necesita porque los hijos no se salen del padding. */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-lab {
+  .lab {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 }
 
 /* ==========================================================================
-   V2 toast — el estado success usa el azul ember: borde de 2px y un resplandor
+   Toast — el estado success usa el azul ember: borde de 2px y un resplandor
    cónico que gira alrededor del borde.
    ========================================================================== */
 
-@property --v2-toast-angle {
+@property --toast-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
@@ -565,7 +563,7 @@
     padding: 2px;
     /* Cometa sin costura: transparente en 0 y 360, estela suave hasta el brillo. */
     background: conic-gradient(
-      from var(--v2-toast-angle),
+      from var(--toast-angle),
       transparent 0deg 240deg,
       color-mix(in oklch, var(--color-ember) 45%, transparent) 300deg,
       var(--color-ember-hover) 340deg,
@@ -580,7 +578,7 @@
       linear-gradient(#000 0 0);
     mask-composite: exclude;
     filter: drop-shadow(0 0 5px var(--color-ember));
-    animation: v2-toast-spin 3.2s linear infinite;
+    animation: toast-spin 3.2s linear infinite;
     pointer-events: none;
   }
 
@@ -589,8 +587,8 @@
   }
 }
 
-@keyframes v2-toast-spin {
+@keyframes toast-spin {
   to {
-    --v2-toast-angle: 360deg;
+    --toast-angle: 360deg;
   }
 }

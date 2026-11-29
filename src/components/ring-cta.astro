@@ -12,13 +12,13 @@ interface Props extends Omit<HTMLAttributes<"a">, "class" | "href"> {
 const { href, size = "sm", class: className, buttonClass, ...rest } = Astro.props;
 ---
 
-<span class:list={["v2-ring-cta", className]}>
+<span class:list={["ring-cta", className]}>
   <Button
     {...rest}
     href={href}
     variant="primary"
     size={size}
-    class:list={["v2-ring-cta__button font-mono font-bold uppercase tracking-widest", buttonClass]}
+    class:list={["ring-cta__button font-mono font-bold uppercase tracking-widest", buttonClass]}
   >
     <slot />
   </Button>

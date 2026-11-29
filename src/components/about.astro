@@ -14,14 +14,14 @@ const t = useTranslations(lang);
 
 <section
   id="about"
-  data-v2-surface="ink"
-  aria-labelledby="v2-about-title"
-  class="v2-lab relative z-10 bg-ink text-cream"
+  data-surface="ink"
+  aria-labelledby="about-title"
+  class="lab relative z-10 bg-ink text-cream"
 >
   <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-24 md:pt-32 lg:px-16">
-    <header class="v2-reveal border-b border-cream/15 pb-6" data-v2-reveal>
+    <header class="reveal border-b border-cream/15 pb-6" data-reveal>
       <h2
-        id="v2-about-title"
+        id="about-title"
         class="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
       >
         <span class="text-ember">04</span>
@@ -31,8 +31,8 @@ const t = useTranslations(lang);
     </header>
 
     <p
-      class="v2-reveal mt-10 max-w-[32ch] text-balance font-display text-[clamp(27px,3.8vw,46px)] leading-[1.1] tracking-[-0.015em] text-cream md:mt-14"
-      data-v2-reveal
+      class="reveal mt-10 max-w-[32ch] text-balance font-display text-[clamp(27px,3.8vw,46px)] leading-[1.1] tracking-[-0.015em] text-cream md:mt-14"
+      data-reveal
       style="--reveal-delay:80ms"
     >
       {
@@ -46,8 +46,8 @@ const t = useTranslations(lang);
       {
         about.notes.map((note, position) => (
           <li
-            class="v2-reveal border-t border-cream/15 pt-5"
-            data-v2-reveal
+            class="reveal border-t border-cream/15 pt-5"
+            data-reveal
             style={`--reveal-delay:${160 + position * 80}ms`}
           >
             <div class="flex items-baseline gap-3 font-mono">

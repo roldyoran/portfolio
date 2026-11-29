@@ -1,20 +1,18 @@
 /**
- * Mesh-wave dot field for the /docker hero.
+ * Mesh-wave dot field behind the hero.
  *
- * Ports the "Malla ondulante" study from the reference mock
- * (`Docker – Trust Docker for the agents you don't.html`, data-demo="wave"):
- * a perspective dot grid whose rows grow and brighten with depth while a
+ * A perspective dot grid whose rows grow and brighten with depth while a
  * travelling sine wave runs across the columns.
  *
  * The grid is anchored to the hero choreography (setView/setZoom) so the
- * existing intro assembly and pinned-scroll dispersion keep working:
+ * intro assembly keeps working:
  * - setView: mesh centre + zone size from the art zone.
  * - setDisperse/setSpread: scatter each dot outward with per-dot delay and
- *   late alpha falloff, used for the intro converge and scroll rain-off.
+ *   late alpha falloff, used for the intro converge.
  * - setZoom: scales spans, dot size and wave amplitude.
  */
 
-export interface DockerParticleField {
+export interface HeroParticleField {
   setView: (centerX: number, centerY: number, size: number) => void;
   setDisperse: (value: number) => void;
   setSpread: (value: number) => void;
@@ -82,15 +80,15 @@ function buildMesh(cols: number, rows: number, seed: number, topCut = 0): MeshPa
   return particles;
 }
 
-interface DockerParticleOptions {
+interface HeroParticleOptions {
   /** Filas superiores que no se generan (densidad intacta, malla más baja). */
   topCutRows?: number;
 }
 
-export function mountDockerParticles(
+export function mountHeroParticles(
   canvas: HTMLCanvasElement,
-  options?: DockerParticleOptions,
-): DockerParticleField | null {
+  options?: HeroParticleOptions,
+): HeroParticleField | null {
   const context = canvas.getContext("2d");
   if (!context) return null;
   const topCutRows = Math.max(0, Math.floor(options?.topCutRows ?? 0));

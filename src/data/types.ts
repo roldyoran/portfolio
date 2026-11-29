@@ -1,5 +1,3 @@
-import type { TablerTechIcon } from "./tabler-icons";
-
 export interface SocialLinks {
   linkedin: string;
   github: string;
@@ -7,53 +5,31 @@ export interface SocialLinks {
 }
 
 export interface Hero {
-  index: string;
   role: string;
   roleEs: string;
   namePrimary: string;
   nameAccent: string;
-  backdrop: string;
   description: string;
   descriptionEs: string;
-  tagline: string;
-  taglineEs: string;
-  years: string;
-  focus: string;
-  /** Legacy placeholder for tagline templates; prefer `focus` */
-  products?: string;
-  reqDay: string;
-  uptime: string;
 }
 
-export interface Bio {
-  text: string;
-  textEs?: string;
-}
-
-/** Inline run of the v2 About lead; `emphasis` renders in the accent color. */
+/** Inline run of the About lead; `emphasis` renders in the accent color. */
 export interface AboutLeadSegment {
   readonly text: string;
   readonly emphasis?: boolean;
 }
 
-/** One numbered note in the v2 About section. */
+/** One numbered note in the About section. */
 export interface AboutNote {
   readonly index: string;
   readonly title: string;
   readonly text: string;
 }
 
-/** Text-only copy for the v2 About section. */
+/** Text-only copy for the About section. */
 export interface AboutSection {
   readonly lead: readonly AboutLeadSegment[];
   readonly notes: readonly AboutNote[];
-}
-
-export interface GithubStats {
-  yearsExp: number;
-  repos: number;
-  contributions: number;
-  followers: number;
 }
 
 export interface Config {
@@ -67,11 +43,9 @@ export interface Config {
   available: boolean;
   email: string;
   social: SocialLinks;
+  /** CV path relative to the site base, e.g. `cv/CV-....pdf`. */
+  cvFile: string;
   hero: Hero;
-  bio: Bio[];
-  bioEs: Bio[];
-  marquee: string[];
-  githubStats: GithubStats;
 }
 
 export interface Period {
@@ -125,21 +99,3 @@ export type SkillCategory =
   | "DevOps"
   | "Cloud"
   | "AI";
-
-export interface Skill {
-  name: string;
-  category: SkillCategory;
-}
-
-export interface SkillWithIcon extends Skill {
-  icon: TablerTechIcon | null;
-  iconProps: {
-    size: number;
-    class: string;
-  };
-}
-
-export type IconProps = {
-  size: number;
-  class: string;
-};

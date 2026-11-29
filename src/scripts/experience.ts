@@ -1,16 +1,16 @@
 /**
- * V2 experience section:
+ * Experience section:
  * - "unrounding" of the dark section's top corners as the hero is covered
  *
  * Scroll reveals for the timeline rows are handled by the shared
- * `@/scripts/v2/reveal` module.
+ * `@/scripts/reveal` module.
  */
 
 const MAX_EDGE_RADIUS = 48;
 
 function initEdgeRadius(): void {
   const section = document.querySelector<HTMLElement>("#experience");
-  const hero = document.querySelector<HTMLElement>("[data-v2-hero]");
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
   if (section === null || hero === null) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,13 +23,13 @@ function initEdgeRadius(): void {
     ticking = false;
 
     if (reduceMotion.matches) {
-      section.style.setProperty("--v2-lab-radius", "0px");
+      section.style.setProperty("--lab-radius", "0px");
       return;
     }
 
     const progress = Math.min(1, Math.max(0, window.scrollY / distance));
     const radius = MAX_EDGE_RADIUS * (1 - progress);
-    section.style.setProperty("--v2-lab-radius", `${radius.toFixed(1)}px`);
+    section.style.setProperty("--lab-radius", `${radius.toFixed(1)}px`);
   };
 
   const requestUpdate = (): void => {
@@ -50,6 +50,6 @@ function initEdgeRadius(): void {
   update();
 }
 
-export function initV2Experience(): void {
+export function initExperience(): void {
   initEdgeRadius();
 }

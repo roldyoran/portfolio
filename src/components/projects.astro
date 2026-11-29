@@ -51,12 +51,12 @@ function sortTech(labels: readonly string[]): string[] {
 
 <section
   id={sectionId}
-  data-v2-surface="ink"
+  data-surface="ink"
   aria-labelledby={titleId}
-  class="v2-lab relative z-10 bg-ink text-cream"
+  class="lab relative z-10 bg-ink text-cream"
 >
   <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-20 md:pt-32 lg:px-16">
-    <header class="v2-reveal max-w-[68ch]" data-v2-reveal>
+    <header class="reveal max-w-[68ch]" data-reveal>
       <h2
         id={titleId}
         class="inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
@@ -73,8 +73,8 @@ function sortTech(labels: readonly string[]): string[] {
           const flip = position % 2 === 1;
           return (
             <li
-              class="v2-reveal border-t border-cream/10 py-10 first:mt-0 last:border-b md:py-12"
-              data-v2-reveal
+              class="reveal border-t border-cream/10 py-10 first:mt-0 last:border-b md:py-12"
+              data-reveal
               style={`--reveal-delay:${position * 80}ms`}
             >
               <article
@@ -93,7 +93,7 @@ function sortTech(labels: readonly string[]): string[] {
                       />
                     )}
                     <span class="absolute inset-x-0 bottom-0 flex items-end justify-end gap-4 bg-linear-to-t from-ink/95 to-transparent px-4 pt-10 pb-3 font-mono text-[10px] uppercase tracking-[0.12em] text-cream/60">
-                      <span>{project.demo ? "En vivo" : "Repositorio"}</span>
+                      <span>{project.demo ? t.projects.live : t.projects.repository}</span>
                     </span>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ function sortTech(labels: readonly string[]): string[] {
 
                   <ul
                     class="m-0 mt-4 flex list-none flex-wrap items-center gap-x-4 gap-y-1.5 p-0"
-                    aria-label={`Stack de ${project.name}`}
+                    aria-label={`${t.projects.stackOf} ${project.name}`}
                   >
                     {sortTech(project.tech).map((label) => (
                       <li class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-cream/50">

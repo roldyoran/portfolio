@@ -1,11 +1,11 @@
 ---
-import V2Layout from "@/layouts/v2-layout.astro";
-import V2Navbar from "@/components/v2/navbar.astro";
-import V2Hero from "@/components/v2/hero.astro";
-import V2Experience from "@/components/v2/experience.astro";
-import V2Projects from "@/components/v2/projects.astro";
-import V2About from "@/components/v2/about.astro";
-import V2Contact from "@/components/v2/contact.astro";
+import Layout from "@/layouts/layout.astro";
+import Navbar from "@/components/navbar.astro";
+import Hero from "@/components/hero.astro";
+import Experience from "@/components/experience.astro";
+import Projects from "@/components/projects.astro";
+import About from "@/components/about.astro";
+import Contact from "@/components/contact.astro";
 import config, {
   about as aboutEn,
   experience as experienceData,
@@ -14,39 +14,40 @@ import config, {
 } from "@/data/content";
 import { toProjectViews } from "@/lib/projects-view";
 import { toExperienceViews } from "@/lib/experience-view";
+import { useTranslations } from "@/i18n/ui";
 
-const title = "Edgar Alvarez, portfolio v2, draft";
+const title = "Edgar Alvarez | Systems Engineer — Backend, Cloud & AI";
 const description =
-  "V2 draft of Edgar Alvarez's portfolio. Dark theme with navigation, hero, experience and projects.";
-const logosLabel = "Technologies";
+  "Edgar Alvarez's portfolio: backend APIs in Go, Python and TypeScript, Kubernetes and production AI agents.";
+const logosLabel = useTranslations("en").hero.technologies;
 
 const projects = toProjectViews(projectData, "en");
 const experience = toExperienceViews(experienceData, "en");
 ---
 
-<V2Layout title={title} description={description} lang="en">
-  <V2Navbar lang="en" />
+<Layout title={title} description={description} lang="en">
+  <Navbar lang="en" />
 
-  <main id="v2-main">
-    <V2Hero
+  <main id="main">
+    <Hero
       hero={config.hero}
       lang="en"
       logosLabel={logosLabel}
       logoItems={heroLogoLabels}
     />
 
-    <V2Experience entries={experience} lang="en" />
+    <Experience entries={experience} lang="en" />
 
-    <V2Projects projects={projects} lang="en" />
+    <Projects projects={projects} lang="en" />
 
-    <V2About about={aboutEn} lang="en" />
+    <About about={aboutEn} lang="en" />
 
-    <V2Contact lang="en" />
+    <Contact lang="en" />
   </main>
-</V2Layout>
+</Layout>
 
 <script>
-  import { initV2Reveal } from "@/scripts/v2/reveal";
+  import { initReveal } from "@/scripts/reveal";
 
-  initV2Reveal();
+  initReveal();
 </script>

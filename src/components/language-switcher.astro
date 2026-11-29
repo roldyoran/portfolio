@@ -1,11 +1,12 @@
 ---
 import { Button } from "@/components/starwind/button";
 import { languages, type Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   /** Active locale. */
   currentLang: Lang;
-  /** Locale-less page path, e.g. "/v2". */
+  /** Locale-less page path, e.g. "/". */
   path?: string;
   class?: string;
 }
@@ -21,7 +22,7 @@ const targets: { lang: Lang; href: string }[] = [
   { lang: "en", href: `${baseUrl}/en${cleanPath}` },
 ];
 
-const groupLabel = currentLang === "es" ? "Idioma" : "Language";
+const groupLabel = useTranslations(currentLang).language;
 ---
 
 <div class:list={["flex items-center gap-1", className]} role="group" aria-label={groupLabel}>

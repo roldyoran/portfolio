@@ -1,25 +1,9 @@
 /**
- * Single editable module: site copy, experience, projects, skills, and tech icon maps.
+ * Single editable module: site copy, experience, projects and tech icon maps.
  * Types live in ./types.ts
  */
-import type {
-  AboutSection,
-  Config,
-  Experience,
-  IconProps,
-  Project,
-  Skill,
-  SkillWithIcon,
-} from "./types";
-import type { TablerTechIcon } from "./tabler-icons";
-import { tablerBrandLabels, techIcons, techLabels } from "./technologies";
-
-/**
- * Tech labels and their icons are catalogued in `./technologies.ts`. That file
- * is the single source of truth: `TechIcon` resolves every label through it,
- * and these re-exports keep the legacy `content.ts` API unchanged.
- */
-export { tablerBrandLabels, techIcons, techLabels };
+import type { AboutSection, Config, Experience, Project } from "./types";
+import { tablerBrandLabels } from "./technologies";
 
 /**
  * Hero logo strip: Tabler brand glyphs plus the project's .astro logos that
@@ -37,14 +21,6 @@ export const heroLogoLabels: string[] = [
   "Linux",
   "PostgreSQL",
   "RabbitMQ",
-];
-
-/** Cells that stay visible on every page load instead of cycling away. */
-export const heroPinnedLabels: string[] = [
-  "OpenCode",
-  "Claude Code",
-  "Pi",
-  "GPT",
 ];
 
 export const experience: Experience[] = [
@@ -75,8 +51,7 @@ export const experience: Experience[] = [
 ];
 
 /**
- * V2 About section: text-only, focused on AI agents and automation.
- * The legacy homepage still reads its bio from `config.bio`.
+ * About section: text-only, focused on AI agents and automation.
  */
 export const about: AboutSection = {
   lead: [
@@ -192,48 +167,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const skillsData: Skill[] = [
-  { name: "Go", category: "Language" },
-  { name: "Rust", category: "Language" },
-  { name: "TypeScript", category: "Language" },
-  { name: "JavaScript", category: "Language" },
-  { name: "Python", category: "Language" },
-  { name: "Java", category: "Language" },
-  { name: "SQL", category: "Language" },
-  { name: "React", category: "Frontend" },
-  { name: "Astro", category: "Frontend" },
-  { name: "Vue.js", category: "Frontend" },
-  { name: "Tailwind CSS", category: "Frontend" },
-  { name: "FastAPI", category: "Backend" },
-  { name: "Hono", category: "Backend" },
-  { name: "gRPC", category: "Backend" },
-  { name: "PostgreSQL", category: "Database" },
-  { name: "MySQL", category: "Database" },
-  { name: "Redis", category: "Database" },
-  { name: "Turso", category: "Database" },
-  { name: "SQLite", category: "Database" },
-  { name: "Docker", category: "DevOps" },
-  { name: "Kubernetes", category: "DevOps" },
-  { name: "Linux", category: "DevOps" },
-  { name: "Git", category: "DevOps" },
-  { name: "GitHub", category: "DevOps" },
-  { name: "Grafana", category: "DevOps" },
-  { name: "RabbitMQ", category: "DevOps" },
-  { name: "AWS", category: "Cloud" },
-  { name: "Google Cloud", category: "Cloud" },
-  { name: "Cloudflare Workers", category: "Cloud" },
-  { name: "Claude Code", category: "AI" },
-  { name: "OpenCode", category: "AI" },
-  { name: "Pi", category: "AI" },
-  { name: "Oh-my-pi", category: "AI" },
-  { name: "GPT", category: "AI" },
-  { name: "Opus", category: "AI" },
-  { name: "Open LLMs", category: "AI" },
-  { name: "Antigravity", category: "AI" },
-];
-
-export const excludedSkills = ["Terraform"];
-
 const config: Config = {
   name: "Edgar Rolando Alvarez Rodriguez",
   title: "DevOps & Systems Engineer",
@@ -243,127 +176,22 @@ const config: Config = {
   locationEs: "Prados de Villa Hermosa, San Miguel Petapa, Guatemala",
   available: true,
   email: "edgaralvarez4204@gmail.com",
+  cvFile: "cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.pdf",
   social: {
     linkedin: "https://www.linkedin.com/in/roldyoran",
     github: "https://github.com/roldyoran",
     twitter: "#",
   },
   hero: {
-    index: "01",
     role: "DevOps and Systems Engineer, AI agents",
     roleEs: "Ingeniero de Sistemas y DevOps, agentes de IA",
     namePrimary: "Edgar",
     nameAccent: "Alvarez",
-    backdrop: "EDGAR",
     description:
       "Backend and DevOps engineer. I build and run Go and TypeScript services on Kubernetes, with AI agents in my daily workflow.",
     descriptionEs:
       "Ingeniero backend y DevOps. Construyo y opero servicios en Go y TypeScript sobre Kubernetes, con agentes de IA en mi flujo diario.",
-    tagline: "APIs, Kubernetes and AI agents<br />in production.",
-    taglineEs: "APIs, Kubernetes y agentes de IA<br />en producción.",
-    years: "5+",
-    focus: "DevOps & Systems Engineering",
-    reqDay: "60ms",
-    uptime: "99.9%",
-  },
-  bio: [
-    {
-        text: "I studied Computer Science and Systems Engineering at USAC. I worked as a teaching assistant for the Operating Systems I lab for two semesters. I taught Linux, Docker, Kubernetes, kernel modules, virtual machines and Google Cloud. I build backend APIs in Go, Python and TypeScript, and I work with Kubernetes and continuous integration and delivery. I use AI agents daily: Claude Code, OpenCode, Pi and Oh-my-pi with my own config files, plus open LLMs for automation. I am looking for junior fullstack and DevOps roles.",
-    },
-  ],
-  bioEs: [
-    {
-        text: "Estudié Ingeniería en Ciencias y Sistemas en la USAC. Fui auxiliar docente del laboratorio de Sistemas Operativos I durante dos semestres. Enseñé Linux, Docker, Kubernetes, módulos del kernel, máquinas virtuales y Google Cloud. Construyo APIs backend en Go, Python y TypeScript, y trabajo con Kubernetes e integración y entrega continuas. Uso agentes de IA a diario: Claude Code, OpenCode, Pi y Oh-my-pi con mis propios archivos de configuración, además de LLMs abiertos para automatización. Busco roles junior fullstack y DevOps.",
-    },
-  ],
-  marquee: [
-    "Python",
-    "Go",
-    "TypeScript",
-    "PostgreSQL",
-    "Docker",
-    "Kubernetes",
-    "Linux",
-    "GCP",
-    "CI/CD",
-    "Open LLMs",
-    "Claude Code",
-  ],
-  githubStats: {
-    yearsExp: 5,
-    repos: 36,
-    contributions: 1270,
-    followers: 2,
   },
 };
 
-function getIconProps(category: string): IconProps {
-  const sizeByCategory: Record<string, number> = {
-    Language: 20,
-    Frontend: 18,
-    Backend: 18,
-    Database: 16,
-    DevOps: 18,
-    Cloud: 20,
-    AI: 18,
-  };
-  return {
-    size: sizeByCategory[category] ?? 18,
-    class: "text-t2",
-  };
-}
-
-export const skills: Skill[] = skillsData;
-
-export const skillsWithIcons: SkillWithIcon[] = skillsData
-  .filter((skill) => !excludedSkills.includes(skill.name))
-  .map((skill) => ({
-    ...skill,
-    icon: techIcons[skill.name] ?? null,
-    iconProps: getIconProps(skill.category),
-  }));
-
-export function getSkillIcon(name: string): TablerTechIcon | null {
-  return techIcons[name] ?? null;
-}
-
-export function getSkillsByCategory(category: string): Skill[] {
-  return skills.filter((s) => s.category === category);
-}
-
-export function getSkillsWithIconsByCategory(category: string): SkillWithIcon[] {
-  return skillsWithIcons.filter((s) => s.category === category);
-}
-
-export const categories = [
-  "Language",
-  "Frontend",
-  "Backend",
-  "Database",
-  "DevOps",
-  "Cloud",
-  "AI",
-] as const;
-
-export type Category = (typeof categories)[number];
-
-export const skillsByCategory: Record<Category, Skill[]> = {
-  Language: getSkillsByCategory("Language"),
-  Frontend: getSkillsByCategory("Frontend"),
-  Backend: getSkillsByCategory("Backend"),
-  Database: getSkillsByCategory("Database"),
-  DevOps: getSkillsByCategory("DevOps"),
-  Cloud: getSkillsByCategory("Cloud"),
-  AI: getSkillsByCategory("AI"),
-};
-
-export const skillsWithIconsByCategory: Record<Category, SkillWithIcon[]> = {
-  Language: getSkillsWithIconsByCategory("Language"),
-  Frontend: getSkillsWithIconsByCategory("Frontend"),
-  Backend: getSkillsWithIconsByCategory("Backend"),
-  Database: getSkillsWithIconsByCategory("Database"),
-  DevOps: getSkillsWithIconsByCategory("DevOps"),
-  Cloud: getSkillsWithIconsByCategory("Cloud"),
-  AI: getSkillsWithIconsByCategory("AI"),
-};
 export default config;

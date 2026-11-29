@@ -1,19 +1,19 @@
 /**
- * Shared scroll reveal for every V2 section.
+ * Shared scroll reveal for every section.
  *
- * Elements marked with `data-v2-reveal` (and the `v2-reveal` class) start
+ * Elements marked with `data-reveal` (and the `reveal` class) start
  * hidden in CSS and get `is-visible` once their top enters the viewport. The
  * delay is per element through `--reveal-delay`.
  *
  * Lives in one module so Projects, About and Contact animate exactly like the
- * Experience and study sections instead of each keeping its own observer.
+ * Experience section instead of each keeping its own observer.
  */
 
 /** Trigger before the element reaches the bottom edge, as a viewport inset. */
 const REVEAL_MARGIN = "0px 0px -12% 0px";
 
-export function initV2Reveal(): void {
-  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-v2-reveal]"));
+export function initReveal(): void {
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
   if (items.length === 0) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

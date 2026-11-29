@@ -16,33 +16,30 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const email = config.email;
-const subject =
-  lang === "es" ? "Contacto desde el portfolio" : "Contact from my portfolio";
-const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-const talkTitle = lang === "es" ? "Hablemos" : "Let's talk";
-const sendLabel = lang === "es" ? "Enviar mensaje" : "Send message";
-const copyLabel = lang === "es" ? "Copiar correo" : "Copy email";
-const copiedTitle = lang === "es" ? "Correo copiado" : "Email copied";
-const copyErrorTitle =
-  lang === "es" ? "No se pudo copiar el correo" : "Could not copy the email";
+const mailto = `mailto:${email}?subject=${encodeURIComponent(t.contact.subject)}`;
+const talkTitle = t.contact.talk;
+const sendLabel = t.contact.send;
+const copyLabel = t.contact.copy;
+const copiedTitle = t.contact.copied;
+const copyErrorTitle = t.contact.copyError;
 
 const base = import.meta.env.BASE_URL || "/";
 const baseUrl = base.endsWith("/") ? base : `${base}/`;
-const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.pdf`;
+const cvUrl = `${baseUrl}${config.cvFile}`;
 ---
 
 <section
   id="contact"
-  data-v2-surface="ink"
-  aria-labelledby="v2-contact-title"
-  class="v2-lab relative z-10 flex min-h-svh items-center bg-ink text-cream"
+  data-surface="ink"
+  aria-labelledby="contact-title"
+  class="lab relative z-10 flex min-h-svh items-center bg-ink text-cream"
 >
   <div class="mx-auto w-full max-w-[1400px] px-6 pt-28 pb-24 md:pt-32 md:pb-28 lg:px-16">
     <div class="flex flex-col items-center text-center">
       <h2
-        id="v2-contact-title"
-        class="v2-reveal inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
-        data-v2-reveal
+        id="contact-title"
+        class="reveal inline-flex items-center gap-2 rounded-md border border-cream/20 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream/80 md:text-[15px]"
+        data-reveal
       >
         <span class="text-ember">05</span>
         <span aria-hidden="true" class="text-cream/35">·</span>
@@ -50,8 +47,8 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
       </h2>
 
       <p
-        class="v2-reveal mt-10 font-display text-[clamp(52px,12vw,168px)] leading-[0.92] tracking-[-0.03em] text-cream"
-        data-v2-reveal
+        class="reveal mt-10 font-display text-[clamp(52px,12vw,168px)] leading-[0.92] tracking-[-0.03em] text-cream"
+        data-reveal
         style="--reveal-delay:80ms"
       >
         {talkTitle}<span class="text-ember">.</span>
@@ -59,16 +56,16 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
 
       <a
         href={mailto}
-        class="v2-reveal mt-12 max-w-full font-display text-[clamp(22px,4.4vw,60px)] leading-none tracking-[-0.02em] break-all text-cream transition-colors hover:text-ember focus-visible:text-ember"
-        data-v2-reveal
+        class="reveal mt-12 max-w-full font-display text-[clamp(22px,4.4vw,60px)] leading-none tracking-[-0.02em] break-all text-cream transition-colors hover:text-ember focus-visible:text-ember"
+        data-reveal
         style="--reveal-delay:160ms"
       >
         {email}
       </a>
 
       <div
-        class="v2-reveal mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
-        data-v2-reveal
+        class="reveal mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+        data-reveal
         style="--reveal-delay:240ms"
       >
         <Button href={mailto} variant="primary" size="lg" class="font-mono">
@@ -76,7 +73,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
           <IconByName name="arrow-up-right" size={18} />
         </Button>
 
-        <Button data-v2-copy-email={email} data-v2-copied-title={copiedTitle} data-v2-error-title={copyErrorTitle} variant="outline" size="lg" class="font-mono">
+        <Button data-copy-email={email} data-copied-title={copiedTitle} data-error-title={copyErrorTitle} variant="outline" size="lg" class="font-mono">
           <IconByName name="copy" size={18} />
           {copyLabel}
         </Button>
@@ -94,7 +91,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
         </Button>
       </div>
 
-      <div class="v2-reveal mt-8 flex items-center gap-2" data-v2-reveal style="--reveal-delay:320ms">
+      <div class="reveal mt-8 flex items-center gap-2" data-reveal style="--reveal-delay:320ms">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -132,7 +129,7 @@ const cvUrl = `${baseUrl}cv/CV-Edgar-Alvarez-estudiante-ingenieria-en-sistemas.p
 </section>
 
 <script>
-  import { initV2Contact } from "@/scripts/v2/contact";
+  import { initContact } from "@/scripts/contact";
 
-  initV2Contact();
+  initContact();
 </script>
