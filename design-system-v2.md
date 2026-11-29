@@ -32,7 +32,7 @@ Composición actual de `/portfolio/v2`:
 
 ## 1. Paleta — full dark
 
-Tres escalones de superficie y un único acento naranja. Nada de azules: los
+Tres escalones de superficie y un único acento azul. Los
 azules Docker solo viven en el estudio `/docker`.
 
 | Token          | Valor                                        | Uso                                    |
@@ -43,8 +43,10 @@ azules Docker solo viven en el estudio `/docker`.
 | `--color-cream`      | `oklch(98.4% 0.008 80)` · `#fdf9f4`      | Texto principal y trazos |
 | `--color-soft-ink`   | `color-mix(in oklch, cream 66%, ink)`        | Texto secundario (contador del navbar) |
 | `--color-line`       | `oklch(98.4% 0.008 80 / 0.1)`            | Bordes y separadores |
-| `--color-ember`      | `oklch(72% 0.19 47)` · `#ff761c`         | Único acento: CTA, activo y foco |
-| `--color-ember-hover`| `oklch(78% 0.16 55)` · `#ff9845`         | Hover del CTA (fuera del navbar) |
+| `--color-ember`      | `oklch(72% 0.12 271)` · `#89a0f0`         | Único acento: CTA, activo y foco |
+| `--color-ember-hover`| `oklch(77% 0.1 271)` · `#9cb1f5`         | Hover del CTA (fuera del navbar) |
+| `--color-harbor`      | `oklch(36% 0.175 271)` · `#222896`        | Azul profundo: fondo de botones primarios |
+| `--color-harbor-hover`| `oklch(32% 0.16 271)` · `#1b2082`         | Hover del botón primario |
 | `--color-ring`       | `var(--color-ember)`                     | Anillo de foco |
 
 Contrastes verificados (WCAG 2.2):
@@ -57,14 +59,14 @@ Contrastes verificados (WCAG 2.2):
 | cream/60 sobre carbon | **6.8:1** | AA (roza AAA) |
 | cream/50 sobre carbon | **5.2:1** | AA |
 | soft-ink sobre ink | **7.30:1** | AAA |
-| ember sobre ink | **7.68:1** | AAA (texto normal) |
-| ember sobre carbon | **7.27:1** | AAA (texto normal) |
-| ember sobre ash | **6.61:1** | AA texto normal / AAA grande |
-| ink sobre ember | **7.68:1** | AAA |
-| ember-hover sobre ink | **9.74:1** | AAA |
+| ember sobre ink | **8.10:1** | AAA (texto normal) |
+| ember sobre carbon | **7.72:1** | AAA (texto normal) |
+| ember sobre ash | **6.90:1** | AA texto normal / AAA grande |
+| ink sobre ember | **8.10:1** | AAA |
+| ember-hover sobre ink | **9.72:1** | AAA |
 
-Solo existen dos naranjas: `ember` (base) y `ember-hover` (hover). Cualquier
-otro naranja queda fuera del sistema V2. El texto dentro de un botón naranja
+Solo existen dos acentos: `ember` (base) y `ember-hover` (hover). Cualquier
+otro acento queda fuera del sistema V2. El texto dentro de un botón de acento
 siempre es `ink`; nunca `cream`.
 
 Reglas del acento:
@@ -72,8 +74,9 @@ Reglas del acento:
 1. El acento se reserva para la acción principal, el estado activo, el foco y
    metadatos cortos; nunca para párrafos.
 2. `ember` es base y `ember-hover` el hover; no se inventan tonos intermedios.
-3. Texto sobre `ember` o `ember-hover`: siempre `ink` (7.68:1 / 9.74:1).
-   `cream` sobre naranja queda prohibido (~2.7:1).
+3. Texto sobre `ember` o `ember-hover`: siempre `ink` (8.10:1 / 9.72:1).
+   `cream` sobre el azul claro queda prohibido (~2.5:1). Excepción: botones
+   primarios (`harbor`, azul profundo): texto `cream` (11.38:1, 13.09:1 en hover).
 4. Escalera de `cream` con alpha sobre `carbon` (el escalón más claro):
    `70` 8.9:1 · `60` 6.8:1 · `50` 5.2:1 · `45` 4.4:1 · `40` 3.7:1 · `35` 3.1:1.
    Texto funcional en `cream/60` o superior; `cream/45`–`cream/35` solo para
@@ -156,7 +159,7 @@ Reglas:
 
 ```css
 @theme {
-  /* Tres escalones de superficie + un único acento naranja. */
+  /* Tres escalones de superficie + un único acento azul. */
   --color-ink: oklch(11.5% 0.003 55);
   --color-carbon: oklch(16.5% 0.004 55);
   --color-ash: oklch(21.5% 0.005 55);
@@ -164,8 +167,8 @@ Reglas:
   --color-soft-ink: color-mix(in oklch, oklch(98.4% 0.008 80) 66%, oklch(11.5% 0.003 55));
   --color-line: oklch(98.4% 0.008 80 / 0.1);
 
-  --color-ember: oklch(72% 0.19 47);
-  --color-ember-hover: oklch(78% 0.16 55);
+  --color-ember: oklch(72% 0.12 271);
+  --color-ember-hover: oklch(77% 0.1 271);
   --color-ring: var(--color-ember);
 
   --radius-sm: 0.125rem;
@@ -201,8 +204,8 @@ variantes `dark:` de Starwind. No se reintroduce el azul de Starwind.
 | `--background` | → | `--color-ink` |
 | `--foreground` | → | `--color-cream` |
 | `--card` / `--popover` | → | `--color-carbon` |
-| `--primary` / `--primary-foreground` | → | `--color-ember` / `--color-ink` |
-| `--primary-accent` | → | `--color-ember-hover` |
+| `--primary` / `--primary-foreground` | → | `--color-harbor` / `--color-cream` |
+| `--primary-accent` | → | `--color-harbor-hover` |
 | `--secondary` | → | `color-mix(cream 12%, ink)` |
 | `--muted` | → | `color-mix(cream 7%, ink)` |
 | `--muted-foreground` | → | `--color-soft-ink` |
@@ -233,8 +236,8 @@ variantes `dark:` de Starwind. No se reintroduce el azul de Starwind.
 Utilidades: `bg-ink text-cream` (base), `bg-carbon` (banda y cards), `bg-ash`
 (tiles sobre carbon), `text-ember` / `bg-ember` / `border-ember`,
 `font-display` / `font-body` / `font-mono`, `ease-site`. Nunca valores
-arbitrarios de color: usa solo `ember` y `ember-hover` para naranja e `ink`
-para el texto sobre naranja.
+arbitrarios de color: usa solo `ember` y `ember-hover` para el acento e `ink`
+para el texto sobre el acento.
 
 ## 5. Navbar
 
@@ -260,7 +263,7 @@ Estados y detalles:
   `data-active` no se usa).
 - Hover de botones ghost/outline dentro de la pill: velo
   `color-mix(cream 12%, transparent)` (`@layer utilities`).
-- El CTA del navbar es `ember` con texto `ink` y **mantiene el mismo naranja
+- El CTA del navbar es `ember` con texto `ink` y **mantiene el mismo acento
   en hover**; la señal es el anillo crema del perímetro. El `hover`
   `ember → ember-hover` queda para CTAs fuera del navbar.
 - Entrada: fade puro `v2-nav-in 0.9s ease 0.5s` (réplica Docker, sin
@@ -349,7 +352,7 @@ contenedor `pt-24 md:pt-32 pb-14 md:pb-16`, cabecera con `pb-6`, lista con
 - Timeline: `<ol>` con raíl `::before` (2px, degradado `cream/55` →
   `cream/[0.06]`, `top/bottom: 8px`, `left: 7px`) y `pl-6 md:pl-8`.
 - Cada fila: dot absoluto a 24px del borde; el rol actual (`01`) es un dot
-  ember con halo `rgb(255 118 28 / 0.18)`, los demás huecos (`cream/70` con
+  ember con halo `oklch(72% 0.12 271 / 0.18)`, los demás huecos (`cream/70` con
   halo blanco 5%). `group-hover:scale-110`.
 - Grid: `md:grid-cols-[7.5rem_minmax(0,1fr)]` y
   `lg:grid-cols-[8rem_minmax(0,1fr)_11.5rem]` →
@@ -402,7 +405,7 @@ Sección `ink` con datos inventados para probar el scroll, sin
 `data-v2-surface` (hereda `ink`). Contiene `#experience-muestra`, `#projects-muestra`,
 `#about`, `#contact` e `#icon-library`. Reutiliza los mismos patrones: badge
 mono, H2 display, cards `carbon`, chips mono, `Button variant="primary"`
-(ahí sí con `hover:bg-ember-hover`), reveals escalonados.
+(ahí sí con el hover del sistema). reveals escalonados.
 
 | Bloque | Contenido |
 | ------ | --------- |
@@ -478,7 +481,7 @@ toasts (v2 todavía no lo monta).
   `opacity: 1` en 450ms y `animation-play-state: running`.
 - Escala: `1 → 1.02` en 450ms con `--ease-site`, `transform-origin: center`,
   `will-change: transform`; la misma curva para entrar y salir.
-- El botón interno conserva `variant="primary"` (ember/ink) y el `font-mono`
+- El botón interno conserva `variant="primary"` (harbor/cream) y el `font-mono`
   uppercase del sistema.
 
 ## 12. Iconografía
@@ -514,7 +517,7 @@ en v2 el `Tooltip` de Starwind responde a hover y foco.
 - Foco: `outline: 2px solid var(--color-ring)` con `offset 3px`; el anillo
   ember pasa AAA sobre ink, carbon y ash. No hay superficies claras donde
   invertirlo.
-- Skip link en `v2-layout.astro` (`#v2-main`), visible al enfocar, ember/ink.
+- Skip link en `v2-layout.astro` (`#v2-main`), visible al enfocar, harbor/cream.
 - Enlaces del navbar: `aria-current="page"` en el activo; la `nav` del Sheet
   lleva `aria-label` localizado y el `SheetContent` recibe `closeLabel`.
 - Cada sección declara `aria-labelledby` apuntando a su `h2`/`h3`.
