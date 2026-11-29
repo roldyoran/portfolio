@@ -372,15 +372,17 @@ está acotado a `#experience` para no competir con el de `#scroll-study`.
 ## 8. Proyectos (`#projects`)
 
 Sección elegida para el portafolio: escaparate con scroll. En desktop el stage
-es sticky y ocupa el viewport, con el contenido centrado: la lista de proyectos
-(izquierda) se queda quieta y el panel derecho cambia con el scroll. Las fichas
-comparten una celda de grid, así la altura no salta y el cambio es un crossfade
-suave. Un clic en la lista salta al segmento del proyecto elegido.
+es sticky y ocupa el viewport, con el contenido centrado: el título y la lista
+de proyectos (izquierda) se quedan quietos y el panel derecho cambia con el
+scroll. Las fichas comparten una celda de grid, así la altura no salta y el
+cambio es un crossfade suave. Un clic en la lista salta al segmento del
+proyecto elegido.
 
 | Pieza | Regla |
 | ----- | ----- |
 | Layout | `grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]`, `gap-16`; una columna en móvil |
-| Track / stage | Track de `--project-count × 80svh`; stage `position: sticky; top: 0; min-height: 100svh` con centrado seguro (`margin-block: auto`). `.v2-lab` no usa `overflow: hidden` para no romper el sticky |
+| Track / stage | Track de `--project-count × 100svh`; stage `position: sticky; top: 0; min-height: 100svh` con centrado seguro (`margin-block: auto`). `.v2-lab` no usa `overflow: hidden` para no romper el sticky |
+| Título | Badge + H2 de la sección dentro de la columna izquierda, justo encima de la lista; en desktop se queda fijo con el stage y en móvil precede a la lista en el flujo normal |
 | Selector | `<ul>` con hairlines; cada fila es un `<button>` con `aria-controls`, `aria-current="true"` en el activo, contador y barra de progreso |
 | Fichas | `<article data-project-panel>` apiladas en la misma celda (`grid-area: 1/1`): captura 16/10, nombre display, tagline, métricas, stack y CTAs |
 | Scroll → activo | Desktop: progreso del scroll sobre el track (`floor(progress × n)`). Móvil: panel más cercano al centro del viewport |
