@@ -23,9 +23,11 @@ import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   lang: Lang;
+  /** Locale-less page path for the language switcher, e.g. "/". */
+  path?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, path = "/" } = Astro.props;
 const t = useTranslations(lang);
 
 const navLinks = [
@@ -90,7 +92,7 @@ const closeMenuLabel = t.nav.closeMenu;
         <TooltipContent>LinkedIn</TooltipContent>
       </Tooltip>
 
-      <LanguageSwitcher currentLang={lang} path="/" />
+      <LanguageSwitcher currentLang={lang} path={path} />
 
       <Button
         href={cvUrl}
@@ -155,7 +157,7 @@ const closeMenuLabel = t.nav.closeMenu;
           </RingCta>
 
           <div class="flex w-full justify-center">
-            <LanguageSwitcher currentLang={lang} path="/" />
+            <LanguageSwitcher currentLang={lang} path={path} />
           </div>
         </SheetFooter>
       </SheetContent>

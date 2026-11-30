@@ -5,6 +5,7 @@ import Hero from "@/components/hero.astro";
 import Experience from "@/components/experience.astro";
 import Projects from "@/components/projects.astro";
 import About from "@/components/about.astro";
+import SkillsDisclosure from "@/components/skills-disclosure.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 import config, {
@@ -42,6 +43,8 @@ const experience = toExperienceViews(experienceData, "en");
     <Projects projects={projects} lang="en" />
 
     <About about={aboutEn} lang="en" />
+
+    <SkillsDisclosure lang="en" />
 
     <Contact lang="en" />
   </main>

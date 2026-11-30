@@ -13,6 +13,8 @@ src/
 │   ├── nav-menu.astro   # Shared Starwind NavigationMenu (desktop / sheet)
 │   ├── projects.astro   # Project rows: image + metrics + stack + CTAs
 │   ├── experience.astro # Timeline with highlights and tech icons
+│   ├── skills.astro     # Skills grid (AI bento + category cards)
+│   ├── skills-disclosure.astro # Compact home band that expands into Skills
 │   ├── ring-cta.astro   # Starwind Button wrapper with rotating ring hover
 │   ├── language-switcher.astro # Starwind ES/EN segmented switch (Button pair)
 │   ├── icons/           # Social, Tabler UI/tech wrappers + IconByName/TechIcon
@@ -43,7 +45,8 @@ src/
 │   ├── hero-logos.ts    # Ordered conveyor: one cell per tick, no duplicate labels
 │   ├── hero-particles.ts # Mesh-wave canvas dot field (setView/setDisperse/…)
 │   ├── navbar.ts        # Scroll % + active section + pill surface sync
-│   └── reveal.ts        # Shared reveal-on-scroll for every [data-reveal]
+│   ├── reveal.ts        # Shared reveal-on-scroll for every [data-reveal]
+│   └── skills.ts        # Mounts skills visuals when the disclosure opens
 ├── styles/
 │   └── global.css       # Single stylesheet: Starwind tokens + design system + primitives
 └── assets/
