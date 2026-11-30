@@ -10,10 +10,22 @@ import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   readonly lang: Lang;
+  /**
+   * Renders only the grid, without the band padding or the visible header.
+   * Used inside the home-page disclosure, whose trigger already labels the
+   * panel.
+   */
+  readonly embedded?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, embedded = false } = Astro.props;
 const t = useTranslations(lang);
+
+/**
+ * Home-page tiles sit on the neutral ink band, so they use the dark surface;
+ * the standalone blue band keeps the deep-blue chips.
+ */
+const chipSurface = embedded ? "bg-ink/80" : "bg-blue-950";
 
 /** AI abre el bento; el resto mantiene su orden. */
 const order: readonly TechCategory[] = [
@@ -39,13 +51,21 @@ function resolveIconVariant(label: string): "original" | "auto" {
 ---
 
 <section
-  id="skills"
+  id={embedded ? undefined : "skills"}
   data-surface="ink"
   aria-labelledby="skills-title"
-  class="relative z-10 bg-harbor text-cream"
+  class:list={["relative z-10 text-cream", !embedded && "bg-harbor"]}
 >
-  <div class="mx-auto w-full max-w-[1140px] px-6 pt-24 pb-24 md:pt-32 lg:px-16">
-    <header class="reveal border-b border-cream/40 pb-6" data-reveal>
+  <div
+    class:list={[
+      "mx-auto w-full",
+      !embedded && "max-w-[1140px] px-6 pt-24 pb-24 md:pt-32 lg:px-16",
+    ]}
+  >
+    <header
+      class:list={["reveal border-b border-cream/40 pb-6", embedded && "sr-only"]}
+      data-reveal
+    >
       <h2
         id="skills-title"
         class="inline-flex items-center gap-2 rounded-md border border-cream/40 px-3 py-1.5 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-cream md:text-[15px]"
@@ -56,7 +76,12 @@ function resolveIconVariant(label: string): "original" | "auto" {
       </h2>
     </header>
 
-    <div class="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+    <div
+      class:list={[
+        "grid gap-4 md:grid-cols-2 lg:grid-cols-3",
+        embedded ? "mt-0" : "mt-10 md:mt-14",
+      ]}
+    >
       <article
         data-ai-card
         class="reveal relative isolate flex min-h-[380px] flex-col overflow-hidden rounded-lg border border-ember/40 bg-white/10 p-6 [touch-action:pan-y] md:col-span-2 lg:row-span-2 lg:min-h-[460px] lg:p-8"
@@ -76,7 +101,10 @@ function resolveIconVariant(label: string): "original" | "auto" {
         <ul class="ai-drift relative m-0 mt-6 flex list-none flex-wrap gap-3 p-0" data-ai-drift>
           {technologiesByCategory.AI.map((entry, index) => (
             <li
-              class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-cream/30 bg-blue-950 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-cream"
+              class:list={[
+                "inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-cream/30 px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-cream",
+                chipSurface,
+              ]}
               style={`--drift-delay:${(-index * 0.9).toFixed(1)}s;--drift-duration:${(6 + (index % 3) * 1.5).toFixed(1)}s`}
             >
               <TechIcon
@@ -111,7 +139,12 @@ function resolveIconVariant(label: string): "original" | "auto" {
                 </h3>
                 <ul class="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
                   {entries.map((entry) => (
-                    <li class="inline-flex items-center gap-2 rounded border border-cream/30 bg-blue-950 px-2 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-cream">
+                    <li
+                      class:list={[
+                        "inline-flex items-center gap-2 rounded border border-cream/30 px-2 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-cream",
+                        chipSurface,
+                      ]}
+                    >
                       <TechIcon
                         name={entry.label}
                         variant={resolveIconVariant(entry.label)}
@@ -172,13 +205,7 @@ function resolveIconVariant(label: string): "original" | "auto" {
 </style>
 
 <script>
-  import { initReveal } from "@/scripts/reveal";
-  import { initSkillsAi } from "@/scripts/skills-ai";
-  import { mountAiOrb } from "@/scripts/ai-orb";
+  import { initSkillsSection } from "@/scripts/skills";
 
-  initReveal();
-  initSkillsAi();
-  for (const canvas of document.querySelectorAll<HTMLCanvasElement>("[data-ai-orb]")) {
-    mountAiOrb(canvas);
-  }
+  initSkillsSection();
 </script>

@@ -92,6 +92,9 @@ export const ui = {
     language: "Language",
     skills: {
       title: "Skills",
+      description: "Languages, backend, data, cloud and AI — the full stack by category.",
+      expand: "Expand",
+      collapse: "Collapse",
     },
     a11y: {
       skipToContent: "Skip to content",
@@ -195,6 +198,9 @@ export const ui = {
     language: "Idioma",
     skills: {
       title: "Habilidades",
+      description: "Lenguajes, backend, datos, cloud e IA — todo el stack por categoría.",
+      expand: "Desplegar",
+      collapse: "Contraer",
     },
     a11y: {
       skipToContent: "Saltar al contenido",
