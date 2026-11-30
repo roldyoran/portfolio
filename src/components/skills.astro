@@ -23,19 +23,32 @@ const t = useTranslations(lang);
 
 /**
  * Home-page tiles sit on the neutral ink band, so they use the dark surface;
- * the standalone blue band keeps the deep-blue chips.
+ * any other band hosting the grid keeps the deep-blue chips.
  */
 const chipSurface = embedded ? "bg-ink/80" : "bg-blue-950";
 
-/** AI abre el bento; el resto mantiene su orden. */
+/**
+ * Cloud labels hidden from the grid only. Projects still use them, so they
+ * stay in the catalog; the skills band lists AWS, GCP and Cloudflare.
+ */
+const hiddenSkillLabels: ReadonlySet<string> = new Set([
+  "Google Cloud",
+  "Cloudflare Workers",
+  "Google Kubernetes Engine",
+]);
+
+/**
+ * IA abre el bento y Cloud va justo después del bloque superior por su peso;
+ * el orden llena la columna junto a la card de IA sin dejar huecos.
+ */
 const order: readonly TechCategory[] = [
   "AI",
   "Language",
   "Frontend",
+  "Cloud",
   "Backend",
   "Database",
   "DevOps",
-  "Cloud",
 ];
 
 /**
@@ -122,7 +135,9 @@ function resolveIconVariant(label: string): "original" | "auto" {
         order
           .filter((category) => category !== "AI")
           .map((category, position) => {
-            const entries = technologiesByCategory[category] ?? [];
+            const entries = (technologiesByCategory[category] ?? []).filter(
+              (entry) => !hiddenSkillLabels.has(entry.label),
+            );
             if (entries.length === 0) return null;
             const wide = category === "Cloud";
             return (
@@ -137,18 +152,26 @@ function resolveIconVariant(label: string): "original" | "auto" {
                 <h3 class="font-display text-[clamp(28px,3.5vw,40px)] leading-[1.04] tracking-[-0.02em] text-cream">
                   {t.about.categories[category]}
                 </h3>
-                <ul class="m-0 mt-4 flex list-none flex-wrap gap-2 p-0">
+                <ul
+                  class:list={[
+                    "m-0 mt-4 flex list-none flex-wrap p-0",
+                    wide ? "gap-3" : "gap-2",
+                  ]}
+                >
                   {entries.map((entry) => (
                     <li
                       class:list={[
-                        "inline-flex items-center gap-2 rounded border border-cream/30 px-2 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-cream",
+                        "inline-flex items-center gap-2 font-mono font-medium uppercase tracking-[0.08em] text-cream",
+                        wide
+                          ? "whitespace-nowrap rounded-lg border border-cream/30 px-3 py-2 text-[11px]"
+                          : "rounded border border-cream/30 px-2 py-1.5 text-[10px]",
                         chipSurface,
                       ]}
                     >
                       <TechIcon
                         name={entry.label}
                         variant={resolveIconVariant(entry.label)}
-                        size={20}
+                        size={wide ? 26 : 20}
                       />
                       {entry.label}
                     </li>
