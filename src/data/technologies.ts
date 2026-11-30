@@ -151,7 +151,6 @@ export const technologies: readonly TechEntry[] = [
 
   /* AI */
   { label: "Claude Code", category: "AI", icon: { kind: "astro", file: "claude-code" }, original: "claude-code" },
-  { label: "GitHub Copilot", category: "AI", icon: { kind: "astro", file: "github-copilot" }, original: "github-copilot", tabler: "brand-github-copilot" },
   { label: "OpenCode", category: "AI", icon: { kind: "astro", file: "opencode" }, original: "opencode" },
   { label: "Pi", category: "AI", icon: { kind: "astro", file: "pi" }, original: "pi" },
   { label: "Oh-my-pi", category: "AI", icon: { kind: "astro", file: "oh-my-pi" }, original: "oh-my-pi" },
@@ -159,6 +158,7 @@ export const technologies: readonly TechEntry[] = [
   { label: "DeepSeek", category: "AI", icon: { kind: "astro", file: "deepseek" }, original: "deepseek" },
   { label: "Muse", category: "AI", icon: { kind: "astro", file: "muse" }, original: "muse" },
   { label: "Antigravity", category: "AI", icon: { kind: "astro", file: "antigravity" }, original: "antigravity" },
+  { label: "GitHub Copilot", category: "AI", icon: { kind: "astro", file: "github-copilot" }, original: "github-copilot", tabler: "brand-github-copilot" },
 ];
 
 /** Every label in the catalog, in display order. */
