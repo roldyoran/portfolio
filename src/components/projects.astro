@@ -78,7 +78,7 @@ function sortTech(labels: readonly string[]): string[] {
               style={`--reveal-delay:${position * 80}ms`}
             >
               <article
-                aria-labelledby={`${sectionId}-row-${project.index}-title`}
+                aria-labelledby={`${sectionId}-row-${position}-title`}
                 class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
               >
                 <div class={flip ? "lg:order-2 lg:col-span-7" : "lg:col-span-7"}>
@@ -99,11 +99,8 @@ function sortTech(labels: readonly string[]): string[] {
                 </div>
 
                 <div class={flip ? "lg:order-1 lg:col-span-5" : "lg:col-span-5"}>
-                  <p class="font-mono text-[11px] tracking-[0.2em] text-ember">
-                    /{project.index}
-                  </p>
                   <h3
-                    id={`${sectionId}-row-${project.index}-title`}
+                    id={`${sectionId}-row-${position}-title`}
                     class="mt-2 font-display text-[clamp(26px,3vw,38px)] leading-[1.04] tracking-[-0.02em] text-cream"
                   >
                     {project.name}
