@@ -1,6 +1,6 @@
 # Portfolio
 
-Sitio web personal construido con Astro, Tailwind CSS v4 y Starwind UI. Español (`/`) e inglés (`/en/`).
+Sitio web personal construido con Astro, Tailwind CSS v4 y Starwind UI. Inglés (`/`, por defecto) y español (`/es/`).
 
 Rápido inicio
 
