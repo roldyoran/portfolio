@@ -1,7 +1,12 @@
 ---
 import HeroLogos from "@/components/hero-logos.astro";
+import IconByName from "@/components/icons/icon-by-name.astro";
+import LinkedinIcon from "@/components/icons/linkedin.astro";
+import { Button } from "@/components/starwind/button";
+import config from "@/data/content";
 import type { Hero } from "@/data/types";
 import type { Lang } from "@/i18n/config";
+import { useTranslations } from "@/i18n/ui";
 
 interface Props {
   hero: Hero;
@@ -11,7 +16,13 @@ interface Props {
 }
 
 const { hero, lang, logosLabel, logoItems } = Astro.props;
+const t = useTranslations(lang);
 const summary = lang === "es" ? hero.descriptionEs : hero.description;
+
+const mailto = `mailto:${config.email}?subject=${encodeURIComponent(t.contact.subject)}`;
+const base = import.meta.env.BASE_URL || "/";
+const baseUrl = base.endsWith("/") ? base : `${base}/`;
+const cvUrl = `${baseUrl}${config.cvFile}`;
 ---
 
 <section id="home" class="hero" data-hero aria-labelledby="hero-title">
@@ -27,6 +38,37 @@ const summary = lang === "es" ? hero.descriptionEs : hero.description;
       </h1>
 
       <p class="hero__sub hero-anim" style="--d: 0.34s">{summary}</p>
+
+      <div class="hero-anim mt-6 flex flex-wrap items-center gap-3 sm:mt-8" style="--d: 0.48s">
+        <Button href={mailto} variant="primary" size="lg" class="font-mono max-[599px]:h-10 max-[599px]:px-4 max-[599px]:text-sm">
+          <IconByName name="mail" size={18} />
+          {t.hero.emailMe}
+        </Button>
+
+        <Button
+          href={cvUrl}
+          target="_blank"
+          rel="noopener"
+          variant="outline"
+          size="lg"
+          class="font-mono max-[599px]:h-10 max-[599px]:px-4 max-[599px]:text-sm"
+        >
+          <IconByName name="file-download" size={18} />
+          {t.hero.resume}
+        </Button>
+
+        <Button
+          href={config.social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outline"
+          size="lg"
+          class="font-mono max-[599px]:h-10 max-[599px]:px-4 max-[599px]:text-sm"
+        >
+          <LinkedinIcon size={18} />
+          {t.hero.linkedin}
+        </Button>
+      </div>
     </div>
 
     <div class="hero__zone" data-zone></div>
@@ -53,7 +95,8 @@ const summary = lang === "es" ? hero.descriptionEs : hero.description;
 
 <style>
   .hero {
-    --hero-h: calc(max(620px, 62svh) + 96px - 98px);
+    /* +40px: espacio para la fila de CTAs bajo el resumen */
+    --hero-h: calc(max(620px, 62svh) + 40px + 96px - 98px);
     --logo-h: 96px;
     --grid-margin: 64px;
 
@@ -232,7 +275,8 @@ const summary = lang === "es" ? hero.descriptionEs : hero.description;
 
   @media (max-width: 599px) {
     .hero {
-      --hero-h: calc(min(max(560px, 72svh), 640px) + 96px - 98px);
+      /* CTAs compactos en 2 filas: hero casi fijo, sin crecer con el viewport */
+      --hero-h: calc(min(max(560px, 64svh), 600px) + 45px + 96px - 98px);
       --grid-margin: 24px;
     }
 

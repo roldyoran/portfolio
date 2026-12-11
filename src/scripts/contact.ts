@@ -7,8 +7,8 @@
 
 import { toast } from "@starwind-ui/astro/toast";
 
-const COPIED_TITLE = "Correo copiado";
-const ERROR_TITLE = "No se pudo copiar el correo";
+const COPIED_TITLE = "Email copied";
+const ERROR_TITLE = "Could not copy the email";
 
 async function copyEmail(button: HTMLElement): Promise<void> {
   const { copyEmail: email, copiedTitle, errorTitle } = button.dataset;

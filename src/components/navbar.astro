@@ -3,7 +3,6 @@ import IconByName from "@/components/icons/icon-by-name.astro";
 import LinkedinIcon from "@/components/icons/linkedin.astro";
 import TablerTechIcon from "@/components/icons/tabler-tech-icon.astro";
 import { Button } from "@/components/starwind/button";
-import { Separator } from "@/components/starwind/separator";
 import {
   Sheet,
   SheetContent,
@@ -51,9 +50,9 @@ const closeMenuLabel = t.nav.closeMenu;
 
 <header class="header" data-header>
   <div class="nav" data-nav>
-    <a class="wordmark" href="#home" aria-label="Edgar Alvarez, inicio">
+    <a class="wordmark" href="#home" aria-label={`Edgar Alvarez, ${t.nav.home}`}>
       <span class="wordmark__dot" aria-hidden="true"></span>
-      <span>@roldyoran</span>
+      <span>Edgar Alvarez</span>
     </a>
     <span class="nav__pct" id="scroll-pct" aria-hidden="true">00%</span>
 
@@ -120,8 +119,14 @@ const closeMenuLabel = t.nav.closeMenu;
       </SheetTrigger>
 
       <SheetContent side="right" closeLabel={closeMenuLabel}>
-        <SheetHeader>
-          <SheetTitle>{menuLabel}</SheetTitle>
+        <SheetHeader class="gap-2 border-b border-line px-5 pt-6 pb-5 pr-16">
+          <SheetTitle class="font-display text-[28px] leading-none font-medium tracking-[-0.02em]">
+            {menuLabel}
+          </SheetTitle>
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-cream/55">
+            <span class="size-1.5 shrink-0 rounded-full bg-ember" aria-hidden="true"></span>
+            {t.hero.availability}
+          </p>
           <SheetDescription class="sr-only">{mobileNavLabel}</SheetDescription>
         </SheetHeader>
 
@@ -129,12 +134,11 @@ const closeMenuLabel = t.nav.closeMenu;
           items={navLinks}
           label={mobileNavLabel}
           orientation="vertical"
+          activeHref="#experience"
           closeOnNavigate
         />
 
-        <Separator />
-
-        <SheetFooter>
+        <SheetFooter class="border-t border-line">
           <Button
             href={cvUrl}
             variant="outline"

@@ -186,9 +186,9 @@ const config: Config = {
     namePrimary: "Edgar",
     nameAccent: "Alvarez",
     description:
-      "Systems and DevOps engineer. I build and operate backend software in the cloud, focused on reliable systems, AI and automation.",
+      "Systems engineer in Guatemala City, specializing in DevOps and cloud security. I build and operate backend software in the cloud, focused on reliable systems, AI and automation.",
     descriptionEs:
-      "Ingeniero en Sistemas y DevOps. Construyo y opero software backend en la nube, con foco en sistemas confiables, IA y automatización.",
+      "Ingeniero en Sistemas en la Ciudad de Guatemala, especializado en DevOps y seguridad en la nube. Construyo y opero software backend en la nube, con foco en sistemas confiables, IA y automatización.",
   },
 };
 

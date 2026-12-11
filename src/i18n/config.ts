@@ -5,7 +5,7 @@ export const languages = {
 
 export type Lang = keyof typeof languages;
 
-export const defaultLang: Lang = 'es';
+export const defaultLang: Lang = 'en';
 
 export function getLangFromUrl(url: URL): Lang {
   const [, lang] = url.pathname.split('/');
@@ -14,7 +14,7 @@ export function getLangFromUrl(url: URL): Lang {
 }
 
 export function getPathForLang(path: string, lang: Lang): string {
-  const cleanPath = path.replace(/^\//, '').replace(/^en\//, '');
+  const cleanPath = path.replace(/^\//, '').replace(/^es\//, '');
   if (lang === defaultLang) return cleanPath ? `/${cleanPath}` : '/';
-  return `/en/${cleanPath}`;
+  return `/es/${cleanPath}`;
 }

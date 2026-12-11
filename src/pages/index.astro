@@ -9,7 +9,7 @@ import SkillsDisclosure from "@/components/skills-disclosure.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 import config, {
-  aboutEs,
+  about as aboutEn,
   experience as experienceData,
   heroLogoLabels,
   projects as projectData,
@@ -18,38 +18,38 @@ import { toProjectViews } from "@/lib/projects-view";
 import { toExperienceViews } from "@/lib/experience-view";
 import { useTranslations } from "@/i18n/ui";
 
-const title = "Edgar Alvarez | Ingeniero en Sistemas — Backend, Cloud e IA";
+const title = "Edgar Alvarez | Systems Engineer — Backend, Cloud & AI";
 const description =
-  "Portafolio de Edgar Alvarez: APIs backend en Go, Python y TypeScript, Kubernetes y agentes de IA en producción.";
-const logosLabel = useTranslations("es").hero.technologies;
+  "Edgar Alvarez's portfolio: backend APIs in Go, Python and TypeScript, Kubernetes and production AI agents.";
+const logosLabel = useTranslations("en").hero.technologies;
 
-const projects = toProjectViews(projectData, "es");
-const experience = toExperienceViews(experienceData, "es");
+const projects = toProjectViews(projectData, "en");
+const experience = toExperienceViews(experienceData, "en");
 ---
 
-<Layout title={title} description={description} lang="es">
-  <Navbar lang="es" />
+<Layout title={title} description={description} lang="en">
+  <Navbar lang="en" />
 
   <main id="main">
     <Hero
       hero={config.hero}
-      lang="es"
+      lang="en"
       logosLabel={logosLabel}
       logoItems={heroLogoLabels}
     />
 
-    <Experience entries={experience} lang="es" />
+    <Experience entries={experience} lang="en" />
 
-    <Projects projects={projects} lang="es" />
+    <Projects projects={projects} lang="en" />
 
-    <About about={aboutEs} lang="es" />
+    <About about={aboutEn} lang="en" />
 
-    <SkillsDisclosure lang="es" />
+    <SkillsDisclosure lang="en" />
 
-    <Contact lang="es" />
+    <Contact lang="en" />
   </main>
 
-  <Footer lang="es" />
+  <Footer lang="en" />
 </Layout>
 
 <script>

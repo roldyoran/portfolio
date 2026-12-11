@@ -8,7 +8,7 @@ export default defineConfig({
   site: 'https://roldyoran.github.io',
   base: '/portfolio',
   i18n: {
-    defaultLocale: 'es',
+    defaultLocale: 'en',
     locales: ['en', 'es'],
     routing: {
       strategy: 'pathname-prefix-other-locale',
@@ -77,7 +77,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: 'es',
+        defaultLocale: 'en',
         locales: {
           es: 'es',
           en: 'en',

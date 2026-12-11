@@ -27,8 +27,8 @@ const baseUrl = base.endsWith("/") ? base.slice(0, -1) : base;
 const cleanPath = path === "/" ? "" : path;
 
 const targets: { lang: Lang; href: string }[] = [
-  { lang: "es", href: `${baseUrl}${cleanPath === "" ? "/" : cleanPath}` },
-  { lang: "en", href: `${baseUrl}/en${cleanPath}` },
+  { lang: "en", href: `${baseUrl}${cleanPath === "" ? "/" : cleanPath}` },
+  { lang: "es", href: `${baseUrl}/es${cleanPath}` },
 ];
 
 const groupLabel = useTranslations(currentLang).language;
