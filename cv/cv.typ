@@ -4,7 +4,8 @@
 // =====================
 
 // ---------- Parámetros ajustables ----------
-#let darkblue = rgb(0, 32, 64)
+#let blue = rgb(0, 85, 176) // #0055B0 — azul saturado legible sobre blanco, contraste 7.2:1 (WCAG AAA)
+#let muted = rgb(64, 64, 64) // #404040 — gris legible sobre blanco, contraste 10.4:1 (WCAG AAA)
 #let item-gap = 9pt // separación entre viñetas; baja a 6pt si te falta altura
 
 // ---------- Palabras clave ATS ----------
@@ -53,7 +54,7 @@ Ingeniería en Ciencias y Sistemas, Computer Science, Computer Science Engineeri
 #set block(spacing: 0pt)
 
 // Enlaces en azul oscuro, sin subrayado (colorlinks=true)
-#show link: set text(fill: darkblue)
+#show link: set text(fill: muted)
 
 // ---------- Listas (itemize) ----------
 #set list(
@@ -65,39 +66,39 @@ Ingeniería en Ciencias y Sistemas, Computer Science, Computer Science Engineeri
 
 // ---------- Secciones (\section*) ----------
 #show heading.where(level: 1): it => block(
-  above: 11pt,
-  below: 6pt,
+  above: 14pt,
+  below: 7pt,
   sticky: true,
   width: 100%,
 )[
   #stack(
     dir: ttb,
     spacing: 2.5pt,
-    text(size: 10pt, weight: "bold", fill: darkblue, upper(it.body.text)),
-    line(length: 100%, stroke: 0.4pt + darkblue),
+    text(size: 10pt, weight: "bold", fill: blue, upper(it.body.text)),
+    line(length: 100%, stroke: 0.4pt + blue),
   )
 ]
 
 // ---------- \entry{izq}{der} ----------
-#let entry(a, b) = [#strong(a) #h(1fr) #emph(b) ]
+#let entry(a, b, weight: "bold") = [#text(weight: weight)[#a] #h(1fr) #text(fill: muted)[#emph(b)] ]
 
-// ---------- Separador del header: \quad $|$ \quad ----------
-#let sep = [#h(1.3em)|#h(1.3em)]
+// ---------- Separador del header: bullet • (ATS-safe, verificado en extracción UTF-8) ----------
+#let sep = [#h(1.3em)•#h(1.3em)]
 
 // =====================
 // HEADER
 // =====================
 
 #align(center)[
-  #text(size: 24.88pt, weight: "bold")[#upper("Edgar Rolando Alvarez Rodriguez")]
+  #text(size: 30pt, weight: "black")[Edgar Rolando Alvarez Rodriguez]
   #v(2pt)
-  #text(size: 9pt)[
+  #text(size: 9.5pt, fill: muted)[
     San Miguel Petapa, Guatemala #sep
     #link("tel:+50255490300")[5549 0300] #sep
     #link("mailto:edgaralvarez4204@gmail.com")[edgaralvarez4204\@gmail.com]
   ]
   #v(2pt)
-  #text(size: 9pt)[
+  #text(size: 9.5pt, fill: muted)[
     #link("https://linkedin.com/in/roldyoran")[linkedin.com/in/roldyoran] #sep
     #link("https://roly.top/portfolio")[roly.top/portfolio] #sep
     #link("https://github.com/roldyoran")[github.com/roldyoran]
@@ -118,9 +119,9 @@ Egresado de Ingeniería en Ciencias y Sistemas en la Universidad de San Carlos d
 
 = Experiencia
 
-#entry[Auxiliar de Cátedra, Laboratorio de Sistemas Operativos 1][Julio 2025 -- Mayo 2026]
+#entry(weight: "black")[Auxiliar de Cátedra, Laboratorio de Sistemas Operativos 1][Julio 2025 -- Mayo 2026]
 
-Facultad de Ingeniería, Universidad de San Carlos de Guatemala
+#text(fill: muted)[Facultad de Ingeniería, Universidad de San Carlos de Guatemala]
 
 #v(6pt)
 - Apoyé a 139 estudiantes en laboratorios prácticos sobre Linux, virtualización con VirtManager y máquinas virtuales, administración de sistemas y gestión de módulos del kernel.
@@ -143,7 +144,7 @@ Facultad de Ingeniería, Universidad de San Carlos de Guatemala
 // "Colegio Mahanaim" quedaba EN LA MISMA LÍNEA, a la derecha del año.
 // Se replica tal cual. Para ponerlo en su propia línea, inserta una línea en blanco
 // antes de "Colegio Mahanaim".
-#entry[Bachiller en Ciencias y Letras con Orientación en Computación][2018] Colegio Mahanaim
+#entry[Bachiller en Ciencias y Letras con Orientación en Computación][2018] #text(fill: muted)[Colegio Mahanaim]
 
 // =====================
 // PROYECTO
@@ -151,7 +152,7 @@ Facultad de Ingeniería, Universidad de San Carlos de Guatemala
 
 = Proyecto Principal
 
-#entry[ROLY.TOP, acortador de URLs en producción][Proyecto personal]
+#entry(weight: "black")[roly.top, acortador de URLs en producción][Proyecto personal]
 
 #v(6pt)
 - Diseñé y desarrollé una plataforma web para crear y administrar URLs personalizadas con TypeScript y Vue.js.
@@ -186,7 +187,7 @@ Facultad de Ingeniería, Universidad de San Carlos de Guatemala
 
 #v(2pt)
 
-*IA y agentes:* Claude, ChatGPT, DeepSeek, Claude Code, Codex, Copilot, OpenCode, Pi, Antigravity e ingeniería de prompts.
+*IA y agentes:* Claude Code, Codex, OpenCode, Pi, Antigravity, Copilot, Claude, ChatGPT, DeepSeek e ingeniería de prompts.
 
 #v(2pt)
 
