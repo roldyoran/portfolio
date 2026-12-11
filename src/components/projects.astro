@@ -44,7 +44,7 @@ function sortTech(labels: readonly string[]): string[] {
   return [...labels].sort((a, b) => {
     const rankA = TECH_RANK[getTech(a)?.category ?? ""] ?? 99;
     const rankB = TECH_RANK[getTech(b)?.category ?? ""] ?? 99;
-    return rankA - rankB || a.localeCompare(b, "es");
+    return rankA - rankB || a.localeCompare(b, lang);
   });
 }
 ---
@@ -86,7 +86,7 @@ function sortTech(labels: readonly string[]): string[] {
                     {project.image && (
                       <img
                         src={project.image}
-                        alt={`Interfaz del proyecto ${project.name}`}
+                        alt={`${t.projects.projectImage}: ${project.name}`}
                         loading="lazy"
                         decoding="async"
                         class="aspect-[16/10] w-full object-cover object-top"
